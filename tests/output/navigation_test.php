@@ -87,6 +87,52 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
+     * The "primarynavitems" setting hides Moodle's own menu items on all pages, but never the custom menu items.
+     */
+    public function test_primary_items_hidden_by_site_setting(): void {
+        global $CFG;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('enablemycourses', 1);
+        set_config('custommenuitems', "Dashboard|/my/\nMy courses|/my/courses.php");
+
+        // Never saved, as right after an upgrade: show all items.
+        unset_config('primarynavitems', 'theme_gcweb');
+        $keys = array_column($this->navigation($this->setup_page(null, 'standard'))->primary_items(), 'key');
+        $this->assertContains('myhome', $keys);
+        $this->assertContains('siteadminnode', $keys);
+
+        set_config('primarynavitems', 'home,mycourses', 'theme_gcweb');
+        $output = $this->setup_page(null, 'standard');
+        $items = $this->navigation($output)->primary_items();
+        $keys = array_column($items, 'key');
+        $this->assertContains('home', $keys);
+        $this->assertContains('mycourses', $keys);
+        $this->assertNotContains('myhome', $keys);
+        $this->assertNotContains('siteadminnode', $keys);
+        $this->assertEmpty(end($items)['divider'] ?? false);
+
+        // Custom menu items with the same names are still shown.
+        $custommenu = $output->custom_menu();
+        $this->assertStringContainsString('href="' . $CFG->wwwroot . '/my/"', $custommenu);
+        $this->assertStringContainsString('href="' . $CFG->wwwroot . '/my/courses.php"', $custommenu);
+
+        // Nothing checked: no Moodle items at all.
+        set_config('primarynavitems', '', 'theme_gcweb');
+        $this->assertSame([], $this->navigation($this->setup_page(null, 'standard'))->primary_items());
+
+        // The guest-only Calendar item can be hidden too.
+        $this->setGuestUser();
+        set_config('primarynavitems', 'calendar', 'theme_gcweb');
+        $keys = array_column($this->navigation($this->setup_page(null, 'standard'))->primary_items(), 'key');
+        $this->assertContains('calendar', $keys);
+        set_config('primarynavitems', 'home', 'theme_gcweb');
+        $keys = array_column($this->navigation($this->setup_page(null, 'standard'))->primary_items(), 'key');
+        $this->assertNotContains('calendar', $keys);
+    }
+
+    /**
      * When "shownavdrawer" is off, only users who can update the course see the course index.
      */
     public function test_course_index_visibility(): void {

@@ -57,6 +57,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * Application bar plugin icons (notifications, messages and others) now also
   appear on phones.
 * Separators in the main menu are visible again.
+* New setting: "Moodle main menu items" (Header tab) chooses which of the links
+  Moodle adds to the main menu are shown: Home, Dashboard, My courses, Calendar
+  (guests only) and Site administration. All are shown by default. Custom menu
+  items are not affected.
 * The "Columns" course list setting now sets the most course cards per row on
   the Home page, course category pages, the Dashboard and My courses (Course
   overview, Card view). Fewer cards are shown when there is not enough space.

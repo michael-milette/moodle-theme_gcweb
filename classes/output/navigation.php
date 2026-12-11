@@ -37,6 +37,13 @@ class navigation {
     public const COURSEINDEX_PREFERENCE = 'drawer-open-index';
 
     /**
+     * Keys of the primary navigation items that Moodle adds, in menu order. Calendar is only added for guests.
+     *
+     * Used by the "primarynavitems" setting, which lists the items to show.
+     */
+    public const PRIMARY_ITEMS = ['home', 'myhome', 'mycourses', 'calendar', 'siteadminnode'];
+
+    /**
      * Primary navigation keys that can be hidden on course pages, by theme setting.
      *
      * The settings keep their legacy "coursenavdrawer" names so saved values carry over from Moodle 3.x.
@@ -69,9 +76,9 @@ class navigation {
     }
 
     /**
-     * Primary navigation items (Home, Dashboard, My courses, Site administration) for the WET menu.
+     * Primary navigation items (Home, Dashboard, My courses, Calendar, Site administration) for the WET menu.
      *
-     * Custom menu items are not included because the WET menu already renders them.
+     * Custom menu items are not included because the WET menu already renders them, so they are never hidden here.
      *
      * @return array List of items in the format used by the core/custom_menu_item template.
      */
@@ -93,15 +100,22 @@ class navigation {
     }
 
     /**
-     * Primary navigation keys hidden on this page by the course navigation settings.
+     * Primary navigation keys hidden on this page by the theme settings.
+     *
+     * The "primarynavitems" setting applies to all pages. The course navigation settings also apply on course pages.
      *
      * @return string[]
      */
     protected function hidden_primary_keys(): array {
-        if (!in_array($this->page->pagelayout, ['course', 'incourse'], true)) {
-            return [];
-        }
         $hidden = [];
+        // The setting lists the items to show. If it was never saved, for example right after an upgrade, show them all.
+        $shown = $this->config->primarynavitems ?? null;
+        if ($shown !== null) {
+            $hidden = array_diff(self::PRIMARY_ITEMS, explode(',', $shown));
+        }
+        if (!in_array($this->page->pagelayout, ['course', 'incourse'], true)) {
+            return $hidden;
+        }
         foreach (self::COURSE_PRIMARY_ITEMS as $setting => $key) {
             if (empty($this->config->$setting)) {
                 $hidden[] = $key;

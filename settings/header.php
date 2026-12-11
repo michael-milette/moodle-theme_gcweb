@@ -37,6 +37,7 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('showaccountsettings', 1); // Yes.
     $setdefault('alternatelogouturl', ''); // None.
     $setdefault('showsearch', 1); // Yes.
+    $setdefault('primarynavitems', implode(',', \theme_gcweb\output\navigation::PRIMARY_ITEMS)); // All.
     $setdefault('showhomebreadcrumbs', 1); // Yes.
     $setdefault('prebreadcrumbs', ''); // None.
 }
@@ -116,6 +117,22 @@ $title = get_string('showsearch', $themename);
 $description = get_string('showsearch_desc', $themename);
 $default = 1;
 $setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
+// Main menu items that Moodle adds. Custom menu items are not affected.
+$name = $themename . '/primarynavitems';
+$title = get_string('primarynavitems', $themename);
+$description = get_string('primarynavitems_desc', $themename);
+$choices = [
+    'home' => get_string('home'),
+    'myhome' => get_string('myhome'),
+    'mycourses' => get_string('mycourses'),
+    'calendar' => get_string('calendar', 'calendar'),
+    'siteadminnode' => get_string('administrationsite'),
+];
+$default = array_fill_keys(\theme_gcweb\output\navigation::PRIMARY_ITEMS, 1);
+$setting = new admin_setting_configmulticheckbox($name, $title, $description, $default, $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
