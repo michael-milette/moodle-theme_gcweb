@@ -443,7 +443,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         break;
                     case 'course-user': // Activity Report (grade).
                         if ($mode == 'grade') {
-                            $title = get_string('pluginname' , 'gradereport_user') . ' - ' . get_string('grade') . $profilefullname;
+                            $title = get_string('pluginname' , 'gradereport_user') . ' - ' . get_string('gradenoun') . $profilefullname;
                         }
                         break;
                 }
@@ -475,9 +475,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
                     case 'user-editor': // Editor Preferences.
                         $title = get_string('editorpreferences') . $profilefullname;
                         break;
-                    case 'user-course': // Course Preferences.
-                        $title = get_string('coursepreferences') . $profilefullname;
-                        break;
                     case 'user-calendar': // Calendar Preferences.
                         $title = get_string('calendarpreferences', 'calendar') . $profilefullname;
                         break;
@@ -500,7 +497,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         $title = get_string('linkedlogins', 'auth_oauth2') . $profilefullname;
                         break;
                     case 'admin-setting-themesettinggcweb': // This Theme's settings.
-                        $title = get_string('themesettings', 'admin');
+                        $title = get_string('themesettingsname', 'admin', get_string('pluginname', 'theme_gcweb'));
                         break;
                     case 'admin-user': // Browser list of users.
                         $title = get_string('userlist', 'admin');
