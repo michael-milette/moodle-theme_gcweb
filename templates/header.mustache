@@ -167,6 +167,18 @@
                         {{/primarynav}}
                         {{{ output.custom_menu }}}
                     </ul>
+                    {{#mainmenumore}}
+                    {{! Inert until the theme_gcweb/main_menu_more module adds it, so WET does not copy it to the mobile menu. }}
+                    <template data-region="gcweb-moremenu">
+                        <li role="presentation" class="gcweb-moremenu">
+                            <a class="item" aria-haspopup="true" href="#" role="menuitem" tabindex="-1">
+                                {{# str }} moremenu, core {{/ str }}
+                                <span class="expicon glyphicon glyphicon-chevron-down"></span>
+                            </a>
+                            <ul class="sm list-unstyled" role="menu" aria-expanded="false" aria-hidden="true"></ul>
+                        </li>
+                    </template>
+                    {{/mainmenumore}}
                 </div>
             </div>
         </nav>

@@ -95,6 +95,36 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
+     * The main menu "More" item and its script are added unless the "mainmenumore" setting is off.
+     */
+    public function test_full_header_main_menu_more(): void {
+        global $OUTPUT, $PAGE;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        // Never saved, as right after an upgrade, then on, then off.
+        foreach ([[null, true], [1, true], [0, false]] as [$setting, $expected]) {
+            if ($setting === null) {
+                unset_config('mainmenumore', 'theme_gcweb');
+            } else {
+                set_config('mainmenumore', $setting, 'theme_gcweb');
+            }
+            $PAGE = new \moodle_page();
+            $PAGE->set_url('/my/');
+            $PAGE->set_context(\core\context\system::instance());
+            $PAGE->force_theme('gcweb');
+            $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+
+            $html = $OUTPUT->full_header();
+            $js = $PAGE->requires->get_end_code();
+
+            $this->assertSame($expected, str_contains($html, 'data-region="gcweb-moremenu"'));
+            $this->assertSame($expected, str_contains($js, 'theme_gcweb/main_menu_more'));
+        }
+    }
+
+    /**
      * Turned-off links are left out of the HTML, not just hidden, with no stray dividers.
      */
     public function test_user_menu_leaves_out_disabled_links(): void {

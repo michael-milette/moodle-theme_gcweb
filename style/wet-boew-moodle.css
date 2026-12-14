@@ -87,6 +87,30 @@ ul.app-list-account {
 .wb-menu .sm {
     margin-left: 0;
 }
+/* Main menu "More" (amd/src/main_menu_more.js). Items stay on one line so the module can tell when they don't fit. */
+#wb-sm.gcweb-moremenu-enabled .menu > li > a {
+    white-space: nowrap;
+}
+/* More is the last item, so line its menu up with the right edge of the menu bar to keep it on the page. */
+#wb-sm .gcweb-moremenu > .sm.open {
+    right: 0;
+}
+[dir=rtl] #wb-sm .gcweb-moremenu > .sm.open {
+    left: 0;
+    right: auto;
+}
+/* Menus moved into More open as indented sections. */
+#wb-sm .sm details > ul {
+    margin: 0;
+    padding-left: 1em;
+}
+[dir=rtl] #wb-sm .sm details > ul {
+    padding-left: 0;
+    padding-right: 1em;
+}
+#wb-sm .sm summary {
+    cursor: pointer;
+}
 /* Bootstrap 5 only defines the divider variables inside .dropdown-menu, so primary menu dividers in the WET menu had no border. */
 #wb-sm .dropdown-divider {
     --bs-dropdown-divider-bg: var(--bs-border-color-translucent);

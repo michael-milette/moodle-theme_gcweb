@@ -38,6 +38,7 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('alternatelogouturl', ''); // None.
     $setdefault('showsearch', 1); // Yes.
     $setdefault('primarynavitems', implode(',', \theme_gcweb\output\navigation::PRIMARY_ITEMS)); // All.
+    $setdefault('mainmenumore', 1); // Yes.
     $setdefault('showhomebreadcrumbs', 1); // Yes.
     $setdefault('prebreadcrumbs', ''); // None.
 }
@@ -133,6 +134,15 @@ $choices = [
 ];
 $default = array_fill_keys(\theme_gcweb\output\navigation::PRIMARY_ITEMS, 1);
 $setting = new admin_setting_configmulticheckbox($name, $title, $description, $default, $choices);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
+// Move main menu items that do not fit into a "More" menu.
+$name = $themename . '/mainmenumore';
+$title = get_string('mainmenumore', $themename);
+$description = get_string('mainmenumore_desc', $themename);
+$default = 1;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 

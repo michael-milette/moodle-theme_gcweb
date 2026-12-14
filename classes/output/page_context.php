@@ -99,6 +99,7 @@ class page_context {
             'pageheadingbutton' => $this->output->page_heading_button(),
             'courseheader' => $this->output->course_header(),
             'primarynav' => $hasnavbar ? $this->navigation->primary_items() : [],
+            'mainmenumore' => $hasnavbar && $this->main_menu_more(),
             'skiptocourseindex' => $this->navigation->course_index_open(),
         ] + $this->account_links();
 
@@ -217,6 +218,17 @@ class page_context {
         global $CFG;
         return !empty($this->config->showsearch) && empty($this->page->layout_options['nosearch'])
             && (!empty($CFG->enableglobalsearch) || has_capability('moodle/search:query', context_system::instance()));
+    }
+
+    /**
+     * Whether main menu items that do not fit on one line move into a "More" menu.
+     *
+     * On by default, including on upgraded sites where the setting was never saved.
+     *
+     * @return bool
+     */
+    protected function main_menu_more(): bool {
+        return (bool) ($this->config->mainmenumore ?? true);
     }
 
     /**

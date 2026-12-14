@@ -214,7 +214,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function full_header() {
-        return $this->render_from_template('theme_gcweb/header', $this->page_context()->header());
+        $context = $this->page_context()->header();
+        if ($context['mainmenumore']) {
+            $this->page->requires->js_call_amd('theme_gcweb/main_menu_more', 'init');
+        }
+        return $this->render_from_template('theme_gcweb/header', $context);
     }
 
     /**
