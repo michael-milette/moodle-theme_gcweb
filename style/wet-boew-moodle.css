@@ -731,9 +731,45 @@ a {
     }
 }
 
-@media screen and (max-width: 479px)
-#wb-glb-mn, header .brand {
-    width: 100%!important;
+/*
+ * Government of Canada signature: match the Canada.ca application templates.
+ * The signature fills a Bootstrap 3 sized column (col-xs-5, then col-md-4 from
+ * 992px) and is capped at the width it gets in the fixed GCWeb containers.
+ * Bootstrap 5 would otherwise make the column full width below 768px and use
+ * different container widths above it. From 768px the right padding is dropped
+ * so the narrower Bootstrap 5 containers still leave room for the full size.
+ */
+@media screen and (min-width: 480px) {
+    header .brand.col-md-4.col-xs-5 {
+        flex: 0 0 auto;
+        width: 41.66666667%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    header .brand img {
+        width: 100%;
+    }
+}
+@media screen and (min-width: 768px) {
+    header .brand.col-md-4.col-xs-5 {
+        padding-right: 0;
+    }
+    header .brand img {
+        max-width: 282.5px;
+    }
+}
+@media screen and (min-width: 992px) {
+    header .brand.col-md-4.col-xs-5 {
+        width: 33.33333333%;
+    }
+    header .brand img {
+        max-width: 293.33px;
+    }
+}
+@media screen and (min-width: 1200px) {
+    header .brand img {
+        max-width: 360px;
+    }
 }
 
 

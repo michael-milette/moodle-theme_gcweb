@@ -78,6 +78,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   navigation and its "More" menu.
 * Page actions such as "Bulk actions" in an editing course now appear at the
   right end of the page title row.
+* The Government of Canada signature in the header is now the same size as on
+  Canada.ca application pages, and it shrinks on narrower screens the same way.
 * The "Columns" course list setting now sets the most course cards per row on
   the Home page, course category pages, the Dashboard and My courses (Course
   overview, Card view). Fewer cards are shown when there is not enough space.
