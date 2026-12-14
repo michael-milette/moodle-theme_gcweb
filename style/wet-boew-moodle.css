@@ -758,6 +758,13 @@ a {
         max-width: 282.5px;
     }
 }
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+    /* Keep the search box on the same row as the signature. */
+    #wb-srch.col-lg-8 {
+        flex: 0 0 auto;
+        width: 58.33333333%;
+    }
+}
 @media screen and (min-width: 992px) {
     header .brand.col-md-4.col-xs-5 {
         width: 33.33333333%;
