@@ -225,12 +225,32 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * The full breadcrumb trail ("You are here"), as in Moodle 3.x.
      *
      * Boost shortens the trail because it shows the same links in its secondary navigation.
-     * GCWeb pages need the full trail in the WET breadcrumb bar.
+     * GCWeb pages need the full trail in the WET breadcrumb bar. Repeated items with the same
+     * text and link are removed, as Boost does. For example, on the site home page Moodle's
+     * trail would otherwise be "Home > Home".
      *
      * @return string
      */
     public function navbar(): string {
-        return $this->render_from_template('core/navbar', $this->page->navbar);
+        $items = [];
+        $seen = [];
+        // Walk backwards so that the last copy of a repeated item is the one kept.
+        foreach (array_reverse($this->page->navbar->get_items()) as $item) {
+            $url = $item->action instanceof action_link ? $item->action->url : $item->action;
+            if ($url !== null && $url !== '') {
+                $key = $item->get_content() . '|' . ($url instanceof moodle_url ? $url->out(false) : (string) $url);
+                if (isset($seen[$key])) {
+                    continue;
+                }
+                $seen[$key] = true;
+            }
+            $items[] = $item;
+        }
+        $items = array_reverse($items);
+        if ($items) {
+            end($items)->set_last(true);
+        }
+        return $this->render_from_template('core/navbar', ['get_items' => $items]);
     }
 
     /**

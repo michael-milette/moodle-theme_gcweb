@@ -83,6 +83,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * Addressed several reported accessibility issues.
 * Dropped support for Internet Explorer (IE) 11. Added alert message for these users.
 
+  Repeated items are removed, so the Home page shows "Home" instead of
+  "Home > Home".
 TODO list:
 
 * Ongoing quality assurance and WCAG 2.2 level AA testing (and fixing).
