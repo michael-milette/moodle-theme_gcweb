@@ -1,0 +1,45 @@
+<?php
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * GCWeb theme upgrade steps.
+ *
+ * Sites upgrade in one step from the Moodle 3.x release of the theme (2022040100).
+ *
+ * @package   theme_gcweb
+ * @copyright 2016-2026 TNG Consulting Inc.
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/**
+ * Upgrade the GCWeb theme.
+ *
+ * @param int $oldversion The version the site is upgrading from.
+ * @return bool
+ */
+function xmldb_theme_gcweb_upgrade($oldversion) {
+    if ($oldversion < 2026121400) {
+        // Remove saved values of settings that no longer exist.
+        // Columns: course cards now size themselves to the space available.
+        unset_config('courselistcolumns', 'theme_gcweb');
+        // MoodleNet profile: the profile field setting was removed for Moodle 5.
+        unset_config('showprofilemoodlenetprofile', 'theme_gcweb');
+
+        upgrade_plugin_savepoint(true, 2026121400, 'theme', 'gcweb');
+    }
+
+    return true;
+}

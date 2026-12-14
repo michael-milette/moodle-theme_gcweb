@@ -42,7 +42,6 @@ use heading;
 use pix_icon;
 use image_url;
 use single_select;
-use theme_gcweb\output\course_list;
 
 // Load libraries.
 require_once $CFG->dirroot . '/course/renderer.php';
@@ -174,13 +173,12 @@ class course_renderer extends \core_course_renderer {
         // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
         // wet-boew-moodle.css, wet-boew-moodle-min.css and classes/output/course_renderer.php.
         $courselistlayout = optional_param('layout', $this->page->theme->settings->courselistlayout, PARAM_INT);
-        $columns = course_list::columns($this->page->theme->settings);
 
         $context = context_system::instance();
         $systemcontext = $this->page->bodyid;
 
         $content = '';
-        // The number of cards per row is set in the style sheet, from the Columns setting and the space available.
+        // The style sheet fits as many cards in a row as there is room for.
         $grid = 'clayout' . $courselistlayout;
 
         switch($courselistlayout) {
@@ -307,11 +305,7 @@ class course_renderer extends \core_course_renderer {
 
             if ($courselistlayout > 0) {
                 $content .= '<div class="col ' . $grid . '">';
-                if ($columns == 1) {
-                    $extraclasses = 'row border';
-                } else {
-                    $extraclasses = 'card zshadow h-100' . ($courselistlayout == 4 ? ' text-center' : '');
-                }
+                $extraclasses = 'card zshadow h-100' . ($courselistlayout == 4 ? ' text-center' : '');
                 $content .= '<div class="' . $extraclasses . ' ' . ($course->visible ? 'coursevisible' : 'coursedimmed') . '">';
             }
 
@@ -331,7 +325,7 @@ class course_renderer extends \core_course_renderer {
                     $tmp['icon'] = $courseinfo['pixicons'];
                     $courseinfo['pixicons'] = '';
                     $courseinfo['cardheader'] = 0;
-                    $extras = $this->coursecard($courseinfo, 1, 1); // $courselistlayout = 1, $columns = 1.
+                    $extras = $this->coursecard($courseinfo, 1, true);
                     $courseinfo['pixicons'] = $tmp['icon'];
                     $courseinfo['coursetitle'] = $tmp['title'];
                     if (!empty($extras)) {
@@ -369,7 +363,7 @@ class course_renderer extends \core_course_renderer {
 
                 case -1: // Masonry Cards.
                     $content .= '<div class="card zshadow ' . $grid . '">';
-                    $content .= $this->coursecard($courseinfo, $courselistlayout, $columns);
+                    $content .= $this->coursecard($courseinfo, $courselistlayout);
                     $content .= '</div>';
                     break;
 
@@ -377,7 +371,7 @@ class course_renderer extends \core_course_renderer {
                 case 4: // Skinny Banner.
                 case 5: // Arrow to the left of course name.
                     // Differences will be handled in coursecard() function.
-                    $content .= $this->coursecard($courseinfo, $courselistlayout, $columns);
+                    $content .= $this->coursecard($courseinfo, $courselistlayout);
                     break;
 
                 case 2: // Overlay (bottom).
@@ -698,12 +692,12 @@ class course_renderer extends \core_course_renderer {
         return $content;
     }
 
-    private function coursecard($courseinfo, $layout, $columns) {
+    private function coursecard($courseinfo, $layout, bool $horizontal = false) {
         $content = '';
 
         $cheader = '';
         if ($courseinfo['cardheader']) {
-            // If one column, put header to the left instead of above.
+            // If horizontal, put the header to the left instead of above.
             // If Category or course name is desired, put it in the header. Otherwise put them in the card content.
             switch ($courseinfo['cardheader']) {
                 case 1: // Category - but not on Category list.
@@ -736,7 +730,7 @@ class course_renderer extends \core_course_renderer {
             switch ($courseinfo['cardfooter']) {
                 case 1: // Button.
                         if (!empty($this->page->theme->settings->cardbutton)) {
-                            $cfooter = '<a href="' . $courseinfo['courseurl'] . '" class="btn ' . $this->page->theme->settings->cardbutton . ($columns != 1 ? ' w-100 m-0' : ' mt-3') . '"><span class="fa ' . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> ' . $courseinfo['caption'] . ' <span class="visually-hidden">: ' . $courseinfo['coursetitle'] . '</span></a>';
+                            $cfooter = '<a href="' . $courseinfo['courseurl'] . '" class="btn ' . $this->page->theme->settings->cardbutton . (!$horizontal ? ' w-100 m-0' : ' mt-3') . '"><span class="fa ' . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> ' . $courseinfo['caption'] . ' <span class="visually-hidden">: ' . $courseinfo['coursetitle'] . '</span></a>';
                         }
                         break;
                 case 2: // Custom course fields.
@@ -761,18 +755,18 @@ class course_renderer extends \core_course_renderer {
                 default: // Don't do anything.
             }
             if (!empty($cfooter)) {
-                // If one column, put footer to the left instead of above.
-                $cfooter = '<div class="card-footer ' . ($columns != 1 && $courseinfo['cardfooter'] != 5 ? 'text-center' : '') . '">' . $cfooter . '</div>'; // Card-Footer.
+                // If horizontal, the footer goes at the end of the right column instead of below the card.
+                $cfooter = '<div class="card-footer ' . (!$horizontal && $courseinfo['cardfooter'] != 5 ? 'text-center' : '') . '">' . $cfooter . '</div>'; // Card-Footer.
             }
         }
 
         // Card header.
-        // If one column, put header to the left instead of above.
-        if ($columns == 1) { // Start of left column.
+        // If horizontal, put the header to the left instead of above.
+        if ($horizontal) { // Start of left column.
             $content .= '<div class="col-lg-12 col-xl-4">';
         }
         if (!empty($cheader)) { // Header.
-            $content .= '<div class="card-header ' . ($columns != 1 ? 'text-center' : '') . '">' . $cheader . '</div>';
+            $content .= '<div class="card-header ' . (!$horizontal ? 'text-center' : '') . '">' . $cheader . '</div>';
         }
 
         // Course image.
@@ -796,8 +790,8 @@ class course_renderer extends \core_course_renderer {
             }
         }
 
-        // End of left column and start of right column - if in single column.
-        if ($columns == 1) {
+        // End of left column and start of right column - if horizontal.
+        if ($horizontal) {
             $content .= '</div>';
             $content .= '<div class="col-lg-12 col-xl-8">';
         }
@@ -854,7 +848,7 @@ class course_renderer extends \core_course_renderer {
             $content .= '<p class="cardprogressbar">' . $courseinfo['progressbar'] . '</p>';
         }
 
-        if ($columns == 1) {
+        if ($horizontal) {
             $content .= $cfooter;
             $content .= '</div>';
             $content .= '</div>';

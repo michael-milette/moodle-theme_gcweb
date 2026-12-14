@@ -24,24 +24,8 @@ namespace theme_gcweb\output;
  * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class course_list {
-    /** @var int The most course cards per row. */
-    public const MAX_COLUMNS = 4;
-
     /** @var string Course image aspect ratio used when the setting is missing or invalid (3:2). */
     public const DEFAULT_ASPECT = '66.6%';
-
-    /**
-     * The most course cards per row, from the theme setting. A "cols" URL parameter can override it for testing.
-     *
-     * @param \stdClass $config The theme settings.
-     * @return int Between 1 and MAX_COLUMNS.
-     */
-    public static function columns(\stdClass $config): int {
-        // The setting is stored as a 0-based index of the choices 1 to 4.
-        $default = (int) ($config->courselistcolumns ?? 2) + 1;
-        $columns = optional_param('cols', $default, PARAM_INT);
-        return max(1, min(self::MAX_COLUMNS, $columns));
-    }
 
     /**
      * Course image height as a percentage of its width, from the theme setting.
@@ -63,7 +47,6 @@ final class course_list {
     public static function css_variables(\stdClass $config): string {
         // CSS aspect-ratio is width / height. The setting is the height as a percentage of the width.
         $ratio = '100 / ' . rtrim(self::aspect($config), '%');
-        return '<style>:root{--gcweb-courselist-columns:' . self::columns($config)
-            . ';--gcweb-card-ratio:' . $ratio . ';}</style>';
+        return '<style>:root{--gcweb-card-ratio:' . $ratio . ';}</style>';
     }
 }

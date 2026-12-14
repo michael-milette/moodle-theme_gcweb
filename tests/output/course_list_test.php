@@ -34,24 +34,10 @@ namespace theme_gcweb\output;
 #[\PHPUnit\Framework\Attributes\CoversClass(course_list::class)]
 final class course_list_test extends \advanced_testcase {
     /**
-     * The 0-based Columns setting becomes the most cards per row, limited to 1 to 4.
-     */
-    public function test_columns(): void {
-        $this->assertSame(1, course_list::columns((object) ['courselistcolumns' => '0']));
-        $this->assertSame(4, course_list::columns((object) ['courselistcolumns' => '3']));
-        $this->assertSame(3, course_list::columns((object) []));
-
-        $_GET['cols'] = '9';
-        $this->assertSame(4, course_list::columns((object) ['courselistcolumns' => '0']));
-        unset($_GET['cols']);
-    }
-
-    /**
      * The aspect ratio setting becomes a CSS ratio, and an invalid value can't add CSS to the page.
      */
     public function test_css_variables(): void {
-        $css = course_list::css_variables((object) ['courselistcolumns' => '1', 'cardaspect' => '66.6%']);
-        $this->assertStringContainsString('--gcweb-courselist-columns:2;', $css);
+        $css = course_list::css_variables((object) ['cardaspect' => '66.6%']);
         $this->assertStringContainsString('--gcweb-card-ratio:100 / 66.6;', $css);
 
         $css = course_list::css_variables((object) ['cardaspect' => '50%;}body{display:none']);

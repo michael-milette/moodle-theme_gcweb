@@ -44,7 +44,7 @@ By using this theme, departments and agencies in the Government of Canada can fo
   `$CFG->nofixday = false;` to Moodle's `config.php` file.
 * The theme is now called "GCWeb" in Moodle (it was "GCWeb for Moodle LMS").
 * Removed the "MoodleNet profile ID" profile field setting. Moodle no longer
-  has this field.
+  has this field. Its saved value is deleted when the theme is upgraded.
 * Removed the Internet Explorer (IE) detection alert and its settings.
 * The course index is now a full-height panel on the left of the window, in
   dark blue (#26374A) with white text. On large screens the page moves over
@@ -80,9 +80,13 @@ By using this theme, departments and agencies in the Government of Canada can fo
   right end of the page title row.
 * The Government of Canada signature in the header is now the same size as on
   Canada.ca application pages, and it shrinks on narrower screens the same way.
-* The "Columns" course list setting now sets the most course cards per row on
-  the Home page, course category pages, the Dashboard and My courses (Course
-  overview, Card view). Fewer cards are shown when there is not enough space.
+* Course cards on the Home page, course category pages, the Dashboard and My
+  courses (Course overview, Card view) now keep a steady size of about 300 to
+  390 pixels wide, whatever space the list has (for example with or without
+  blocks). More space shows more cards per row instead of bigger cards. The
+  "Columns" course list setting was removed, along with its one-card-per-row
+  layout that showed the image beside the text. Its saved value is deleted when
+  the theme is upgraded.
 * The "Course image aspect ratio" setting now applies to the course card images
   on all of those pages.
 * My courses now uses the GCWeb page layout.

@@ -2177,48 +2177,52 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 }
 
 /*
- * Course card lists on the Home page, course category pages and the Dashboard ("Course overview" card view).
- * The "Columns" theme setting is the most cards per row (--gcweb-courselist-columns, set in the page head).
- * Fewer cards fit when the list is narrow, so each card stays at least about 260px wide.
+ * Course card lists on the Home page, course category pages, the Dashboard and My courses.
+ * Cards keep a steady size whatever space the list has (wide screen, blocks or no blocks), so
+ * more space shows more cards instead of bigger ones. Each row holds enough cards to keep them
+ * under --gcweb-card-max, but never so many that they drop below --gcweb-card-min. Both sizes
+ * include the gutter. A short list doesn't stretch its cards either.
  */
-.courses,
-.card-grid[data-region="card-deck"] {
-    container-type: inline-size;
-}
-.gcweb-course-grid > *,
-.card-grid[data-region="card-deck"]:not(.flex-nowrap) > *,
+.gcweb-course-grid,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap),
 .courses .card-columns {
-    --gcweb-fit: 1;
+    --gcweb-card-min: 300px;
+    --gcweb-card-max: 400px;
 }
-@container (min-width: 520px) {
-    .gcweb-course-grid > *,
-    .card-grid[data-region="card-deck"]:not(.flex-nowrap) > *,
-    .courses .card-columns {
-        --gcweb-fit: 2;
-    }
-}
-@container (min-width: 780px) {
-    .gcweb-course-grid > *,
-    .card-grid[data-region="card-deck"]:not(.flex-nowrap) > *,
-    .courses .card-columns {
-        --gcweb-fit: 3;
-    }
-}
-@container (min-width: 1040px) {
-    .gcweb-course-grid > *,
-    .card-grid[data-region="card-deck"]:not(.flex-nowrap) > *,
-    .courses .card-columns {
-        --gcweb-fit: 4;
-    }
+/* Fallback for browsers without CSS round(): as many cards as fit, each at least --gcweb-card-min. */
+.gcweb-course-grid,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--gcweb-card-min)), 1fr));
 }
 .gcweb-course-grid > *,
 .card-grid[data-region="card-deck"]:not(.flex-nowrap) > * {
-    flex: 0 0 auto;
-    width: calc(100% / min(var(--gcweb-courselist-columns, 3), var(--gcweb-fit)));
+    width: auto;
+    max-width: none;
+}
+@supports (width: calc(1px / max(1, round(2px / 1px, 1)))) {
+    .gcweb-course-grid,
+    .card-grid[data-region="card-deck"]:not(.flex-nowrap) {
+        display: flex;
+        container-type: inline-size;
+    }
+    /* 100cqw is the row width, gutters included, so each card plus its gutter gets an equal share. */
+    .row.gcweb-course-grid > *,
+    .card-grid[data-region="card-deck"]:not(.flex-nowrap) > * {
+        flex: 0 0 auto;
+        width: calc(100cqw / max(1, min(round(up, 100cqw / var(--gcweb-card-max), 1), round(down, 100cqw / var(--gcweb-card-min), 1))));
+    }
+}
+/* WET's Bootstrap 3 clearfix on .row would otherwise take up the first and last grid cells. */
+.gcweb-course-grid::before,
+.gcweb-course-grid::after,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap)::before,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap)::after {
+    content: none;
 }
 /* Layout: Masonry. */
 .courses .card-columns {
-    column-count: min(var(--gcweb-courselist-columns, 3), var(--gcweb-fit));
+    column-width: var(--gcweb-card-min);
     column-gap: 1.5rem;
 }
 .courses .card-columns .card {

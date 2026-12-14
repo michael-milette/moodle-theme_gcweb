@@ -32,7 +32,6 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('courselistlayout', 1); // Cards.
     $setdefault('filtercoursesbylang', '0'); // No.
     $setdefault('wraprecentlyaccessedcourses', 0); // Don't wrap the Dashboard's Recently Accessed Courses list.
-    $setdefault('courselistcolumns', 2); // 3 columns (0 based array).
     $setdefault('cardsummary', 1); // Show card summary.
     $setdefault('cardcustomfields', 1); // Show card custom fields.
     $setdefault('cardcontacts', 1); // Show card contacts (e.g. teachers).
@@ -63,16 +62,6 @@ for ($cnt = -3; $cnt <= 5; $cnt++) {
     $choices[$cnt] = get_string('courselistlayout' . $cnt, $themename);
 }
 $default = get_string('courselistlayout0', $themename);
-$setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Course List Columns
-$name = $themename . '/courselistcolumns';
-$title = get_string('courselistcolumns' , $themename);
-$description = get_string('courselistcolumns_desc', $themename);
-$choices = range(1, 4);
-$default = 2;
 $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
