@@ -87,10 +87,10 @@
                             {{/loggedin}}
                             {{#loggedin}}
                                 {{#showaccountsettings}}
-                                <li class="hidden-xs"><a class="btn account" href="{{{ accountsettingsurl }}}?id={{userid}}"><span class="glyphicon glyphicon-cog" aria-hidden="true"></span> {{# str }} accountsettings, theme_gcweb {{/ str }}</a></li>
+                                <li class="hidden-xs"><a class="btn account" href="{{{ accountsettingsurl }}}?id={{userid}}" title="{{# str }} accountsettings, theme_gcweb {{/ str }}"><span class="glyphicon glyphicon-cog" aria-hidden="true"></span><span class="gcweb-btn-text"> {{# str }} accountsettings, theme_gcweb {{/ str }}</span></a></li>
                                 {{/showaccountsettings}}
                                 {{#signouturl}}
-                                <li class="hidden-xs"><a class="btn signout" href="{{{ signouturl }}}"><span class="glyphicon glyphicon-off" aria-hidden="true"></span> {{# str }} signout, theme_gcweb {{/ str }}</a></li>
+                                <li class="hidden-xs"><a class="btn signout" href="{{{ signouturl }}}" title="{{# str }} signout, theme_gcweb {{/ str }}"><span class="glyphicon glyphicon-off" aria-hidden="true"></span><span class="gcweb-btn-text"> {{# str }} signout, theme_gcweb {{/ str }}</span></a></li>
                                 {{/signouturl}}
                             {{/loggedin}}
                         </ul>

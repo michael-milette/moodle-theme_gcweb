@@ -52,7 +52,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * The course secondary navigation (Course, Settings, Participants and so on)
   now uses the full width of the page.
 * The account items in the application bar stay on one line. On medium
-  screens the user menu shows only the user's picture.
+  screens (below 1200 pixels wide) the user menu shows only the user's picture,
+  and the "Edit mode" switch and the "Account settings" and "Sign out" buttons
+  show only their icons, to leave room for the site name. Screen readers still
+  announce their names, and the buttons show a tooltip.
 * Application bar plugin icons are white and appear side by side.
 * Application bar plugin icons (notifications, messages and others) now also
   appear on phones.

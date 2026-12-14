@@ -135,6 +135,11 @@ ul.app-list-account {
         min-width: 0;
         float: none;
     }
+    /* A long word in the site name wraps instead of running under the account items. */
+    .app-bar .app-name {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
     .app-bar .container > .row > nav {
         flex: 0 0 auto;
         width: auto;
@@ -532,9 +537,11 @@ a.disabled {
     line-height: 1.4;
     white-space: nowrap;
 }
-/* On phones, the switch keeps its accessible name but its text is hidden to save room, as in Boost. */
-@media (max-width: 767px) {
-    .app-bar .gcweb-editswitch .mds-switch-label {
+/* Below 1200px, the Edit mode switch and the account buttons show only their icons to leave room for the site name.
+   Their text stays available to screen readers, and the buttons have a tooltip. Boost does the same for the switch. */
+@media (max-width: 1199.98px) {
+    .app-bar .gcweb-editswitch .mds-switch-label,
+    .app-bar .app-list-account .gcweb-btn-text {
         position: absolute !important;
         width: 1px !important;
         height: 1px !important;
