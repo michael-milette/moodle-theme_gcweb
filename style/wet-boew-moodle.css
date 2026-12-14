@@ -1631,8 +1631,34 @@ a.btn-secondary:focus {
 #page.show-drawer-left .gcweb-courseindex-toggle {
     display: none;
 }
+/* The page title. On course pages, the course index button is to its left, as an icon. */
+.gcweb-page-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.gcweb-page-title > h1 {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* Move the title's spacing and red underline from the heading to the row, so the line also runs under the button. */
+.gcweb-page-title:has(> .gcweb-courseindex-toggle) {
+    margin: 23px 0 11.5px;
+    padding-bottom: 6.8px;
+    border-bottom: 1px solid #af3c43;
+}
+.gcweb-page-title:has(> .gcweb-courseindex-toggle) > h1 {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
 .gcweb-courseindex-toggle {
-    margin-bottom: 1rem;
+    flex: 0 0 auto;
+    padding: 6px 8px;
+}
+.gcweb-courseindex-toggle .icon {
+    min-width: 0;
+    margin: 0;
 }
 
 /* Course index colours and sizes. WET sets the root font size to 10px, so Moodle's rem sizes are set in px here. */

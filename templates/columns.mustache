@@ -36,20 +36,23 @@
                     {{{settingsmenu}}}
                 </div>
                 {{/settingsmenu}}
-                <h1 id="wb-cont"{{{ pageheadinghidden }}}>{{{ pageheading }}}</h1>
+                <div class="gcweb-page-title">
+                    {{#courseindex}}
+                    <button type="button" class="btn btn-default gcweb-courseindex-toggle"
+                            data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-courseindex"
+                            data-bs-toggle="tooltip" data-bs-placement="right" title="{{#str}} opendrawerindex, core {{/str}}">
+                        <span class="wb-inv">{{#str}} opendrawerindex, core {{/str}}</span>
+                        <span class="dir-rtl-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+                        <span class="dir-ltr-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                    </button>
+                    {{/courseindex}}
+                    <h1 id="wb-cont"{{{ pageheadinghidden }}}>{{{ pageheading }}}</h1>
+                </div>
                 {{#secondarymoremenu}}
                 <div class="secondary-navigation d-print-none">
                     {{> core/secondarymoremenu }}
                 </div>
                 {{/secondarymoremenu}}
-                {{#courseindex}}
-                <button type="button" class="btn btn-default gcweb-courseindex-toggle"
-                        data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-courseindex">
-                    <span class="dir-rtl-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
-                    <span class="dir-ltr-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
-                    {{#str}} opendrawerindex, core {{/str}}
-                </button>
-                {{/courseindex}}
                 <div id="page-content" class="row">
                     {{#contentpreblocks}}
                     <div id="region-content-pre" class="block-content-pre row">

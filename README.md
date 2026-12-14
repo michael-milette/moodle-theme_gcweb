@@ -65,6 +65,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * New setting: Main menu "More" (Header tab, on by default). When the main menu
   has more items than fit on one line, the extra items move into a "More" menu
   at the end, like in Moodle. Turn it off to keep the old behaviour.
+* On course pages, the "Open course index" button is now an icon to the left of
+  the page title, with a tooltip, instead of a full-width button.
+* Tooltips are readable again: their text was too small.
 * The "Columns" course list setting now sets the most course cards per row on
   the Home page, course category pages, the Dashboard and My courses (Course
   overview, Card view). Fewer cards are shown when there is not enough space.
