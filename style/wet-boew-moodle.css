@@ -83,6 +83,10 @@ ul.app-list-account {
 #wb-bc .row > .breadcrumb {
     width: auto;
 }
+/* WET resets the margin on the main menu but not on its dropdowns, so the theme's indent for all lists shifted them right. */
+.wb-menu .sm {
+    margin-left: 0;
+}
 /* Bootstrap 5 only defines the divider variables inside .dropdown-menu, so primary menu dividers in the WET menu had no border. */
 #wb-sm .dropdown-divider {
     --bs-dropdown-divider-bg: var(--bs-border-color-translucent);
