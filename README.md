@@ -87,6 +87,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   "Columns" course list setting was removed, along with its one-card-per-row
   layout that showed the image beside the text. Its saved value is deleted when
   the theme is upgraded.
+* Browsers now load the theme's latest styles after an upgrade or a cache purge,
+  instead of keeping an old copy.
 * The "Course image aspect ratio" setting now applies to the course card images
   on all of those pages.
 * My courses now uses the GCWeb page layout.

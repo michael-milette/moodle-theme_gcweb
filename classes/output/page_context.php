@@ -130,6 +130,7 @@ class page_context {
             'output' => $this->output,
             'wwwroot' => $CFG->wwwroot,
             'wetboew' => $this->wetboew_url(),
+            'stylesheet' => $this->stylesheet_url(),
             'lang' => $this->lang(),
             'langmenu' => $this->lang_menu(),
             'loggedin' => isloggedin() && !isguestuser(),
@@ -182,6 +183,23 @@ class page_context {
      */
     protected function wetboew_url(): string {
         return (new moodle_url('/theme/' . $this->page->theme->name . '/framework'))->out(false);
+    }
+
+    /**
+     * URL of the theme's own stylesheet.
+     *
+     * Includes a revision so browsers load the new file after an upgrade or a cache purge. In theme
+     * designer mode the theme revision is always -1, so the file's change time is used instead.
+     *
+     * @return string
+     */
+    protected function stylesheet_url(): string {
+        $file = '/style/wet-boew-moodle.css';
+        $rev = theme_get_revision();
+        if ($rev < 0) {
+            $rev = (int) filemtime($this->page->theme->dir . $file);
+        }
+        return (new moodle_url('/theme/' . $this->page->theme->name . $file, ['rev' => $rev]))->out(false);
     }
 
     /**
