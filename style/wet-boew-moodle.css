@@ -606,6 +606,10 @@ a.disabled {
     .app-bar .navbar-plugin-output .popover-region {
         position: static;
     }
+    /* Keep the unread count badge and the tray arrow on the bell itself. */
+    .app-bar .navbar-plugin-output .popover-region-toggle {
+        position: relative;
+    }
     .app-bar .navbar-plugin-output .popover-region-container {
         left: 15px;
         right: auto;
