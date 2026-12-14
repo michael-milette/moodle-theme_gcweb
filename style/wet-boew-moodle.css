@@ -1594,6 +1594,13 @@ a.btn-secondary:focus {
     border: none;
 }
 
+/* Tooltips: Bootstrap sizes them in rem, which is too small with WET's 10px root font size. Same sizes as in Boost. */
+.tooltip {
+    --bs-tooltip-font-size: 14px;
+    --bs-tooltip-padding-x: 8px;
+    --bs-tooltip-padding-y: 4px;
+}
+
 /* Course index: a full-height panel on the left of the window. On large screens the page moves over to make room for it. */
 
 /* The course index needs JavaScript. Without it, the course page still lists every section and activity. */
