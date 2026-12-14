@@ -68,6 +68,13 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * On course pages, the "Open course index" button is now an icon to the left of
   the page title, with a tooltip, instead of a full-width button.
 * Tooltips are readable again: their text was too small.
+* Moodle's "Edit mode" switch is now in the application bar, to the left of
+  the plugin icons. It replaces the "Turn editing on/off" button and the
+  three-dots course menu on course pages, and the "Customise this page" button
+  on the Dashboard. Course settings and other course links are in the course
+  navigation and its "More" menu.
+* Page actions such as "Bulk actions" in an editing course now appear at the
+  right end of the page title row.
 * The "Columns" course list setting now sets the most course cards per row on
   the Home page, course category pages, the Dashboard and My courses (Course
   overview, Card view). Fewer cards are shown when there is not enough space.
@@ -76,6 +83,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * My courses now uses the GCWeb page layout.
 * The "You are here" breadcrumb trail shows the full path again, as in
   Moodle 3.x (for example Dashboard > Courses > Course > Section > Activity).
+  Repeated items are removed, so the Home page shows "Home" instead of
+  "Home > Home".
 * We have completed initial development and specification design.
 * The theme is now compatible with Moodle LMS 3.9, 3.10 and 3.11.
 * The theme now supports H5P activity content types and the H5P Content Bank.
@@ -83,8 +92,6 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * Addressed several reported accessibility issues.
 * Dropped support for Internet Explorer (IE) 11. Added alert message for these users.
 
-  Repeated items are removed, so the Home page shows "Home" instead of
-  "Home > Home".
 TODO list:
 
 * Ongoing quality assurance and WCAG 2.2 level AA testing (and fixing).

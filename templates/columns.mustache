@@ -29,13 +29,8 @@
         <main role="main" property="mainContentOfPage" class="container">
 
             <div id="page" class="container-fluid{{#courseindexopen}} show-drawer-left{{/courseindexopen}}">
-                {{! Extra buttons and gear menu }}
+                {{! Extra buttons }}
                 {{>theme_gcweb/navbar}}
-                {{#settingsmenu}}
-                <div class="context-header-settings-menu">
-                    {{{settingsmenu}}}
-                </div>
-                {{/settingsmenu}}
                 <div class="gcweb-page-title">
                     {{#courseindex}}
                     <button type="button" class="btn btn-default gcweb-courseindex-toggle"
@@ -47,6 +42,11 @@
                     </button>
                     {{/courseindex}}
                     <h1 id="wb-cont"{{{ pageheadinghidden }}}>{{{ pageheading }}}</h1>
+                    <div class="header-actions-container ms-auto" data-region="header-actions-container">
+                        {{#headeractions}}
+                        <div class="header-action ms-2">{{{.}}}</div>
+                        {{/headeractions}}
+                    </div>
                 </div>
                 {{#secondarymoremenu}}
                 <div class="secondary-navigation d-print-none">

@@ -512,6 +512,40 @@ a.disabled {
 .app-bar .navbar-plugin-output > * > :is(a, button, [role="button"]).btn {
     background-color: transparent;
 }
+/* Moodle's "Edit mode" switch, left of the plugin icons. Sized in px because WET sets the root font size to 10px. */
+.app-bar .gcweb-editswitch .editmode-switch-form {
+    margin: 0 8px 0 0;
+    /* When Edit mode is on, the switch is red (Canada.ca danger red) instead of Moodle's blue. */
+    --mds-bg-interactive-primary-default: #d3080c;
+    --mds-bg-interactive-primary-default-light: #fbe5e5;
+    --mds-bg-interactive-primary-hover: #a90609;
+    --mds-bg-interactive-primary-disabled: #ed9c9e;
+}
+/* WET gives every label a bottom margin, which pushed the switch 2.5px above the other app bar items. */
+.app-bar .gcweb-editswitch .mds-switch-control {
+    gap: 8px;
+    margin-bottom: 0;
+}
+.app-bar .gcweb-editswitch .mds-switch-label {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+/* On phones, the switch keeps its accessible name but its text is hidden to save room, as in Boost. */
+@media (max-width: 767px) {
+    .app-bar .gcweb-editswitch .mds-switch-label {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+    }
+}
 /*
 .YAK .content-item-container:hover,
 .YAK .popover-region-container,
@@ -1641,16 +1675,22 @@ a.btn-secondary:focus {
     flex: 1 1 auto;
     min-width: 0;
 }
-/* Move the title's spacing and red underline from the heading to the row, so the line also runs under the button. */
-.gcweb-page-title:has(> .gcweb-courseindex-toggle) {
+/* Move the title's spacing and red underline from the heading to the row, so the line also runs under the buttons. */
+.gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) {
     margin: 23px 0 11.5px;
     padding-bottom: 6.8px;
     border-bottom: 1px solid #af3c43;
 }
-.gcweb-page-title:has(> .gcweb-courseindex-toggle) > h1 {
+.gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) > h1 {
     margin: 0;
     padding-bottom: 0;
     border-bottom: none;
+}
+/* Page actions, such as "Bulk edit" in a course, sit at the right end of the title row. */
+.gcweb-page-title > .header-actions-container {
+    display: flex;
+    flex: 0 0 auto;
+    align-self: center;
 }
 .gcweb-courseindex-toggle {
     flex: 0 0 auto;

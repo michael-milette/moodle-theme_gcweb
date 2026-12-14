@@ -17,8 +17,10 @@
 {{!
     @template theme_gcweb/navbar
 
-    This template renders the top navbar.
+    Buttons that the page adds above the page title, such as "Reset page to default" on the Dashboard.
 }}
+{{#pagebutton}}
                     <div id="navbar" class="context-header-settings-menu">
-                        {{{ output.settings_menu }}} {{{ pagebutton }}}
+                        {{{ pagebutton }}}
                     </div>
+{{/pagebutton}}

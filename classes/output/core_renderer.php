@@ -100,10 +100,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
         return $s;
     }
 
-    public function settings_menu() {
-        return $this->context_header_settings_menu();
-    }
-
     /**
      * The GCWeb template context for this page, built once and shared by the layout and header.
      *
@@ -556,30 +552,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
         }
 
         return $title;
-    }
-
-    /**
-     * Returns HTML to display a "Turn editing on/off" button in a form.
-     *
-     * @param moodle_url $url The URL + params to send through when clicking the button
-     * @return string HTML the button
-     */
-    public function edit_button(moodle_url $url, string $method = 'post') {
-        $url->param('sesskey', sesskey());
-        if ($this->page->user_is_editing()) {
-            $url->param('edit', 'off');
-            $btn = 'btn-danger';
-            $title = get_string('turneditingoff');
-            $icon = 'fa fa-power-off';
-        } else {
-            $url->param('edit', 'on');
-            $btn = 'btn-success';
-            $title = get_string('turneditingon');
-            $icon = 'fa fa-edit';
-        }
-        return html_writer::tag('a',
-                html_writer::start_tag('span', array('class' => $icon . ' icon-white')) .
-                html_writer::end_tag('span'), array('href' => $url, 'class' => 'btn ' . $btn, 'title' => $title));
     }
 
     /**

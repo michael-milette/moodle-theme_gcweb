@@ -72,6 +72,9 @@ $THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
 
 $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
 
+// Show Moodle's "Edit mode" switch in the application bar instead of "Turn editing on" and "Customise this page" buttons.
+$THEME->haseditswitch = true;
+
 // This is the function that returns the SCSS source for the main file in our theme.
 // Intentionally disabled (scssx): the theme's SCSS is broken, so styles come from the CSS files in the style/ folder.
 $THEME->scssx = function($theme) {

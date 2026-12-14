@@ -70,6 +70,9 @@
                         <h2 class="wb-inv">{{# str }} accountmenu, theme_gcweb {{/ str }}</h2>
                         <ul class="YAK app-list-account list-unstyled">
                             {{! Plugin icons show on all screen sizes. The other items have copies in the mobile bar below. }}
+                            {{#output.edit_switch}}
+                            <li class="nav-item gcweb-editswitch">{{{ . }}}</li>
+                            {{/output.edit_switch}}
                             <li class="nav-item navbar-plugin-output">{{{ output.navbar_plugin_output }}}</li>
                             {{#showaccountsettings}}{{! usermenu }}
                             <li class="nav-item align-items-center hidden-xs">{{{ output.user_menu }}}</li>
