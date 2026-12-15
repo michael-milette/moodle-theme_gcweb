@@ -53,6 +53,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
   now uses the full width of the page.
 * As in Moodle, the user menu button shows the user's picture and first name,
   not their full name.
+* The site name, main menu, breadcrumbs, page title, page content, "Report a
+  problem on this page" button and "Date modified" now line up on the same left
+  edge.
 * The account items in the application bar stay on one line. On medium
   screens (below 1200 pixels wide) the user menu shows only the user's picture,
   and the "Edit mode" switch and the "Account settings" and "Sign out" buttons

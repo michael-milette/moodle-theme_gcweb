@@ -1,5 +1,11 @@
 @charset "utf-8";
 
+/* The site name, main menu, breadcrumbs, page title, page content and page details all start at this distance from the
+   inside edge of the page container, so they line up. */
+:root {
+    --gcweb-page-inset: 6px;
+}
+
 body {
     font-family: 'Noto Sans', sans-serif;
     font-size: 16px;
@@ -137,6 +143,7 @@ ul.app-list-account {
     }
     /* A long word in the site name wraps instead of running under the account items. */
     .app-bar .app-name {
+        padding-left: var(--gcweb-page-inset);
         max-width: 100%;
         overflow-wrap: break-word;
     }
@@ -1245,9 +1252,12 @@ table caption {
     height: auto;
 }
 
-/* Fix Report a Problem button alignment. */
+/* Line up the Report a Problem button and the date modified with the page content. 1.1em is WET's padding on details. */
 .pagedetails summary.btn {
-    margin-left: -15px;
+    margin-left: calc(var(--gcweb-page-inset) - 1.1em);
+}
+#wb-dtmd {
+    margin-left: var(--gcweb-page-inset);
 }
 
 /* Add extenal icon for links with rel=external. */
@@ -1260,10 +1270,14 @@ a[rel~='external']:after {
     font-size: 1.6rem;
 }
 
-/* Align menu and breadcrumbs. */
-.wb-menu .menu,
+/* Line up the text of the first main menu item and the first breadcrumb with the page content.
+   The menu subtracts the first item's 16px padding and 1px border.
+   The breadcrumbs subtract the row's -7.5px gutter, the list's 15px padding and the link's 2px margin. */
+.wb-menu .menu {
+    margin-left: calc(var(--gcweb-page-inset) - 17px);
+}
 ol.breadcrumb {
-    margin-left: 15px;
+    margin-left: calc(var(--gcweb-page-inset) - 9.5px);
 }
 .breadcrumb {
     padding: 8px 15px 0 15px;
@@ -1755,6 +1769,10 @@ a.btn-secondary:focus {
     display: flex;
     align-items: flex-start;
     gap: 10px;
+    margin-left: var(--gcweb-page-inset);
+}
+#page-content {
+    padding-left: var(--gcweb-page-inset);
 }
 .gcweb-page-title > h1 {
     flex: 1 1 auto;
@@ -1762,7 +1780,8 @@ a.btn-secondary:focus {
 }
 /* Move the title's spacing and red underline from the heading to the row, so the line also runs under the buttons. */
 .gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) {
-    margin: 23px 0 11.5px;
+    margin-top: 23px;
+    margin-bottom: 11.5px;
     padding-bottom: 6.8px;
     border-bottom: 1px solid #af3c43;
 }
