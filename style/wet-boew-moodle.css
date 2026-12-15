@@ -812,6 +812,15 @@ a {
 .usermenu .action-menu-trigger .dropdown a.dropdown-toggle {
     color: white;
 }
+/* Give the user menu room to breathe: 228px wide (never wider than the screen) and about 37px per item. */
+.usermenu .dropdown-menu {
+    width: 228px;
+    max-width: calc(100vw - 1rem);
+}
+.usermenu .dropdown-menu .dropdown-item {
+    padding: 7px 16px;
+    white-space: normal;
+}
 /* User menu button: the picture, then the first name on wide screens, like Boost. */
 .usermenu .userbutton {
     display: inline-flex;

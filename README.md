@@ -52,7 +52,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * The course secondary navigation (Course, Settings, Participants and so on)
   now uses the full width of the page.
 * As in Moodle, the user menu button shows the user's picture and first name,
-  not their full name.
+  not their full name. The menu is 228 pixels wide (narrower on small phones),
+  with more space between items.
 * The site name, main menu, breadcrumbs, page title, page content, "Report a
   problem on this page" button and "Date modified" now line up on the same left
   edge.
