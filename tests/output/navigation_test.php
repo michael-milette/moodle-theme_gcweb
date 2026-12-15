@@ -112,6 +112,40 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
+     * The Register button only shows when visitors can create an account.
+     */
+    public function test_register_button_needs_self_registration(): void {
+        $this->resetAfterTest();
+        set_config('auth', 'email');
+        set_config('showregister', 1, 'theme_gcweb');
+
+        // Self registration disabled: no button, even if account creation on login is allowed.
+        set_config('registerauth', '');
+        set_config('authpreventaccountcreation', 0);
+        $header = $this->setup_page(null, 'standard')->page_context()->header();
+        $this->assertFalse($header['showregister']);
+
+        // Email-based self registration: the button links to Moodle's sign-up page.
+        set_config('registerauth', 'email');
+        $header = $this->setup_page(null, 'standard')->page_context()->header();
+        $this->assertTrue($header['showregister']);
+        $this->assertSame((new \moodle_url('/login/signup.php'))->out(false), $header['registerurl']);
+
+        // The theme setting can still hide it.
+        set_config('showregister', 0, 'theme_gcweb');
+        $header = $this->setup_page(null, 'standard')->page_context()->header();
+        $this->assertFalse($header['showregister']);
+
+        // A separate sign-up page shows the button even when Moodle's self registration is off.
+        set_config('showregister', 1, 'theme_gcweb');
+        set_config('registerauth', '');
+        set_config('alternateregisterurl', 'https://example.com/signup', 'theme_gcweb');
+        $header = $this->setup_page(null, 'standard')->page_context()->header();
+        $this->assertTrue($header['showregister']);
+        $this->assertSame('https://example.com/signup', $header['registerurl']);
+    }
+
+    /**
      * When "shownavdrawer" is off, only users who can update the course see the course index.
      */
     public function test_course_index_visibility(): void {

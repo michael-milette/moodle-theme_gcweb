@@ -298,11 +298,14 @@ class page_context {
         }
 
         require_once($CFG->libdir . '/authlib.php');
+        $alternateregisterurl = $this->config->alternateregisterurl ?? '';
+        // Only offer Register when an account can actually be created: through Moodle's
+        // self-registration or through a separate sign-up page set in alternateregisterurl.
         $links['showregister'] = !empty($this->config->showregister)
-            && (empty($CFG->authpreventaccountcreation) || signup_is_enabled())
+            && (!empty($alternateregisterurl) || signup_is_enabled())
             && $this->page->pagetype != 'login-signup';
         if ($links['showregister']) {
-            $url = empty($this->config->alternateregisterurl) ? '/login/signup.php' : $this->config->alternateregisterurl;
+            $url = empty($alternateregisterurl) ? '/login/signup.php' : $alternateregisterurl;
             $links['registerurl'] = (new moodle_url($url))->out(false);
         }
         if (!empty($this->config->showsignon) && $this->page->pagetype != 'login-index') {
