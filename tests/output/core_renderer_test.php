@@ -70,6 +70,24 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
+     * Like Boost, the user menu button shows the first name, not the full name.
+     */
+    public function test_user_menu_button_shows_first_name(): void {
+        global $USER;
+        $this->resetAfterTest();
+
+        $html = $this->render_user_menu(true, true);
+
+        $dom = new \DOMDocument();
+        $dom->loadHTML('<?xml encoding="utf-8"?>' . $html, LIBXML_NOERROR);
+        $xpath = new \DOMXPath($dom);
+        $firstname = $xpath->query('//*[contains(@class, "userbutton")]//*[contains(@class, "userfirstname")]')->item(0);
+        $this->assertNotNull($firstname);
+        $this->assertSame($USER->firstname, $firstname->textContent);
+        $this->assertStringNotContainsString(fullname($USER), $xpath->query('//*[contains(@class, "userbutton")]')->item(0)->textContent);
+    }
+
+    /**
      * The breadcrumb trail is complete, including the course and section that Boost leaves out.
      */
     public function test_navbar_shows_full_trail(): void {

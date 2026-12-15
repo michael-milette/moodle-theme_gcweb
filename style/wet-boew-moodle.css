@@ -805,6 +805,18 @@ a {
 .usermenu .action-menu-trigger .dropdown a.dropdown-toggle {
     color: white;
 }
+/* User menu button: the picture, then the first name on wide screens, like Boost. */
+.usermenu .userbutton {
+    display: inline-flex;
+    align-items: center;
+}
+.usermenu .userfirstname {
+    margin-inline: 0.5rem;
+    max-width: 20ch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
 .dropdown-menu > li > a:focus,
 .dropdown-menu > li > a:hover {
     background-color: #1177d1;

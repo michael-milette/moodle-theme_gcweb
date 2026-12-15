@@ -57,6 +57,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /** @var string[] Title identifiers of the links to leave out while the user menu is rendered. */
     protected array $hiddenusermenulinks = [];
 
+    /** @var string|null Button content to use for the user menu while it is rendered. */
+    protected ?string $usermenutrigger = null;
+
     /**
      * Returns '' which removes the default Moodle behaviour. We will deal with the language menu in a different way.
      * @return string empty string
@@ -115,11 +118,20 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /**
      * User menu, without the Profile and Log out links when the theme settings turn them off.
      *
+     * The menu button shows the user's picture and first name, like Boost, instead of the full name.
+     *
      * @param \stdClass|null $user A user object, usually $USER.
      * @param bool|null $withlinks true if a dropdown should be built.
      * @return string HTML fragment.
      */
     public function user_menu($user = null, $withlinks = null) {
+        global $USER;
+
+        $this->usermenutrigger = null;
+        if (isloggedin() && !isguestuser() && ($user === null || $user->id == $USER->id) && !during_initial_install()) {
+            $this->usermenutrigger = $this->user_menu_trigger();
+        }
+
         $config = get_config('theme_gcweb');
         $this->hiddenusermenulinks = [];
         if (empty($config->showumprofilelink)) {
@@ -133,22 +145,48 @@ class core_renderer extends \theme_boost\output\core_renderer {
             return parent::user_menu($user, $withlinks);
         } finally {
             $this->hiddenusermenulinks = [];
+            $this->usermenutrigger = null;
         }
     }
 
     /**
-     * Renders an action menu. While the user menu is rendered, leaves out the links it should hide.
+     * User menu button content, the same as in Boost: status notes, the user's picture, and the first name on wide screens.
+     *
+     * @return string HTML
+     */
+    protected function user_menu_trigger(): string {
+        $data = (new \core\navigation\output\primary($this->page))->get_user_menu($this);
+        $html = $this->render_from_template('core/user_menu_metadata', $data);
+        if (!empty($data['userfirstname'])) {
+            // Hidden from screen readers, as in Boost: the button is announced as "User menu".
+            $html .= html_writer::span(s($data['userfirstname']), 'userfirstname d-none d-xl-block',
+                ['dir' => 'auto', 'aria-hidden' => 'true']);
+        }
+        return html_writer::span($html, 'userbutton');
+    }
+
+    /**
+     * Renders an action menu. For the user menu, uses the GCWeb button and leaves out the links it should hide.
      *
      * @param action_menu $menu
      * @return string HTML
      */
     public function render_action_menu(action_menu $menu) {
-        if (empty($this->hiddenusermenulinks)) {
+        if (empty($this->hiddenusermenulinks) && $this->usermenutrigger === null) {
             return parent::render_action_menu($menu);
         }
         $hidden = $this->hiddenusermenulinks;
-        // Only filter the user menu itself, not menus rendered inside it.
+        $trigger = $this->usermenutrigger;
+        // Only change the user menu itself, not menus rendered inside it.
         $this->hiddenusermenulinks = [];
+        $this->usermenutrigger = null;
+
+        if ($trigger !== null) {
+            $menu->set_menu_trigger($trigger, 'nav-link');
+        }
+        if (empty($hidden)) {
+            return parent::render_action_menu($menu);
+        }
 
         // Same as core: we don't want the class icon there.
         $actions = $menu->get_secondary_actions();
