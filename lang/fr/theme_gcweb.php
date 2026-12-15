@@ -75,6 +75,8 @@ $string['region-content-post'] = 'Bas';
 // General tab (Unneeded blocks uses strings from the Boost theme).
 //
 $string['tabgeneral'] = 'Général';
+// $string['shownavdrawer'] = '';
+// $string['shownavdrawer_desc'] = '';
 
 //
 // Frontpage tab.
@@ -268,15 +270,6 @@ $string['confirmlogout'] = 'Confirmer fin de session';
 // $string['confirmlogout_desc'] = '';
 $string['alternatelogouturl'] = 'URL de déconnexion alternative';
 // $string['alternatelogouturl_desc'] = '';
-
-//
-// Nav Drawer tab.
-//
-// $string['navdrawersettings'] = '';
-// $string['shownavdrawer'] = '';
-// $string['shownavdrawer_desc'] = '';
-// $string['navdraweropen'] = '';
-// $string['navdraweropen_desc'] = '';
 
 //
 // About tab.

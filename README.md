@@ -81,8 +81,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   (Moodle's default), only site admins and managers, only when Edit mode is on
   (the default, so visitors see the page content first), or never.
 * The theme settings tabs were reorganised: General, Advanced, Frontpage,
-  Course lists, Profile, Header, Alerts, Footer, Login, Nav Drawer, Style guide
-  and About. The new Frontpage tab holds the Home page settings (title, heading,
+  Course lists, Profile, Header, Alerts, Footer, Login, Style guide and
+  About. The new Frontpage tab holds the Home page settings (title, heading,
   links to pages, hidden activities and Home page navigation). The new Login
   tab holds "Hide local login", "Confirm logout" and "Alternate logout URL".
   "Add site name to title" moved to the Header tab. Saved values are kept.
@@ -100,6 +100,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   (use "Moodle main menu items" on the Header tab to hide them everywhere), and
   Content bank is always in the course navigation for users allowed to use it.
   The saved values are deleted when the theme is upgraded.
+* The Nav Drawer tab was removed. "Show nav drawer to students" moved to the
+  General tab. The "Nav Drawer Default" setting was removed: like Moodle, the
+  course index now starts open until each user closes it, and Moodle remembers
+  that choice. Its saved value is deleted when the theme is upgraded.
 * Page actions such as "Bulk actions" in an editing course now appear at the
   right end of the page title row.
 * The Government of Canada signature in the header is now the same size as on

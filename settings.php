@@ -62,7 +62,6 @@ if ($ADMIN->fulltree) {
     require(__DIR__ . '/settings/alerts.php');
     require(__DIR__ . '/settings/footer.php');
     require(__DIR__ . '/settings/login.php');
-    require(__DIR__ . '/settings/navdrawer.php');
     require(__DIR__ . '/settings/styleguide.php');
     require(__DIR__ . '/settings/about.php');
 

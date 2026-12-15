@@ -57,5 +57,12 @@ function xmldb_theme_gcweb_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121502, 'theme', 'gcweb');
     }
 
+    if ($oldversion < 2026121503) {
+        // Course index default: Moodle 5 already opens it until the user closes it.
+        unset_config('navdraweropen', 'theme_gcweb');
+
+        upgrade_plugin_savepoint(true, 2026121503, 'theme', 'gcweb');
+    }
+
     return true;
 }

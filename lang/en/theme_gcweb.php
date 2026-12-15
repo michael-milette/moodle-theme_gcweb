@@ -75,6 +75,8 @@ $string['region-content-post'] = 'Bottom';
 // General tab (Unneeded blocks uses strings from the Boost theme).
 //
 $string['tabgeneral'] = 'General';
+$string['shownavdrawer'] = 'Show nav drawer to students';
+$string['shownavdrawer_desc'] = 'Show or hide the Moodle navigation drawer button and drawer to students. Non-editing teacher roles and above will always see it.';
 
 //
 // Frontpage tab.
@@ -268,15 +270,6 @@ $string['confirmlogout'] = 'Confirm logout';
 $string['confirmlogout_desc'] = 'Enable if you want users to be prompted when they attempt to logout.';
 $string['alternatelogouturl'] = 'Alternate Logout URL';
 $string['alternatelogouturl_desc'] = 'Alternate Logout URL will only be used for users logged-in using non-Manual or email-based self-registration accounts.<br>Example: https://www.example.com/logout';
-
-//
-// Nav Drawer tab.
-//
-$string['navdrawersettings'] = 'Nav Drawer';
-$string['shownavdrawer'] = 'Show nav drawer to students';
-$string['shownavdrawer_desc'] = 'Show or hide the Moodle navigation drawer button and drawer to students. Non-editing teacher roles and above will always see it.';
-$string['navdraweropen'] = 'Nav Drawer Default';
-$string['navdraweropen_desc'] = 'Nav Drawer should be open or close by default on each page when logged in. User preference overrides this.';
 
 //
 // About tab.

@@ -136,17 +136,13 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
-     * The course index starts open or closed from the theme setting, unless the user saved a choice.
+     * The course index starts open, as in Moodle, unless the user saved a choice.
      */
     public function test_course_index_open(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $course = $this->getDataGenerator()->create_course();
 
-        set_config('navdraweropen', '', 'theme_gcweb');
-        $this->assertFalse($this->navigation($this->setup_page($course, 'course'))->course_index_open());
-
-        set_config('navdraweropen', 'true', 'theme_gcweb');
         $this->assertTrue($this->navigation($this->setup_page($course, 'course'))->course_index_open());
 
         set_user_preference(navigation::COURSEINDEX_PREFERENCE, false);
@@ -201,7 +197,6 @@ final class navigation_test extends \advanced_testcase {
 
         $this->resetAfterTest();
         $this->setAdminUser();
-        set_config('navdraweropen', 'true', 'theme_gcweb');
         $course = $this->getDataGenerator()->create_course();
 
         $output = $this->setup_page($course, 'course');

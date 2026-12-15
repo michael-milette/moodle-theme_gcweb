@@ -193,7 +193,7 @@ class navigation {
     }
 
     /**
-     * Whether the course index starts open. Uses the user's saved choice, or the "navdraweropen" setting.
+     * Whether the course index starts open. Uses the user's saved choice, or open by default, as in Moodle.
      *
      * @return bool
      */
@@ -202,6 +202,6 @@ class navigation {
             return false;
         }
         // Same comparison as theme_boost: the drawer JavaScript saves the preference as a boolean.
-        return get_user_preferences(self::COURSEINDEX_PREFERENCE, !empty($this->config->navdraweropen)) == true;
+        return get_user_preferences(self::COURSEINDEX_PREFERENCE, true) == true;
     }
 }
