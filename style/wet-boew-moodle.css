@@ -1618,6 +1618,25 @@ a.dimmed_text:visited,
 .bg-danger {
     background-color: #f2dede !important;
 }
+/*
+ * The pale backgrounds above are for content. Moodle's status badges (for example on the
+ * Participants page) put white or dark text on them, so give badges solid colours instead.
+ */
+.badge.bg-success {
+    background-color: #357a32 !important;
+}
+.badge.bg-warning {
+    background-color: #f0ad4e !important;
+}
+
+/*
+ * Let in-place autocomplete lists (for example Roles on the Participants page) open over the
+ * content below a responsive table, instead of being cut off by the table's scroll area.
+ * The text in-place editor keeps position: relative for its instructions tooltip.
+ */
+.table-responsive .inplaceeditable-autocomplete.inplaceeditingon {
+    position: static;
+}
 
 /* Font size fix for activity types list displayed in course outline. */
 .course-content .section-summary .section-summary-activities .activity-count {

@@ -100,6 +100,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Short summaries don't get a button.
 * The unused "Scroll" course list option was removed. It never had a setting
   on the admin page.
+* Participants page: the role list that opens when you edit a user's roles is
+  no longer cut off inside the table, even when the course has only one
+  participant. The "Active" status is now dark green (#357A32) with white text
+  and the "Suspended" status is amber (#F0AD4E) with dark text, both readable
+  at WCAG AA contrast.
 * Browsers now load the theme's latest styles after an upgrade or a cache purge,
   instead of keeping an old copy.
 * The "Course image aspect ratio" setting now applies to the course card images
