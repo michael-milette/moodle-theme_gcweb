@@ -57,6 +57,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * The site name, main menu, breadcrumbs, page title, page content, "Report a
   problem on this page" button and "Date modified" now line up on the same left
   edge.
+* Main headings (h1) have a short red bar under them, as in the GC Design
+  System, instead of a thin line across the whole page.
 * The account items in the application bar stay on one line. On medium
   screens (below 1200 pixels wide) the user menu shows only the user's picture,
   and the "Edit mode" switch and the "Account settings" and "Sign out" buttons

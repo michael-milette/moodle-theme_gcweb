@@ -335,6 +335,24 @@ h1,
 .h1 {
     font-size: 34px;
 }
+/* Replace WET's full-width line under headings with the short red bar from the GC Design System. */
+h1 {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 6px;
+    margin-top: 8px;
+    background-color: #a62a1e;
+}
+@media (forced-colors: active) {
+    h1::after {
+        background-color: CanvasText;
+    }
+}
 h2,
 .h2 {
     font-size: 26px;
@@ -1787,17 +1805,13 @@ a.btn-secondary:focus {
     flex: 1 1 auto;
     min-width: 0;
 }
-/* Move the title's spacing and red underline from the heading to the row, so the line also runs under the buttons. */
+/* Move the title's spacing from the heading to the row, so the buttons line up with the heading. */
 .gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) {
     margin-top: 23px;
     margin-bottom: 11.5px;
-    padding-bottom: 6.8px;
-    border-bottom: 1px solid #af3c43;
 }
 .gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) > h1 {
     margin: 0;
-    padding-bottom: 0;
-    border-bottom: none;
 }
 /* Page actions, such as "Bulk edit" in a course, sit at the right end of the title row. */
 .gcweb-page-title > .header-actions-container {
