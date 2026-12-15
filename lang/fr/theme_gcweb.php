@@ -72,16 +72,16 @@ $string['region-content-post'] = 'Bas';
  ********************************************/
 
  //
-// General Settings tab.
+// General tab (Unneeded blocks uses strings from the Boost theme).
 //
-$string['hidelocallogin'] = 'Masquer la connexion locale';
-// $string['hidelocallogin_desc'] = '';
-$string['confirmlogout'] = 'Confirmer fin de session';
-// $string['confirmlogout_desc'] = '';
+$string['tabgeneral'] = 'Général';
+
+//
+// Frontpage tab.
+//
+$string['tabfrontpage'] = 'Page d\'accueil';
 // $string['showhometitle'] = '';
 // $string['showhometitle_desc'] = '';
-// $string['showaccountsettings'] = '';
-// $string['showaccountsettings_desc'] = '';
 // $string['hometitle'] = '';
 // $string['hometitle_desc'] = '';
 // $string['hidefrontpagelinkstopages'] = '';
@@ -94,8 +94,10 @@ $string['homesecondarynavalways'] = 'Activé (par défaut dans Moodle)';
 $string['homesecondarynavediting'] = 'Seulement en mode édition';
 $string['homesecondarynavmanagers'] = 'Administrateurs et gestionnaires seulement';
 $string['homesecondarynavnever'] = 'Désactivé (jamais affiché)';
-$string['titlesitename'] = 'Ajouter le nom du site titre';
-$string['titlesitename_desc'] = 'Ajouter le nom du site au balise HTML <em lang="en">title</em> de chaque page.';
+
+//
+// Course lists tab.
+//
 $string['courselistsettings'] = 'Listes des cours';
 // $string['courselistsettings_desc'] = '';
 // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
@@ -171,12 +173,14 @@ $string['filtercoursesbylang'] = 'Filtrer les cours par langue imposée';
 $string['filtercoursesbylang_desc'] = 'Les cours dont la langue est imposée, si définie, ne correspondent pas à la langue actuelle seront supprimés des listes de cours et des résultats de recherche.';
 
 //
-// Advanced Settings tab (none yet. Uses strings from Boost theme).
+// Advanced tab (the settings use strings from the Boost theme).
 //
+$string['tabadvanced'] = 'Avanc?';
 
 //
-// User Profile Fields tab (the rest are all built into Moodle).
+// Profile tab (the rest are all built into Moodle).
 //
+$string['tabprofile'] = 'Profil';
 // $string['showprofile_heading'] = '';
 // $string['showprofilesection_desc'] = '';
 
@@ -191,6 +195,8 @@ $string['sitetype-test'] = 'Expérimental';
 $string['sitetype-dev'] = 'Développement';
 $string['sitetype-qa'] = 'Assurance qualité';
 $string['sitetype-staging'] = 'Mise en scène';
+$string['titlesitename'] = 'Ajouter le nom du site titre';
+$string['titlesitename_desc'] = 'Ajouter le nom du site au balise HTML <em lang="en">title</em> de chaque page.';
 $string['showumprofilelink'] = 'Afficher le lien de profil ';
 $string['showumprofilelink_desc'] = 'Afficher ou masquer le lien de profil dans le menu utilisateur ';
 $string['showumlogoutlink'] = 'Afficher le lien de déconnexion';
@@ -199,16 +205,14 @@ $string['showsignon'] = 'Afficher le bouton <em>Se connecter</em>';
 // $string['showsignon_desc'] = '';
 $string['showregister'] = 'Afficher le bouton <em>S\'inscrire</em>';
 // $string['showregister_desc'] = '';
-$string['alternatelogouturl'] = 'URL de déconnexion alternative';
-// $string['alternatelogouturl_desc'] = '';
+// $string['showaccountsettings'] = '';
+// $string['showaccountsettings_desc'] = '';
 $string['showsearch'] = 'Afficher la recherche de cours ';
 // $string['showsearch_desc'] = '';
 $string['primarynavitems'] = 'Éléments du menu principal de Moodle';
 $string['primarynavitems_desc'] = 'Choisissez lesquels des liens que Moodle ajoute au début du menu principal sont affichés. Ce paramètre ne modifie pas le menu personnalisé : les liens que vous y avez ajoutés restent, même s\'ils portent le même nom. Les pages elles-mêmes ne sont pas désactivées. Le calendrier n\'est affiché qu\'aux invités. Si vous masquez Administration du site, les administrateurs peuvent toujours y accéder à /admin/ ou par un lien du menu personnalisé. Dans les cours, les paramètres du tiroir de navigation peuvent aussi masquer certains de ces liens.';
 $string['mainmenumore'] = 'Menu « Plus » du menu principal';
 $string['mainmenumore_desc'] = 'Lorsque le menu principal contient plus d\'éléments que ce qui tient sur une seule ligne, déplacer les éléments en trop dans un menu « Plus » à la fin du menu, comme le fait Moodle. Si ce paramètre est désactivé, les éléments en trop dépassent le bord droit de la page.';
-$string['wraprecentlyaccessedcourses'] = 'Sur le tableau de bord. ';
-// $string['wraprecentlyaccessedcourses_desc'] = '';
 $string['showhomebreadcrumbs'] = 'Fil d\'ariane sur la page principale';
 // $string['showhomebreadcrumbs_desc'] = '';
 $string['prebreadcrumbs'] = 'Débût du fil d\'ariane';
@@ -255,6 +259,17 @@ $string['footertext'] = 'Pied de page';
 $string['footertextdesc'] = 'Ajoutez du contenu optionnel dans la section pied de page Web.';
 
 //
+// Login tab.
+//
+$string['tablogin'] = 'Connexion';
+$string['hidelocallogin'] = 'Masquer la connexion locale';
+// $string['hidelocallogin_desc'] = '';
+$string['confirmlogout'] = 'Confirmer fin de session';
+// $string['confirmlogout_desc'] = '';
+$string['alternatelogouturl'] = 'URL de déconnexion alternative';
+// $string['alternatelogouturl_desc'] = '';
+
+//
 // Nav Drawer tab.
 //
 // $string['navdrawersettings'] = '';
@@ -270,9 +285,9 @@ $string['footertextdesc'] = 'Ajoutez du contenu optionnel dans la section pied d
 // $string['coursenavdrawermycourses_desc'] = '';
 
 //
-// About This Theme tab.
+// About tab.
 //
-$string['abouttheme'] = 'À propos du theme ';
+$string['abouttheme'] = 'À propos';
 
 /**************************************
  * Visible to everyone.

@@ -26,7 +26,7 @@
 defined('MOODLE_INTERNAL') || die;
 
 // User Profile Fields tab.
-$page = new admin_settingpage($themename . '_profilefields', get_string('profilefields', 'admin'));
+$page = new admin_settingpage($themename . '_profilefields', get_string('tabprofile', $themename));
 
 // List of user profile fields sections that we can show or hide.
 $profilefieldsections = ['pictureofuser', 'additionalnames', 'interests', 'optional'];

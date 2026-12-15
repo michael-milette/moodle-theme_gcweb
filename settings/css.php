@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die;
 
 // General settings.
-$page = new admin_settingpage($themename . '_advanced', get_string('advancedsettings', 'theme_boost'));
+$page = new admin_settingpage($themename . '_advanced', get_string('tabadvanced', $themename));
 
 // Initialize missing settings with defaults, or reset all settings when requested.
 if (empty(get_config($themename, 'init')) || $resettheme) {

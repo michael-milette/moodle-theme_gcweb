@@ -35,11 +35,10 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('showsignon', 1); // Yes.
     $setdefault('showregister', 1); // Yes.
     $setdefault('showaccountsettings', 1); // Yes.
-    $setdefault('alternatelogouturl', ''); // None.
+    $setdefault('titlesitename', 0); // No.
     $setdefault('showsearch', 1); // Yes.
     $setdefault('primarynavitems', implode(',', \theme_gcweb\output\navigation::PRIMARY_ITEMS)); // All.
     $setdefault('mainmenumore', 1); // Yes.
-    $setdefault('homesecondarynav', \theme_gcweb\output\navigation::HOMENAV_EDITING); // Only when editing.
     $setdefault('showhomebreadcrumbs', 1); // Yes.
     $setdefault('prebreadcrumbs', ''); // None.
 }
@@ -56,6 +55,15 @@ $choices['sitetype-qa'] = get_string('sitetype-qa', $themename);
 $choices['sitetype-staging'] = get_string('sitetype-staging', $themename);
 $default = '';
 $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
+// Add site name to Page Titles (title).
+$name = $themename . '/titlesitename';
+$title = get_string('titlesitename', $themename);
+$description = get_string('titlesitename_desc', $themename);
+$default = 0;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
@@ -104,15 +112,6 @@ $setting = new admin_setting_configcheckbox($name, $title, $description, $defaul
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
-// Custom alternate logout URL - only applicable for accounts other than Manual and Email-based self-registration.
-$name = $themename . '/alternatelogouturl';
-$title = get_string('alternatelogouturl', $themename);
-$description = get_string('alternatelogouturl_desc', $themename);
-$default = '';
-$setting = new admin_setting_configtext($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
 // Show Course Search field.
 $name = $themename . '/showsearch';
 $title = get_string('showsearch', $themename);
@@ -144,19 +143,6 @@ $title = get_string('mainmenumore', $themename);
 $description = get_string('mainmenumore_desc', $themename);
 $default = 1;
 $setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Front Page/Home Page secondary navigation (Home, Settings, Participants...).
-$name = $themename . '/homesecondarynav';
-$title = get_string('homesecondarynav', $themename);
-$description = get_string('homesecondarynav_desc', $themename);
-$default = \theme_gcweb\output\navigation::HOMENAV_EDITING;
-$choices = [];
-foreach (['always', 'managers', 'editing', 'never'] as $choice) {
-    $choices[$choice] = get_string('homesecondarynav' . $choice, $themename);
-}
-$setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 

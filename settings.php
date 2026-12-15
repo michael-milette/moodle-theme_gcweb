@@ -53,16 +53,18 @@ if ($ADMIN->fulltree) {
         }
     };
 
-    require('settings/general.php');
-    require('settings/css.php'); // TODO: Settings page is done however the theme does not include in the SCSS information.
-    require('settings/courselist.php');
-    require('settings/profilefields.php');
-    require('settings/header.php');
-    require('settings/alerts.php');
-    require('settings/footer.php');
-    require('settings/navdrawer.php');
-    require('settings/styleguide.php');
-    require('settings/about.php');
+    require(__DIR__ . '/settings/general.php');
+    require(__DIR__ . '/settings/css.php'); // TODO: Settings page is done however the theme does not include in the SCSS information.
+    require(__DIR__ . '/settings/frontpage.php');
+    require(__DIR__ . '/settings/courselist.php');
+    require(__DIR__ . '/settings/profilefields.php');
+    require(__DIR__ . '/settings/header.php');
+    require(__DIR__ . '/settings/alerts.php');
+    require(__DIR__ . '/settings/footer.php');
+    require(__DIR__ . '/settings/login.php');
+    require(__DIR__ . '/settings/navdrawer.php');
+    require(__DIR__ . '/settings/styleguide.php');
+    require(__DIR__ . '/settings/about.php');
 
     // First time or reset, set init flag.
     if (empty(get_config($themename, 'init')) || $resettheme) {

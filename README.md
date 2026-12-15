@@ -76,10 +76,23 @@ By using this theme, departments and agencies in the Government of Canada can fo
   three-dots course menu on course pages, and the "Customise this page" button
   on the Dashboard. Course settings and other course links are in the course
   navigation and its "More" menu.
-* New "Home page navigation" setting (Header tab) decides who sees the site
+* New "Home page navigation" setting (Frontpage tab) decides who sees the site
   navigation (Home, Settings, Participants and so on) on the Home page: always
   (Moodle's default), only site admins and managers, only when Edit mode is on
   (the default, so visitors see the page content first), or never.
+* The theme settings tabs were reorganised: General, Advanced, Frontpage,
+  Course lists, Profile, Header, Alerts, Footer, Login, Nav Drawer, Style guide
+  and About. The new Frontpage tab holds the Home page settings (title, heading,
+  links to pages, hidden activities and Home page navigation). The new Login
+  tab holds "Hide local login", "Confirm logout" and "Alternate logout URL".
+  "Add site name to title" moved to the Header tab. Saved values are kept.
+* New "Unneeded blocks" setting (General tab), like in Moodle's Boost theme.
+  Blocks listed there can't be added to pages. Default: navigation, settings
+  and course_list.
+* The "Wrap recently accessed courses list" setting was removed. In Moodle 5
+  the Recently accessed courses block pages through its courses with Next and
+  Previous buttons, so the setting no longer did anything. Its saved value is
+  deleted when the theme is upgraded.
 * Page actions such as "Bulk actions" in an editing course now appear at the
   right end of the page title row.
 * The Government of Canada signature in the header is now the same size as on

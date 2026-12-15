@@ -25,91 +25,20 @@
 defined('MOODLE_INTERNAL') || die;
 
 // General settings.
-$page = new admin_settingpage($themename . '_general', get_string('generalsettings', 'theme_boost'));
+$page = new admin_settingpage($themename . '_general', get_string('tabgeneral', $themename));
 
 // Initialize missing settings with defaults, or reset all settings when requested.
 if (empty(get_config($themename, 'init')) || $resettheme) {
-    $setdefault('hidelocallogin', 0); // Yes.
-    $setdefault('confirmlogout', 0); // No.
-    $setdefault('showhometitle', 1); // Yes.
-    $setdefault('hometitle', ''); // Home.
-    $setdefault('titlesitename', 0); // No.
-    $setdefault('hidefrontpagelinkstopages', 0); // No.
-    $setdefault('hideconditionallyhidden', 0); // No.
-    $setdefault('wraprecentlyaccessedcourses', 0); // No.
+    $setdefault('unaddableblocks', 'navigation,settings,course_list'); // Same as Boost.
 }
 
-// Hide local login form on login page.
-$name = $themename . '/hidelocallogin';
-$title = get_string('hidelocallogin', $themename);
-$description = get_string('hidelocallogin_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Enable logout confirmation screen.
-$name = $themename . '/confirmlogout';
-$title = get_string('confirmlogout', $themename);
-$description = get_string('confirmlogout_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Show Front Page/Home Page Title (h1).
-$name = $themename . '/showhometitle';
-$title = get_string('showhometitle', $themename);
-$description = get_string('showhometitle_desc', $themename);
-$default = 1;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Front Page/Home Page Title/heading (h1).
-$name = $themename . '/hometitle';
-$title = get_string('hometitle', $themename);
-$description = get_string('hometitle_desc', $themename);
-$default = get_string('home');
+// Blocks left out of the "Add a block" list: Navigation, Administration and Courses, like Boost.
+$name = $themename . '/unaddableblocks';
+$title = get_string('unaddableblocks', 'theme_boost');
+$description = get_string('unaddableblocks_desc', 'theme_boost');
+$default = 'navigation,settings,course_list';
 $setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_TEXT);
-$setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
-// Hide Front Page/Home Page links to pages.
-$name = $themename . '/hidefrontpagelinkstopages';
-$title = get_string('hidefrontpagelinkstopages', $themename);
-$description = get_string('hidefrontpagelinkstopages_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Hide Front Page/Home Page conditionally hidden activities.
-$name = $themename . '/hideconditionallyhidden';
-$title = get_string('hideconditionallyhidden', $themename);
-$description = get_string('hideconditionallyhidden_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Add site name to Page Titles (title).
-$name = $themename . '/titlesitename';
-$title = get_string('titlesitename', $themename);
-$description = get_string('titlesitename_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Wrap the Dashboard's Recently Accessed Courses list.
-$name = $themename . '/wraprecentlyaccessedcourses';
-$title = get_string('wraprecentlyaccessedcourses', $themename);
-$description = get_string('wraprecentlyaccessedcourses_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
-
-// Add the page after definiting all the settings!
+// Add the page after defining all the settings!
 $settings->add($page);

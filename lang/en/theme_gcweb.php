@@ -72,16 +72,16 @@ $string['region-content-post'] = 'Bottom';
  ********************************************/
 
 //
-// General Settings tab.
+// General tab (Unneeded blocks uses strings from the Boost theme).
 //
-$string['hidelocallogin'] = 'Hide local login';
-$string['hidelocallogin_desc'] = 'Hide the local login on the sign-in page. NOTE: Only enable this if all users are using an external authentication service such as Oauth2 or SAML or you have an alternate method of logging in.';
-$string['confirmlogout'] = 'Confirm logout';
-$string['confirmlogout_desc'] = 'Enable if you want users to be prompted when they attempt to logout.';
+$string['tabgeneral'] = 'General';
+
+//
+// Frontpage tab.
+//
+$string['tabfrontpage'] = 'Frontpage';
 $string['showhometitle'] = 'Show title on Front page';
 $string['showhometitle_desc'] = 'Show the page title on the Front page. If unchecked, title will be hidden.';
-$string['showaccountsettings'] = 'Show <em>Account Settings</em> button';
-$string['showaccountsettings_desc'] = 'Show or hide the Account Settings button in the header.';
 $string['hometitle'] = 'Custom heading on Front Page';
 $string['hometitle_desc'] = 'Specify a custom heading for the Front Page. Does not affect the page title tag.';
 $string['hidefrontpagelinkstopages'] = 'Hide links to pages on Front Page';
@@ -94,8 +94,10 @@ $string['homesecondarynavalways'] = 'On (Moodle\'s default)';
 $string['homesecondarynavediting'] = 'Only when editing is on';
 $string['homesecondarynavmanagers'] = 'Site admins and managers only';
 $string['homesecondarynavnever'] = 'Off (never show)';
-$string['titlesitename'] = 'Add site name to title';
-$string['titlesitename_desc'] = 'Add site name to title tag on each page.';
+
+//
+// Course lists tab.
+//
 $string['courselistsettings'] = 'Course lists';
 $string['courselistsettings_desc'] = 'When viewing course listings on the Front Page, All Courses, Categories and search results, you can choose what information to include, the layout of how it is going to look, and filter courses based on language and tags.';
 // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
@@ -171,12 +173,14 @@ $string['filtercoursesbylang'] = 'Filter courses by language';
 $string['filtercoursesbylang_desc'] = 'Courses whose forced language, if set, does not match the current language will be filtered out from course listings and search results.';
 
 //
-// Advanced Settings tab (none yet. Uses strings from Boost theme).
+// Advanced tab (the settings use strings from the Boost theme).
 //
+$string['tabadvanced'] = 'Advanced';
 
 //
-// User Profile Fields tab (the rest are all built into Moodle).
+// Profile tab (the rest are all built into Moodle).
 //
+$string['tabprofile'] = 'Profile';
 $string['showprofile_heading'] = 'Select the sections and fields to be displayed when user\'s edit their profile.';
 $string['showprofilesection_desc'] = 'Show the whole section.';
 
@@ -191,6 +195,8 @@ $string['sitetype-test'] = 'Experimental';
 $string['sitetype-dev'] = 'Development';
 $string['sitetype-qa'] = 'Quality assurance';
 $string['sitetype-staging'] = 'Staging';
+$string['titlesitename'] = 'Add site name to title';
+$string['titlesitename_desc'] = 'Add site name to title tag on each page.';
 $string['showumprofilelink'] = 'Show Profile link';
 $string['showumprofilelink_desc'] = 'Show or hide the Profile link in the User Menu';
 $string['showumlogoutlink'] = 'Show Log Out link';
@@ -199,16 +205,14 @@ $string['showsignon'] = 'Show <em>Sign in</em> button';
 $string['showsignon_desc'] = 'Show or hide the Sign In button in the header.';
 $string['showregister'] = 'Show <em>Register</em> button';
 $string['showregister_desc'] = 'Show or hide the Register button in the header. Note that hidding the Register button will not prevent users from creating new accounts. It just hides the button. If you want to disable new account creation completely, be sure to disable <strong>Email-based self-registration</strong> AND enable <strong>Prevent account creation when authenticating</strong>.';
-$string['alternatelogouturl'] = 'Alternate Logout URL';
-$string['alternatelogouturl_desc'] = 'Alternate Logout URL will only be used for users logged-in using non-Manual or email-based self-registration accounts.<br>Example: https://www.example.com/logout';
+$string['showaccountsettings'] = 'Show <em>Account Settings</em> button';
+$string['showaccountsettings_desc'] = 'Show or hide the Account Settings button in the header.';
 $string['showsearch'] = 'Show course search';
 $string['showsearch_desc'] = 'Show or hide the course search field in the header.';
 $string['primarynavitems'] = 'Moodle main menu items';
 $string['primarynavitems_desc'] = 'Choose which of the links that Moodle adds to the start of the main menu are shown. This does not change the custom menu: links you added there stay, even if they have the same names. The pages themselves are not turned off. Calendar is only shown to guests. If you hide Site administration, administrators can still go to it at /admin/ or through a custom menu link. On course pages, the Nav Drawer settings can also hide some of these links.';
 $string['mainmenumore'] = 'Main menu "More"';
 $string['mainmenumore_desc'] = 'When the main menu has more items than fit on one line, move the extra items into a "More" menu at the end of the menu, like Moodle does. If this is off, the extra items go past the right edge of the page.';
-$string['wraprecentlyaccessedcourses'] = 'Wrap Recently Accessed Courses list';
-$string['wraprecentlyaccessedcourses_desc'] = 'On the Dashboard.';
 $string['showhomebreadcrumbs'] = 'Breadcrumbs on Front Page';
 $string['showhomebreadcrumbs_desc'] = 'Enable breadcrumbs on the Front Page.';
 $string['prebreadcrumbs'] = 'Pre-breadcrumbs';
@@ -255,6 +259,17 @@ $string['footertext'] = 'Page footer';
 $string['footertextdesc'] = 'Add optional content into the footer section of your page.';
 
 //
+// Login tab.
+//
+$string['tablogin'] = 'Login';
+$string['hidelocallogin'] = 'Hide local login';
+$string['hidelocallogin_desc'] = 'Hide the local login on the sign-in page. NOTE: Only enable this if all users are using an external authentication service such as Oauth2 or SAML or you have an alternate method of logging in.';
+$string['confirmlogout'] = 'Confirm logout';
+$string['confirmlogout_desc'] = 'Enable if you want users to be prompted when they attempt to logout.';
+$string['alternatelogouturl'] = 'Alternate Logout URL';
+$string['alternatelogouturl_desc'] = 'Alternate Logout URL will only be used for users logged-in using non-Manual or email-based self-registration accounts.<br>Example: https://www.example.com/logout';
+
+//
 // Nav Drawer tab.
 //
 $string['navdrawersettings'] = 'Nav Drawer';
@@ -270,9 +285,9 @@ $string['coursenavdrawercontentbank_desc'] = 'Show the Content Bank link In the 
 $string['coursenavdrawermycourses_desc'] = 'Show the My Courses link and all courses in which the student is enrolled within a course. Uncheck to hide.';
 
 //
-// About This Theme tab.
+// About tab.
 //
-$string['abouttheme'] = 'About this theme';
+$string['abouttheme'] = 'About';
 
 /**************************************
  * Visible to everyone.
