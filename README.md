@@ -68,8 +68,12 @@ By using this theme, departments and agencies in the Government of Canada can fo
   "Sorry, you may not use this page".
 * The login page shows the "Is this your first time here?" box again when there
   are login instructions or visitors can sign up.
-* The sign-up page has a single heading and its fields line up, at the same
-  width as the login box. Form fields on other pages also line up correctly.
+* The sign-up page has a single heading and its fields line up under their
+  labels. Form fields on other pages also line up correctly.
+* Following GC Design System guidance, text fields in forms with labels above
+  the fields (such as sign-up, multi-factor authentication, feedback and quiz
+  password forms) are sized for the expected answer instead of stretching
+  across the page. They never extend past the edge of the screen.
 * Drop-down lists use the same text size and height as text fields.
 * The account items in the application bar stay on one line. On medium
   screens (below 1200 pixels wide) the user menu shows only the user's picture,

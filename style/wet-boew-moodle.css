@@ -1111,6 +1111,14 @@ a.eupopup-closebutton {
 .signupform {
     max-width: 500px;
 }
+/*
+ * GC Design System: size each field for the expected answer (from its size or cols attribute)
+ * instead of stretching it. Applies to every vertical form (sign-up, MFA, feedback, quiz preflight, modals).
+ */
+.mform.full-width-labels .fitem.row .form-control {
+    width: auto;
+    max-width: 100%;
+}
 .signupform .mform .fitem > .felement .btn:first-child {
     margin-left: 0;
 }
