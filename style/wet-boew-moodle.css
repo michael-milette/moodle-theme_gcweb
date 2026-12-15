@@ -1938,9 +1938,14 @@ a.btn-secondary:focus {
     padding-right: 0;
 }
 
-/* Fix font size for custom select dropdown lists */
-.custom-select {
+/* Fix font size for dropdown lists: Bootstrap uses rem, which WET sets to 10px. Match the height of text fields. */
+.custom-select,
+.form-select {
     font-size: inherit;
+}
+.form-select {
+    min-height: 37px;
+    padding-right: 32px;
 }
 
 /* Fix for alert boxes. */
