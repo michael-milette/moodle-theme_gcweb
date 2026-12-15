@@ -32,7 +32,7 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('courselistlayout', 1); // Cards.
     $setdefault('filtercoursesbylang', '0'); // No.
     $setdefault('wraprecentlyaccessedcourses', 0); // Don't wrap the Dashboard's Recently Accessed Courses list.
-    $setdefault('cardsummary', 1); // Show card summary.
+    $setdefault('cardsummary', 1); // Short course summary.
     $setdefault('cardcustomfields', 1); // Show card custom fields.
     $setdefault('cardcontacts', 1); // Show card contacts (e.g. teachers).
     $setdefault('cardaspect', '66.6%'); // Card course 3:2 image aspect ratio.
@@ -124,12 +124,16 @@ $setting = new admin_setting_configcheckbox($name, $title, $description, $defaul
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
-// Show card summary.
+// Course summary length.
 $name = $themename . '/cardsummary';
 $title = get_string('cardsummary', $themename);
 $description = get_string('cardsummary_desc', $themename);
-$default = 1;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$choices = [];
+for ($cnt = 0; $cnt <= 3; $cnt++) {
+    $choices[$cnt] = get_string('cardsummaryopt' . $cnt, $themename);
+}
+$default = 1; // Short.
+$setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 

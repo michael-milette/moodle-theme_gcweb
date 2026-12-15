@@ -57,6 +57,57 @@ require_once $CFG->dirroot . '/course/renderer.php';
 class course_renderer extends \core_course_renderer {
     protected $countcategories = 0;
 
+    /** @var int Course summary setting: none. */
+    const SUMMARY_NONE = 0;
+    /** @var int Course summary setting: short (first lines, with a "Show more" button). */
+    const SUMMARY_SHORT = 1;
+    /** @var int Course summary setting: medium (more lines, with a "Show more" button). */
+    const SUMMARY_MEDIUM = 2;
+    /** @var int Course summary setting: full length. */
+    const SUMMARY_FULL = 3;
+
+    /** @var bool Whether the card summary JavaScript has been added to the page. */
+    protected $cardsummaryjs = false;
+
+    /**
+     * Get the course summary length setting (cardsummary).
+     *
+     * Before it became a list, the setting was a checkbox: 0 still means none, and 1 means short.
+     *
+     * @return int One of the SUMMARY_* constants.
+     */
+    protected function summary_length(): int {
+        $length = (int) ($this->page->theme->settings->cardsummary ?? self::SUMMARY_SHORT);
+        return ($length >= self::SUMMARY_NONE && $length <= self::SUMMARY_FULL) ? $length : self::SUMMARY_SHORT;
+    }
+
+    /**
+     * Get the HTML for a course summary in a course list.
+     *
+     * Short and medium summaries are cut off on screen after a few lines, with a "Show more" button
+     * (theme_gcweb/card_summary). Screen readers always get the whole summary.
+     *
+     * @param array $courseinfo Course information, with 'coursesummary' and 'coursename'.
+     * @param string $classes CSS classes for the summary container.
+     * @param bool $canshorten False to always show the whole summary.
+     * @return string HTML.
+     */
+    protected function summary_html(array $courseinfo, string $classes, bool $canshorten = true): string {
+        $length = $this->summary_length();
+        if (!$canshorten || $length == self::SUMMARY_FULL || $courseinfo['coursesummary'] === '') {
+            return html_writer::div($courseinfo['coursesummary'], $classes);
+        }
+        if (!$this->cardsummaryjs) {
+            $this->page->requires->js_call_amd('theme_gcweb/card_summary', 'init');
+            $this->cardsummaryjs = true;
+        }
+        $size = $length == self::SUMMARY_MEDIUM ? 'medium' : 'short';
+        return html_writer::div($courseinfo['coursesummary'], $classes . ' gcweb-cardsummary-' . $size, [
+            'data-region' => 'gcweb-cardsummary',
+            'data-coursename' => $courseinfo['coursename'],
+        ]);
+    }
+
     /* Course contacts. */
     private function getcontacts($course) {
         $content = '';
@@ -198,7 +249,7 @@ class course_renderer extends \core_course_renderer {
                 if (!empty($this->page->theme->settings->cardcustomfields)) {
                     $header .= '<th scope="col" style="width:20%">' . get_string('moreinfo') . '</th>';
                 }
-                if (!empty($this->page->theme->settings->cardsummary)) {
+                if ($this->summary_length() != self::SUMMARY_NONE) {
                     $header .= '<th scope="col" style="width:35%">' . get_string('summary') . '</th>';
                 }
                 if (!empty($this->page->theme->settings->cardcontacts)) {
@@ -241,7 +292,7 @@ class course_renderer extends \core_course_renderer {
             }
 
             // Course summary.
-            if (!empty($this->page->theme->settings->cardsummary)) {
+            if ($this->summary_length() != self::SUMMARY_NONE) {
                 if ($systemcontext == 'page-site-index') {
                     $coursesummary = file_rewrite_pluginfile_urls($course->summary, 'pluginfile.php', $context->id, 'course', 'summary', null);
                 } else {
@@ -293,6 +344,8 @@ class course_renderer extends \core_course_renderer {
 
             // Course button (e.g. Enrol, More info).
             $courseinfo['coursetitle'] = format_string($course->fullname, false, ['context' => $context]);
+            $courseinfo['coursename'] = strip_tags(format_string($course->fullname, true,
+                ['context' => $context, 'escape' => false]));
             if (empty($this->page->theme->settings->cardbutton)) {
                 $courseinfo['coursetitle'] = '<span class="visually-hidden">' . $courseinfo['caption'] . '</span>' . $courseinfo['coursetitle'];
             }
@@ -349,8 +402,8 @@ class course_renderer extends \core_course_renderer {
                     if (!empty($this->page->theme->settings->cardcustomfields)) {
                         $extras .= '<td>'. $courseinfo['cardcustomfields'] . '</td>';
                     }
-                    if (!empty($this->page->theme->settings->cardsummary)) {
-                        $extras .= '<td>' . $courseinfo['coursesummary'] . '</td>';
+                    if ($this->summary_length() != self::SUMMARY_NONE) {
+                        $extras .= '<td>' . $this->summary_html($courseinfo, 'cardsummary') . '</td>';
                     }
                     if (!empty($this->page->theme->settings->cardcontacts)) {
                         $extras .= '<td>' . $courseinfo['cardcontacts'] . '</td>';
@@ -817,19 +870,15 @@ class course_renderer extends \core_course_renderer {
             $content .= $courseinfo['pixicons'];
         }
 
-        if (!empty($this->page->theme->settings->cardscroll)) {
-            $content .= '<div class="clearfix"></div>';
-            $content .= '<div class="card-content scroll">';
-        } else {
-            $content .= '<div class="card-content">';
-        }
+        $content .= '<div class="card-content">';
 
         if (!empty($courseinfo['cardcategory'] && $this->page->bodyid != 'page-course-index-category')) {
             $content .= '<div class="card-text small cardcategory">'. $courseinfo['cardcategory'] . '</div>';
         }
 
-        if (!empty($this->page->theme->settings->cardsummary)) {
-            $content .= '<div class="card-text cardsummary">'. $courseinfo['coursesummary'] . '</div>';
+        if ($this->summary_length() != self::SUMMARY_NONE) {
+            // Not shortened in the Expandable list, where the whole card is already collapsible.
+            $content .= $this->summary_html($courseinfo, 'card-text cardsummary', !$horizontal);
         }
 
         if (!empty($courseinfo['cardcontacts'])) {

@@ -87,6 +87,19 @@ By using this theme, departments and agencies in the Government of Canada can fo
   "Columns" course list setting was removed, along with its one-card-per-row
   layout that showed the image beside the text. Its saved value is deleted when
   the theme is upgraded.
+* Long course summaries in course lists (Home page and course category pages)
+  are now shortened, followed by a "Show more" button that reveals the rest.
+  The "Summary" setting on the Course lists tab replaces the old on/off
+  checkbox and sets the length: None, Short (4 lines, the default), Medium
+  (8 lines) or Full length. Sites that had summaries turned on get Short; sites
+  that had them off still show none. The summary is shortened as soon as the
+  page loads, so the page doesn't jump when JavaScript starts. The button works
+  with a keyboard and tells screen readers which course it belongs to and
+  whether the summary is expanded. Screen readers can always read the whole
+  summary, and moving keyboard focus to a link in the hidden part expands it.
+  Short summaries don't get a button.
+* The unused "Scroll" course list option was removed. It never had a setting
+  on the admin page.
 * Browsers now load the theme's latest styles after an upgrade or a cache purge,
   instead of keeping an old copy.
 * The "Course image aspect ratio" setting now applies to the course card images

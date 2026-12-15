@@ -2242,11 +2242,36 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 .courses .card-subtitle {
     font-size: smaller;
 }
-.courses .card-content.scroll {
-    height: 20rem;
-    overflow: auto;
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
+/*
+ * Long course summaries show their first lines until "Show more" is used (theme_gcweb/card_summary).
+ * The height is in lines, so it follows the user's text size and spacing. It applies as soon as
+ * Moodle marks the page as having JavaScript (body.jsenabled), so the page doesn't jump when the
+ * script starts. Without JavaScript, the whole summary shows.
+ */
+.gcweb-cardsummary-short {
+    --gcweb-summary-lines: 4;
+}
+.gcweb-cardsummary-medium {
+    --gcweb-summary-lines: 8;
+}
+.jsenabled [data-region="gcweb-cardsummary"]:not(.gcweb-cardsummary-expanded) {
+    max-height: calc(var(--gcweb-summary-lines) * 1.5em);
+    max-height: calc(var(--gcweb-summary-lines) * 1lh);
+    overflow: hidden;
+}
+.gcweb-cardsummary-toggle {
+    min-height: 2.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    text-align: start;
+    text-decoration: underline;
+}
+.gcweb-cardsummary-toggle:focus-visible {
+    outline: 2px solid #284142;
+    outline-offset: 2px;
+}
+.gcweb-cardsummary-toggle[hidden] {
+    display: none;
 }
 .courses .card-footer {
     padding: 0 1.25rem;
