@@ -36,7 +36,7 @@ final class navigation_test extends \advanced_testcase {
      * @return core_renderer The GCWeb core renderer for the page.
      */
     protected function setup_page(?\stdClass $course, string $layout): core_renderer {
-        global $PAGE;
+        global $OUTPUT, $PAGE;
 
         $PAGE = new \moodle_page();
         if ($course) {
@@ -49,7 +49,8 @@ final class navigation_test extends \advanced_testcase {
         $PAGE->set_pagelayout($layout);
         $PAGE->force_theme('gcweb');
         // Ask for the web renderer: in CLI, Moodle would return its CLI renderer.
-        return $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        return $OUTPUT;
     }
 
     /**
@@ -69,6 +70,7 @@ final class navigation_test extends \advanced_testcase {
     public function test_primary_items_hidden_on_course_pages(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
+        set_config('enablemyhome', 1);
         set_config('enablemycourses', 1);
         set_config('coursenavdrawermyhome', 0, 'theme_gcweb');
         set_config('coursenavdrawermycourses', 1, 'theme_gcweb');
@@ -94,6 +96,7 @@ final class navigation_test extends \advanced_testcase {
 
         $this->resetAfterTest();
         $this->setAdminUser();
+        set_config('enablemyhome', 1);
         set_config('enablemycourses', 1);
         set_config('custommenuitems', "Dashboard|/my/\nMy courses|/my/courses.php");
 
