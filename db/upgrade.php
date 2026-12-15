@@ -48,5 +48,14 @@ function xmldb_theme_gcweb_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121501, 'theme', 'gcweb');
     }
 
+    if ($oldversion < 2026121502) {
+        // Course page items: Moodle 5 shows the main menu and the course navigation the same on every page.
+        foreach (['sitehome', 'myhome', 'mycourses', 'calendar', 'privatefiles', 'contentbank'] as $item) {
+            unset_config('coursenavdrawer' . $item, 'theme_gcweb');
+        }
+
+        upgrade_plugin_savepoint(true, 2026121502, 'theme', 'gcweb');
+    }
+
     return true;
 }

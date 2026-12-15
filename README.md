@@ -93,6 +93,13 @@ By using this theme, departments and agencies in the Government of Canada can fo
   the Recently accessed courses block pages through its courses with Next and
   Previous buttons, so the setting no longer did anything. Its saved value is
   deleted when the theme is upgraded.
+* Removed the Nav Drawer tab settings that showed or hid Home, Dashboard,
+  My courses, Calendar, Private files and Content bank inside a course. Moodle 5
+  shows the same main menu on every page and puts Content bank in the course
+  navigation. Course pages now show the same main menu items as other pages
+  (use "Moodle main menu items" on the Header tab to hide them everywhere), and
+  Content bank is always in the course navigation for users allowed to use it.
+  The saved values are deleted when the theme is upgraded.
 * Page actions such as "Bulk actions" in an editing course now appear at the
   right end of the page title row.
 * The Government of Canada signature in the header is now the same size as on

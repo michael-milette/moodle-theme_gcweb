@@ -65,29 +65,6 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
-     * The course navigation settings hide primary navigation items on course pages only.
-     */
-    public function test_primary_items_hidden_on_course_pages(): void {
-        $this->resetAfterTest();
-        $this->setAdminUser();
-        set_config('enablemycourses', 1);
-        set_config('coursenavdrawermyhome', 0, 'theme_gcweb');
-        set_config('coursenavdrawermycourses', 1, 'theme_gcweb');
-        $course = $this->getDataGenerator()->create_course();
-
-        $sitekeys = array_column($this->navigation($this->setup_page(null, 'standard'))->primary_items(), 'key');
-        $this->assertContains('myhome', $sitekeys);
-        $this->assertContains('mycourses', $sitekeys);
-
-        $items = $this->navigation($this->setup_page($course, 'course'))->primary_items();
-        $coursekeys = array_column($items, 'key');
-        $this->assertNotContains('myhome', $coursekeys);
-        $this->assertContains('mycourses', $coursekeys);
-        $this->assertEmpty(reset($items)['divider'] ?? false);
-        $this->assertEmpty(end($items)['divider'] ?? false);
-    }
-
-    /**
      * The "primarynavitems" setting hides Moodle's own menu items on all pages, but never the custom menu items.
      */
     public function test_primary_items_hidden_by_site_setting(): void {

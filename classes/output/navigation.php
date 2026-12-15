@@ -52,18 +52,6 @@ class navigation {
     /** @var string Home page secondary navigation: never shown. */
     public const HOMENAV_NEVER = 'never';
 
-    /**
-     * Primary navigation keys that can be hidden on course pages, by theme setting.
-     *
-     * The settings keep their legacy "coursenavdrawer" names so saved values carry over from Moodle 3.x.
-     */
-    protected const COURSE_PRIMARY_ITEMS = [
-        'coursenavdrawersitehome' => 'home',
-        'coursenavdrawermyhome' => 'myhome',
-        'coursenavdrawermycourses' => 'mycourses',
-        'coursenavdrawercalendar' => 'calendar',
-    ];
-
     /** @var string|null Cached course index HTML. */
     protected ?string $courseindex = null;
 
@@ -111,26 +99,17 @@ class navigation {
     /**
      * Primary navigation keys hidden on this page by the theme settings.
      *
-     * The "primarynavitems" setting applies to all pages. The course navigation settings also apply on course pages.
+     * The "primarynavitems" setting lists the items to show on all pages.
      *
      * @return string[]
      */
     protected function hidden_primary_keys(): array {
-        $hidden = [];
-        // The setting lists the items to show. If it was never saved, for example right after an upgrade, show them all.
+        // If the setting was never saved, for example right after an upgrade, show them all.
         $shown = $this->config->primarynavitems ?? null;
-        if ($shown !== null) {
-            $hidden = array_diff(self::PRIMARY_ITEMS, explode(',', $shown));
+        if ($shown === null) {
+            return [];
         }
-        if (!in_array($this->page->pagelayout, ['course', 'incourse'], true)) {
-            return $hidden;
-        }
-        foreach (self::COURSE_PRIMARY_ITEMS as $setting => $key) {
-            if (empty($this->config->$setting)) {
-                $hidden[] = $key;
-            }
-        }
-        return $hidden;
+        return array_values(array_diff(self::PRIMARY_ITEMS, explode(',', $shown)));
     }
 
     /**
@@ -163,12 +142,6 @@ class navigation {
     public function secondary(): array|false {
         if (!$this->shows_secondary()) {
             return false;
-        }
-        if (in_array($this->page->pagelayout, ['course', 'incourse'], true) && empty($this->config->coursenavdrawercontentbank)) {
-            $contentbank = $this->page->secondarynav->find('contentbank', null);
-            if ($contentbank) {
-                $contentbank->remove();
-            }
         }
         $tablist = $this->page->has_tablist_secondary_navigation();
         $moremenu = new more_menu($this->page->secondarynav, 'nav-tabs', true, $tablist);

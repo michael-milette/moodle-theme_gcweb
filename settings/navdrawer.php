@@ -26,15 +26,11 @@ defined('MOODLE_INTERNAL') || die;
 
 // Nav Drawer settings.
 $page = new admin_settingpage($themename . '_navdrawer', get_string('navdrawersettings', 'theme_gcweb'));
-$draweritems = ['myhome', 'sitehome', 'calendar', 'privatefiles', 'contentbank', 'mycourses'];
 
 // Initialize missing settings with defaults, or reset all settings when requested.
 if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('shownavdrawer', 1); // Yes.
     $setdefault('navdraweropen', 'true'); // Open.
-    foreach ($draweritems as $item) { // Show/Hide some items in Nav Drawer when in a course.
-        $setdefault('coursenavdrawer' . $item, ($item == 'contentbank' ? '1' : '0')); // No, except Content Bank.
-    }
 }
 
 // Show Nav Drawer to Students.
@@ -56,16 +52,6 @@ $setting = new admin_setting_configselect($name, $title, $description, $default,
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
-// Show/Hide some items in Nav Drawer when in a course.
-foreach ($draweritems as $item) {
-    $name = $themename . '/coursenavdrawer' . $item;
-    $title = get_string($item, ($item == 'calendar' ? $item : 'moodle'));
-    $description = get_string('coursenavdrawer' . $item . '_desc', $themename);
-    $default = ($item == 'contentbank' ? '1' : '0');
-    $setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-    $setting->set_updatedcallback('theme_reset_all_caches');
-    $page->add($setting);
-}
 
 // Add the page after defining all the settings!
 $settings->add($page);

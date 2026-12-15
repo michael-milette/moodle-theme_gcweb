@@ -277,12 +277,6 @@ $string['shownavdrawer'] = 'Show nav drawer to students';
 $string['shownavdrawer_desc'] = 'Show or hide the Moodle navigation drawer button and drawer to students. Non-editing teacher roles and above will always see it.';
 $string['navdraweropen'] = 'Nav Drawer Default';
 $string['navdraweropen_desc'] = 'Nav Drawer should be open or close by default on each page when logged in. User preference overrides this.';
-$string['coursenavdrawersitehome_desc'] = 'Show the Home link In the Nav Drawer within a course. Uncheck to hide.';
-$string['coursenavdrawermyhome_desc'] = 'Show the Dashboard link In the Nav Drawer within a course. Uncheck to hide.';
-$string['coursenavdrawercalendar_desc'] = 'Show the Calendar link In the Nav Drawer within a course. Uncheck to hide.';
-$string['coursenavdrawerprivatefiles_desc'] = 'Show the Private Files link In the Nav Drawer within a course. Uncheck to hide.';
-$string['coursenavdrawercontentbank_desc'] = 'Show the Content Bank link In the Nav Drawer within a course. Uncheck to hide.';
-$string['coursenavdrawermycourses_desc'] = 'Show the My Courses link and all courses in which the student is enrolled within a course. Uncheck to hide.';
 
 //
 // About tab.

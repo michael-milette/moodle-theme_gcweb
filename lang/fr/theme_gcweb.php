@@ -277,12 +277,6 @@ $string['alternatelogouturl'] = 'URL de déconnexion alternative';
 // $string['shownavdrawer_desc'] = '';
 // $string['navdraweropen'] = '';
 // $string['navdraweropen_desc'] = '';
-// $string['coursenavdrawersitehome_desc'] = '';
-// $string['coursenavdrawermyhome_desc'] = '';
-// $string['coursenavdrawercalendar_desc'] = '';
-// $string['coursenavdrawerprivatefiles_desc'] = '';
-// $string['coursenavdrawercontentbank_desc'] = '';
-// $string['coursenavdrawermycourses_desc'] = '';
 
 //
 // About tab.
