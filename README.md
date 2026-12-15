@@ -76,6 +76,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   three-dots course menu on course pages, and the "Customise this page" button
   on the Dashboard. Course settings and other course links are in the course
   navigation and its "More" menu.
+* New "Home page navigation" setting (Header tab) decides who sees the site
+  navigation (Home, Settings, Participants and so on) on the Home page: always
+  (Moodle's default), only site admins and managers, only when Edit mode is on
+  (the default, so visitors see the page content first), or never.
 * Page actions such as "Bulk actions" in an editing course now appear at the
   right end of the page title row.
 * The Government of Canada signature in the header is now the same size as on

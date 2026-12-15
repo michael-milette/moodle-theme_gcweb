@@ -70,7 +70,6 @@ final class navigation_test extends \advanced_testcase {
     public function test_primary_items_hidden_on_course_pages(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
-        set_config('enablemyhome', 1);
         set_config('enablemycourses', 1);
         set_config('coursenavdrawermyhome', 0, 'theme_gcweb');
         set_config('coursenavdrawermycourses', 1, 'theme_gcweb');
@@ -175,6 +174,46 @@ final class navigation_test extends \advanced_testcase {
 
         set_user_preference(navigation::COURSEINDEX_PREFERENCE, false);
         $this->assertFalse($this->navigation($this->setup_page($course, 'course'))->course_index_open());
+    }
+
+    /**
+     * The "homesecondarynav" setting decides who sees the Home page secondary navigation. Other pages always show it.
+     */
+    public function test_home_page_secondary_navigation_setting(): void {
+        global $USER;
+
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $user = $generator->create_user();
+        $shown = function (): bool {
+            return $this->navigation($this->setup_page(get_site(), 'frontpage'))->shows_secondary();
+        };
+
+        // Never saved, as right after an upgrade: only in edit mode.
+        unset_config('homesecondarynav', 'theme_gcweb');
+        $this->setAdminUser();
+        $this->assertFalse($shown());
+        $USER->editing = 1;
+        $this->assertTrue($shown());
+
+        set_config('homesecondarynav', navigation::HOMENAV_NEVER, 'theme_gcweb');
+        $this->assertFalse($shown());
+        $this->assertFalse($this->navigation($this->setup_page(get_site(), 'frontpage'))->overflow());
+
+        set_config('homesecondarynav', navigation::HOMENAV_MANAGERS, 'theme_gcweb');
+        $USER->editing = 0;
+        $this->assertTrue($shown());
+        $this->setUser($user);
+        $this->assertFalse($shown());
+
+        set_config('homesecondarynav', navigation::HOMENAV_ALWAYS, 'theme_gcweb');
+        $this->assertTrue($shown());
+
+        // Course pages are not affected.
+        set_config('homesecondarynav', navigation::HOMENAV_NEVER, 'theme_gcweb');
+        $this->setAdminUser();
+        $this->assertTrue($this->navigation($this->setup_page($course, 'course'))->shows_secondary());
     }
 
     /**

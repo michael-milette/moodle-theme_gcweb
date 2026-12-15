@@ -39,6 +39,7 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('showsearch', 1); // Yes.
     $setdefault('primarynavitems', implode(',', \theme_gcweb\output\navigation::PRIMARY_ITEMS)); // All.
     $setdefault('mainmenumore', 1); // Yes.
+    $setdefault('homesecondarynav', \theme_gcweb\output\navigation::HOMENAV_EDITING); // Only when editing.
     $setdefault('showhomebreadcrumbs', 1); // Yes.
     $setdefault('prebreadcrumbs', ''); // None.
 }
@@ -143,6 +144,19 @@ $title = get_string('mainmenumore', $themename);
 $description = get_string('mainmenumore_desc', $themename);
 $default = 1;
 $setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
+// Front Page/Home Page secondary navigation (Home, Settings, Participants...).
+$name = $themename . '/homesecondarynav';
+$title = get_string('homesecondarynav', $themename);
+$description = get_string('homesecondarynav_desc', $themename);
+$default = \theme_gcweb\output\navigation::HOMENAV_EDITING;
+$choices = [];
+foreach (['always', 'managers', 'editing', 'never'] as $choice) {
+    $choices[$choice] = get_string('homesecondarynav' . $choice, $themename);
+}
+$setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 

@@ -43,6 +43,15 @@ class navigation {
      */
     public const PRIMARY_ITEMS = ['home', 'myhome', 'mycourses', 'calendar', 'siteadminnode'];
 
+    /** @var string Home page secondary navigation: always shown, as in Moodle. */
+    public const HOMENAV_ALWAYS = 'always';
+    /** @var string Home page secondary navigation: only for users who can edit the Home page (admins and managers). */
+    public const HOMENAV_MANAGERS = 'managers';
+    /** @var string Home page secondary navigation: only when edit mode is on. */
+    public const HOMENAV_EDITING = 'editing';
+    /** @var string Home page secondary navigation: never shown. */
+    public const HOMENAV_NEVER = 'never';
+
     /**
      * Primary navigation keys that can be hidden on course pages, by theme setting.
      *
@@ -125,12 +134,34 @@ class navigation {
     }
 
     /**
+     * Whether this page shows the secondary navigation.
+     *
+     * On the Home page, the "homesecondarynav" setting decides. If it was never saved, show it only in edit mode.
+     *
+     * @return bool
+     */
+    public function shows_secondary(): bool {
+        if (!$this->page->has_secondary_navigation()) {
+            return false;
+        }
+        if ($this->page->pagelayout !== 'frontpage') {
+            return true;
+        }
+        return match ($this->config->homesecondarynav ?? self::HOMENAV_EDITING) {
+            self::HOMENAV_ALWAYS => true,
+            self::HOMENAV_MANAGERS => has_capability('moodle/course:update', $this->page->context),
+            self::HOMENAV_NEVER => false,
+            default => $this->page->user_is_editing(),
+        };
+    }
+
+    /**
      * Secondary navigation (course and activity tabs) exported for the core/moremenu template.
      *
      * @return array|false False if the page has no secondary navigation.
      */
     public function secondary(): array|false {
-        if (!$this->page->has_secondary_navigation()) {
+        if (!$this->shows_secondary()) {
             return false;
         }
         if (in_array($this->page->pagelayout, ['course', 'incourse'], true) && empty($this->config->coursenavdrawercontentbank)) {
@@ -150,7 +181,7 @@ class navigation {
      * @return array|false
      */
     public function overflow(): array|false {
-        if (!$this->page->has_secondary_navigation()) {
+        if (!$this->shows_secondary()) {
             return false;
         }
         $overflowdata = $this->page->secondarynav->get_overflow_menu_data();
