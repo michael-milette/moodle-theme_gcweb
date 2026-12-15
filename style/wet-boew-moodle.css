@@ -1095,6 +1095,21 @@ a.eupopup-closebutton {
 .pagelayout-login h2.card-header {
     margin-top: 0;
 }
+/* Login box: 500px wide on larger screens, full width on phones, lined up with the page heading. */
+@media (min-width: 768px) {
+    .pagelayout-login .gcweb-login-col {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 100%;
+    }
+    .pagelayout-login .gcweb-login-col > .card {
+        width: 500px;
+        max-width: 100%;
+    }
+}
+.pagelayout-login .gcweb-login-col .btn {
+    margin-left: 0;
+}
 
 /* Popup help. */
 .popover {

@@ -59,6 +59,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
   edge.
 * Main headings (h1) have a short red bar under them, as in the GC Design
   System, instead of a thin line across the whole page.
+* The login form is left-aligned with the page heading, has no border and is
+  500 pixels wide (full width on phones). The "Log in" button is a normal-size
+  button instead of stretching across the form.
 * The account items in the application bar stay on one line. On medium
   screens (below 1200 pixels wide) the user menu shows only the user's picture,
   and the "Edit mode" switch and the "Account settings" and "Sign out" buttons
