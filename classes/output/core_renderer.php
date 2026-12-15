@@ -453,7 +453,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         $title = get_string('signout', 'theme_gcweb');
                         break;
                     case 'login-signup': // Register.
-                        $title = get_string('register', 'theme_gcweb') . ' : ' . $title;
+                        // Not the page title: since Moodle 4.2 it ends with the site name.
+                        $title = get_string('register', 'theme_gcweb') . ' : ' . get_string('newaccount');
                         break;
                 }
                 break;
@@ -610,6 +611,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $context->cookieshelpiconformatted = $this->help_icon('cookiesenabled');
         }
         $context->errorformatted = $this->error_text($context->error);
+        // Moodle 4.x+ no longer exports this flag. Show the "Is this your first time here?" box, as before,
+        // when there are instructions or visitors can sign up.
+        $context->hasinstructions = !empty($context->instructions) || !empty($context->cansignup);
         $url = $this->get_logo_url();
         if ($url) {
             $url = $url->out(false);

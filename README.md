@@ -66,6 +66,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Self registration is turned on in Manage authentication, or when an
   alternate sign-up page is set. Before, it could link to a page that showed
   "Sorry, you may not use this page".
+* The login page shows the "Is this your first time here?" box again when there
+  are login instructions or visitors can sign up.
+* The sign-up page has a single heading and its fields line up, at the same
+  width as the login box. Form fields on other pages also line up correctly.
 * The account items in the application bar stay on one line. On medium
   screens (below 1200 pixels wide) the user menu shows only the user's picture,
   and the "Edit mode" switch and the "Account settings" and "Sign out" buttons

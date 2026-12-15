@@ -970,9 +970,6 @@ div.dropdown a {
 #page {
     margin-top: 0;
 }
-.mform .row {
-    display: block;
-}
 
 /* Adjust position of move activity icon when editing a course. */
 body.editing li.activity > div,
@@ -1108,6 +1105,13 @@ a.eupopup-closebutton {
     }
 }
 .pagelayout-login .gcweb-login-col .btn {
+    margin-left: 0;
+}
+/* Sign-up form: same width as the login box, labels above fields. */
+.signupform {
+    max-width: 500px;
+}
+.signupform .mform .fitem > .felement .btn:first-child {
     margin-left: 0;
 }
 
