@@ -31,7 +31,6 @@ $page = new admin_settingpage($themename . '_courselists', get_string('courselis
 if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('courselistlayout', 1); // Cards.
     $setdefault('filtercoursesbylang', '0'); // No.
-    $setdefault('wraprecentlyaccessedcourses', 0); // Don't wrap the Dashboard's Recently Accessed Courses list.
     $setdefault('cardsummary', 1); // Short course summary.
     $setdefault('cardcustomfields', 1); // Show card custom fields.
     $setdefault('cardcontacts', 1); // Show card contacts (e.g. teachers).

@@ -41,5 +41,12 @@ function xmldb_theme_gcweb_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121400, 'theme', 'gcweb');
     }
 
+    if ($oldversion < 2026121501) {
+        // Wrap Recently accessed courses: the Moodle 5 block shows pages of cards instead of a scrolling row.
+        unset_config('wraprecentlyaccessedcourses', 'theme_gcweb');
+
+        upgrade_plugin_savepoint(true, 2026121501, 'theme', 'gcweb');
+    }
+
     return true;
 }
