@@ -249,6 +249,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      */
     public function full_header() {
         $context = $this->page_context()->header();
+        $this->page->requires->js_call_amd('theme_gcweb/wet_menu_fix', 'init');
         if ($context['mainmenumore']) {
             $this->page->requires->js_call_amd('theme_gcweb/main_menu_more', 'init');
         }
