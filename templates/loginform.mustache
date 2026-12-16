@@ -15,34 +15,38 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template theme_gcweb/columns
+    @template theme_gcweb/loginform
 
-    Customized Moodle template for the login page.
-    
-    Based on the Moodle core version of the loginform.mustache template.
+    GCWeb login page: the login form on the left and the "Is this your first time here?" box on the right.
+
+    Based on the Moodle core version of the loginform.mustache template (core/loginform).
 
     Context variables required for this template:
-    * autofocusform: Auto focus on form ?,
-    * canloginasguest - Is guest login allowed?,
-    * canloginbyemail - Is login by email allowed?,
-    * cansignup - Signup allowed?,
-    * cookieshelpicon - cookies help icon details
-    * error - Any errors in the form?,
-    * forgotpasswordurl - Forgot password url,
-    * hasidentityproviders - Flag, set to true to hide identity providers,
-    * hasinstructions - Flag, set to true to show instructions,
-    * identityproviders - List of identiy providers,
-    * instructions - Instructions,
-    * instructionsformat - Format of instructions,
-    * loginurl - Login url,
-    * rememberusername - Remeber username?,
-    * signupurl - Signup url,
-    * cookieshelpiconformatted - Formatted html of cookies help icon,
-    * errorformatted - Formatted error,
-    * logourl - Flag, logo url,
-    * sitename - Name of site.,
-    * logintoken - Random token to protect login request.,
-    * maintenance - Maintenance message
+    * autofocusform - Auto focus on form?
+    * canloginasguest - Is guest login allowed?
+    * canloginbyemail - Is login by email allowed?
+    * cansignup - Signup allowed?
+    * client - The requesting OAuth2 client, if hasoauth2client is true (name, description).
+    * cookieshelpicon - Cookies help details. Its url is the "Cookies notice" link when JavaScript is off.
+    * error - Error message, if any.
+    * errortitle - Optional bold heading shown above the error message.
+    * forgotpasswordurl - Forgot password url.
+    * hasidentityproviders - Flag, set to true to show identity providers.
+    * hasinstructions - Flag, set to true to show the "Is this your first time here?" box.
+    * hasoauth2client - Flag, set when this login form is part of an OAuth2 authorization flow.
+    * identityproviders - List of identity providers.
+    * info - Information message, if any.
+    * instructions - Instructions.
+    * loginurl - Login url.
+    * logintoken - Random token to protect login request.
+    * maintenance - Maintenance message.
+    * recaptcha - reCAPTCHA HTML, if login reCAPTCHA is enabled.
+    * showloginform - Show the username and password form?
+    * signupurl - Signup url.
+    * sitename - Name of site.
+    * smallscreensonly - Only show the password toggle on small screens?
+    * togglepassword - Show the button to show or hide the password?
+    * username - Username to fill in.
 
     Example context (json):
     {
@@ -50,6 +54,12 @@
         "canloginasguest": "1",
         "canloginbyemail": false,
         "cansignup": true,
+        "showloginform": true,
+        "errortitle": "",
+        "info": "",
+        "hasoauth2client": false,
+        "togglepassword": true,
+        "smallscreensonly": false,
         "cookieshelpicon": {
             "heading": "Cookies must be enabled in your browser",
             "text": "<div class=\"no-overflow\">Two cookies are used on this site. Both died..</div>",
@@ -84,13 +94,8 @@
         "hasinstructions": true,
         "identityproviders": [],
         "instructions": "For full access to this site, you first need to create an account.",
-        "instructionsformat": "1",
         "loginurl": "http://localhost/stable_master/login/index.php",
-        "rememberusername": true,
         "signupurl": "http://localhost/stable_master/login/signup.php",
-        "cookieshelpiconformatted": "",
-        "errorformatted": "",
-        "logourl": false,
         "sitename": "Beer & Chips",
         "logintoken": "randomstring",
         "maintenance": "For full access to this site, you need to login in as an admin."
@@ -101,105 +106,118 @@
 <div class="row">
     <div class="col-12 gcweb-login-col">
         <div class="card border-0">
-            <div class="card-block">
-                {{#logourl}}
-                    <h2 class="card-header text-center" ><img src="{{logourl}}" class="img-fluid" title="{{sitename}}" alt="{{sitename}}"/></h2>
-                {{/logourl}}
-                {{^logourl}}
-                    <h2 class="card-header text-center">{{sitename}}</h2>
-                {{/logourl}}
-                <div class="card-body px-0">
-                    {{#cansignup}}
-                        <div class="sr-only">
-                            <a href="{{signupurl}}">{{#str}} tocreatenewaccount {{/str}}</a>
-                        </div>
-                    {{/cansignup}}
+            <div class="card-body px-0">
+                {{#hasoauth2client}}
+                    <h2>{{#str}}oauth2:confirmscopes:clientaccesstitle, moodle, {
+                        "clientname": {{#quote}}{{client.name}}{{/quote}},
+                        "clientdescription": {{#quote}}{{client.description}}{{/quote}},
+                        "sitename": {{#quote}}{{sitename}}{{/quote}}
+                    }{{/str}}</h2>
+                    {{> core/oauth2/client_description}}
+                {{/hasoauth2client}}
 
-                    {{#error}}
-                        <div class="loginerrors mt-3">
-                            <a href="#" id="loginerrormessage" class="accesshide">{{error}}</a>
-                            <div class="alert alert-danger" role="alert" data-aria-autofocus="true">{{error}}</div>
-                        </div>
-                    {{/error}}
-
-                    <div class="row">
-                        <div class="col-12" id="directlogin">
-                            <form class="mt-4" action="{{loginurl}}" method="post" id="login">
-                                <input id="anchor" type="hidden" name="anchor" value="">
-                                <script>document.getElementById('anchor').value = location.hash;</script>
-                                <input type="hidden" name="logintoken" value="{{logintoken}}">
-                                <div class="form-group">
-                                    <label for="username">
-                                        {{^canloginbyemail}}
-                                            {{#str}} username {{/str}}
-                                        {{/canloginbyemail}}
-                                        {{#canloginbyemail}}
-                                            {{#str}} usernameemail {{/str}}
-                                        {{/canloginbyemail}}
-                                        ({{#str}} required {{/str}})
-                                    </label>
-                                    <input type="text" name="username" id="username"
-                                        class="form-control"
-                                        value="{{username}}"
-                                        placeholder={{#quote}}{{^canloginbyemail}}{{#str}}username{{/str}}{{/canloginbyemail}}{{#canloginbyemail}}{{#str}}usernameemail{{/str}}{{/canloginbyemail}}{{/quote}}
-                                        autocomplete="{{#rememberusername}}username{{/rememberusername}}{{^rememberusername}}off{{/rememberusername}}">
-                                </div>
-                                <div class="form-group">
-                                    <label for="password">{{#str}} password {{/str}} ({{#str}} required {{/str}})</label>
-                                    <input type="password" name="password" id="password" value=""
-                                        class="form-control"
-                                        placeholder={{#quote}}{{#str}}password{{/str}}{{/quote}}
-                                        autocomplete="{{#rememberusername}}current-password{{/rememberusername}}{{^rememberusername}}off{{/rememberusername}}">
-                                </div>
-                                {{#rememberusername}}
-                                    <div class="rememberpass mt-3">
-                                        <input type="checkbox" name="rememberusername" id="rememberusername" value="1" {{#username}}checked="checked"{{/username}} />
-                                        <label for="rememberusername">{{#str}} rememberusername, admin {{/str}}</label>
-                                    </div>
-                                {{/rememberusername}}
-
-                                <button type="submit" class="btn btn-primary mt-3" id="loginbtn">{{#str}}login{{/str}}</button>
-                            </form>
-                        </div>
-
-                        <div class="col-12">
-                            <div class="forgetpass mt-3">
-                                <p><a href="{{forgotpasswordurl}}">{{#str}}forgotten{{/str}}</a></p>
-                            </div>
-
-                            <div class="mt-3">
-                                {{#str}} cookiesenabled {{/str}}
-                                {{{cookieshelpiconformatted}}}
-                            </div>
-                            {{#canloginasguest}}
-                                <div class="mt-2">
-                                    <p>{{#str}}someallowguest{{/str}}</p>
-                                    <form action="{{loginurl}}" method="post" id="guestlogin">
-                                        <input type="hidden" name="logintoken" value="{{logintoken}}">
-                                        <input type="hidden" name="username" value="guest" />
-                                        <input type="hidden" name="password" value="guest" />
-                                        <button class="btn btn-secondary btn-block" type="submit">{{#str}}loginguest{{/str}}</button>
-                                    </form>
-                                </div>
-                            {{/canloginasguest}}
-
-                            {{#hasidentityproviders}}
-                                <h3 class="h3 mt-2">{{#str}} potentialidps, auth {{/str}}</h3>
-                                <div class="potentialidplist mt-3">
-                                    {{#identityproviders}}
-                                        <div class="potentialidp">
-                                            <a href="{{url}}" title={{#quote}}{{name}}{{/quote}} class="btn btn-secondary btn-block">
-                                                {{#iconurl}}
-                                                    <img src="{{iconurl}}" alt="" width="24" height="24"/>
-                                                {{/iconurl}}
-                                                {{name}}
-                                            </a>
-                                        </div>
-                                    {{/identityproviders}}
-                                </div>
-                            {{/hasidentityproviders}}
-                        </div>
+                {{#error}}
+                    <div class="alert alert-danger mt-3" id="loginerrormessage" role="alert">
+                        {{#errortitle}}<strong class="d-block mb-1">{{errortitle}}</strong>{{/errortitle}}
+                        {{error}}
                     </div>
+                {{/error}}
+                {{#info}}
+                    <div class="alert alert-info mt-3" id="logininfomessage" role="status">{{info}}</div>
+                {{/info}}
+
+                {{#showloginform}}
+                    <div id="directlogin">
+                        <form class="mt-4" action="{{loginurl}}" method="post" id="login">
+                            <input id="anchor" type="hidden" name="anchor" value="">
+                            <script>document.getElementById('anchor').value = location.hash;</script>
+                            <input type="hidden" name="logintoken" value="{{logintoken}}">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">
+                                    {{^canloginbyemail}}
+                                        {{#str}} username {{/str}}
+                                    {{/canloginbyemail}}
+                                    {{#canloginbyemail}}
+                                        {{#str}} usernameemail {{/str}}
+                                    {{/canloginbyemail}}
+                                    ({{#str}} required {{/str}})
+                                </label>
+                                <input type="text" name="username" id="username"
+                                    class="form-control"
+                                    value="{{username}}"
+                                    autocomplete="username">
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">{{#str}} password {{/str}} ({{#str}} required {{/str}})</label>
+                                <input type="password" name="password" id="password" value=""
+                                    class="form-control"
+                                    autocomplete="current-password">
+                            </div>
+                            {{#recaptcha}}
+                                <div class="login-form-recaptcha mb-3">
+                                    {{{recaptcha}}}
+                                </div>
+                            {{/recaptcha}}
+
+                            <button type="submit" class="btn btn-primary mt-3" id="loginbtn">{{#str}}login{{/str}}</button>
+                        </form>
+                    </div>
+                    <div class="forgetpass mt-3">
+                        <p><a href="{{forgotpasswordurl}}">{{#str}}forgotten{{/str}}</a></p>
+                    </div>
+                {{/showloginform}}
+                {{#cansignup}}
+                    <p class="login-signup">{{#str}}logindonthaveaccount{{/str}} <a href="{{signupurl}}">{{#str}}loginstartsignup{{/str}}</a></p>
+                {{/cansignup}}
+
+                {{! Like core, the "or" line separates the login form from the other ways to log in. }}
+                {{#showloginform}}
+                    {{#hasidentityproviders}}
+                        <div class="login-separator my-4">{{#str}}loginseparatoror{{/str}}</div>
+                    {{/hasidentityproviders}}
+                    {{^hasidentityproviders}}
+                        {{#canloginasguest}}
+                            <div class="login-separator my-4">{{#str}}loginseparatoror{{/str}}</div>
+                        {{/canloginasguest}}
+                    {{/hasidentityproviders}}
+                {{/showloginform}}
+
+                {{#hasidentityproviders}}
+                    <h2 class="h3">{{#str}} potentialidps, auth {{/str}}</h2>
+                    <div class="potentialidplist mt-3">
+                        {{#identityproviders}}
+                            <div class="potentialidp mb-2">
+                                <a href="{{url}}" class="btn btn-secondary w-100">
+                                    {{#iconurl}}
+                                        <img src="{{iconurl}}" alt="" width="24" height="24"/>
+                                    {{/iconurl}}
+                                    {{#str}}loginwith, core, {{name}}{{/str}}
+                                </a>
+                            </div>
+                        {{/identityproviders}}
+                    </div>
+                {{/hasidentityproviders}}
+
+                {{#canloginasguest}}
+                    <div class="mt-3">
+                        <p>{{#str}}someallowguest{{/str}}</p>
+                        <form action="{{loginurl}}" method="post" id="guestlogin">
+                            <input type="hidden" name="logintoken" value="{{logintoken}}">
+                            <input type="hidden" name="username" value="guest" />
+                            <input type="hidden" name="password" value="guest" />
+                            <button class="btn btn-secondary w-100" type="submit" id="loginguestbtn">{{!
+                            }}<i class="fa fa-user me-2" aria-hidden="true"></i>{{#str}}loginasguest{{/str}}</button>
+                        </form>
+                    </div>
+                {{/canloginasguest}}
+
+                {{! Like core, opens the cookies notice in a dialogue. Without JavaScript, the link opens Moodle's help page. }}
+                <div class="login-cookiesnotice mt-4">
+                    <a href="{{cookieshelpicon.url}}" {{!
+                    }} data-modal="alert"{{!
+                    }} data-modal-title-str='["cookiesenabled", "core"]' {{!
+                    }} data-modal-content-str='["cookiesenabled_help_html", "core"]'{{!
+                    }}>{{#str}}cookiesnotice{{/str}}</a>
                 </div>
             </div>
         </div>
@@ -213,11 +231,6 @@
                 </div>
                 <div>
                 {{{instructions}}}
-                {{#cansignup}}
-                    <form class="mt-3" action="{{signupurl}}" method="get" id="signup">
-                        <button type="submit" class="btn btn-secondary">{{#str}}startsignup{{/str}}</button>
-                    </form>
-                {{/cansignup}}
                 </div>
             </div>
         </div>
@@ -242,20 +255,59 @@
     </div>
 {{/maintenance}}
 {{#js}}
-    {{#error}}
-        require(['jquery'], function($) {
-            $('#loginerrormessage').focus();
-        });
-    {{/error}}
     {{^error}}
         {{#autofocusform}}
-            require(['jquery'], function($) {
-                if ($('#username').val()) {
-                    $('#password').focus();
-                } else {
-                    $('#username').focus();
+            require(['core_form/events'], function(FormEvent) {
+                function autoFocus() {
+                    const userNameField = document.getElementById('username');
+                    const passwordField = document.getElementById('password');
+                    if (userNameField && userNameField.value.length == 0) {
+                        userNameField.focus();
+                    } else if (passwordField) {
+                        passwordField.focus();
+                    }
                 }
+                autoFocus();
+                window.addEventListener(FormEvent.eventTypes.fieldStructureChanged, autoFocus);
             });
         {{/autofocusform}}
     {{/error}}
+    {{! Like core: after an error, move focus to the username field and make screen readers announce the message again. }}
+    require(['core/pending'], function(Pending) {
+        const errorMessageDiv = document.getElementById('loginerrormessage');
+        const infoMessageDiv = document.getElementById('logininfomessage');
+        const errorMessage = errorMessageDiv ? errorMessageDiv.textContent.trim() : '';
+        const infoMessage = infoMessageDiv ? infoMessageDiv.textContent.trim() : '';
+        if (errorMessage || infoMessage) {
+            const pendingJS = new Pending('theme_gcweb-login-move-focus');
+            const usernameField = document.getElementById('username');
+            setTimeout(function() {
+                if (errorMessage && usernameField) {
+                    usernameField.focus();
+                }
+                if (errorMessage) {
+                    errorMessageDiv.innerHTML += "&nbsp;";
+                }
+                if (infoMessage) {
+                    infoMessageDiv.innerHTML += "&nbsp;";
+                }
+                pendingJS.resolve();
+            }, 500);
+        }
+    });
+    {{#showloginform}}
+        {{#togglepassword}}
+            require(['core/togglesensitive'], function(ToggleSensitive) {
+                ToggleSensitive.init("password", {{smallscreensonly}});
+            });
+        {{/togglepassword}}
+    {{/showloginform}}
+    require(['core_form/submit'], function(Submit) {
+        {{#showloginform}}
+            Submit.init("loginbtn");
+        {{/showloginform}}
+        {{#canloginasguest}}
+            Submit.init("loginguestbtn");
+        {{/canloginasguest}}
+    });
 {{/js}}

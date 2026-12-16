@@ -165,6 +165,76 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
+     * Render the login page form with the GCWeb theme.
+     *
+     * @return string The login form HTML.
+     */
+    protected function render_login_form(): string {
+        global $OUTPUT, $PAGE;
+
+        $PAGE = new \moodle_page();
+        $PAGE->set_url('/login/index.php');
+        $PAGE->set_context(\core\context\system::instance());
+        $PAGE->set_pagelayout('login');
+        $PAGE->force_theme('gcweb');
+        $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        return $OUTPUT->render(new \core_auth\output\login(get_enabled_auth_plugins(), ''));
+    }
+
+    /**
+     * The login form has the Moodle 5.3 features: cookies notice dialogue, show password button and
+     * double-submit protection.
+     */
+    public function test_login_form_has_moodle_features(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        set_config('loginpasswordtoggle', 1);
+
+        $html = $this->render_login_form();
+        $js = $PAGE->requires->get_end_code();
+
+        $this->assertStringContainsString('id="directlogin"', $html);
+        $this->assertStringContainsString('data-modal="alert"', $html);
+        $this->assertStringContainsString('cookiesenabled_help_html', $html);
+        $this->assertStringContainsString('core/togglesensitive', $js);
+        $this->assertStringContainsString('core_form/submit', $js);
+        $this->assertStringContainsString('core/utility', $js);
+    }
+
+    /**
+     * The theme's "Hide local login" setting hides the username and password form.
+     */
+    public function test_login_form_hidden_by_hidelocallogin(): void {
+        $this->resetAfterTest();
+        set_config('hidelocallogin', 1, 'theme_gcweb');
+
+        $html = $this->render_login_form();
+
+        $this->assertStringNotContainsString('id="directlogin"', $html);
+        $this->assertStringNotContainsString('forgot_password.php', $html);
+    }
+
+    /**
+     * With self registration on, the sign-up link is under the login form. The "Is this your first time here?"
+     * box only shows when an admin has entered login instructions.
+     */
+    public function test_login_form_first_time_box(): void {
+        $this->resetAfterTest();
+        set_config('registerauth', 'email');
+
+        set_config('auth_instructions', '');
+        $html = $this->render_login_form();
+        $this->assertStringContainsString('class="login-signup"', $html);
+        $this->assertStringNotContainsString(get_string('firsttime'), $html);
+
+        set_config('auth_instructions', 'Use your work email address.');
+        $html = $this->render_login_form();
+        $this->assertStringContainsString(get_string('firsttime'), $html);
+        $this->assertStringContainsString('Use your work email address.', $html);
+        $this->assertStringNotContainsString(get_string('startsignup'), $html);
+    }
+
+    /**
      * Pages have one main landmark: the layout's <main> element, without core's role="main" wrapper inside it.
      */
     public function test_page_has_one_main_landmark(): void {

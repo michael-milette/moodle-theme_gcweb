@@ -600,27 +600,17 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function render_login(\core_auth\output\login $form) {
-        global $CFG, $SITE;
-
         $context = $form->export_for_template($this);
 
-        // Override because rendering is not supported in template yet.
-        if ($CFG->rememberusername == 0) {
-            $context->cookieshelpiconformatted = $this->help_icon('cookiesenabledonlysession');
-        } else {
-            $context->cookieshelpiconformatted = $this->help_icon('cookiesenabled');
+        // Moodle 4.x+ no longer exports this flag. Show the "Is this your first time here?" box when there are
+        // instructions to show. Leave it out when the only text is Moodle's "Don't have an account?", which
+        // the sign-up link under the login form already shows.
+        $context->hasinstructions = !empty($context->hasauthinstructions)
+            || (!empty($context->instructions) && empty($context->cansignup));
+        // The theme's "Hide local login" setting hides the form the same way as Moodle's "Display manual login form" setting.
+        if (!empty(get_config('theme_gcweb', 'hidelocallogin'))) {
+            $context->showloginform = false;
         }
-        $context->errorformatted = $this->error_text($context->error);
-        // Moodle 4.x+ no longer exports this flag. Show the "Is this your first time here?" box, as before,
-        // when there are instructions or visitors can sign up.
-        $context->hasinstructions = !empty($context->instructions) || !empty($context->cansignup);
-        $url = $this->get_logo_url();
-        if ($url) {
-            $url = $url->out(false);
-        }
-        $context->logourl = $url;
-        $context->sitename = format_string($SITE->fullname, true,
-                ['context' => context_course::instance(SITEID), "escape" => false]);
 
         return $this->render_from_template('theme_gcweb/loginform', $context);
     }

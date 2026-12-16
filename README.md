@@ -73,12 +73,36 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Self registration is turned on in Manage authentication, or when an
   alternate sign-up page is set. Before, it could link to a page that showed
   "Sorry, you may not use this page".
-* The login page shows the "Is this your first time here?" box again when there
-  are login instructions or visitors can sign up.
+* The login page shows the "Is this your first time here?" box again when an
+  administrator has entered login instructions (Instructions, in Manage
+  authentication). To hide it, clear the instructions.
+* The login page supports the Moodle 5.3 login features while keeping the same
+  layout:
+  * A "Show password" button, when "Password visibility toggle" is on.
+  * reCAPTCHA, when "Enable reCAPTCHA for login" is on. Before, login failed
+    when it was turned on.
+  * The "Cookies notice" link, which opens the cookies information in a
+    dialogue, replaces the cookies help icon.
+  * Information messages from Moodle, and a clearer error message.
+  * "Log in with ..." buttons for identity providers, and the OAuth2 notice.
+  * Moodle's "Display manual login form" setting.
+  * The login buttons can't be clicked twice while the form is being sent.
+  * When visitors can sign up, "Don't have an account? Sign up" appears under
+    the login form. It replaces the "Create new account" button.
+  * An "or" line separates the login form from guest access and identity
+    providers, and the guest button now reads "Log in as guest".
+* The "Remember username" checkbox is gone. As in core Moodle 5.3, the
+  username is remembered when "Remember username" is turned on in the site
+  settings.
+* Following GC Design System guidance, the login fields no longer have
+  placeholder text that repeats their labels.
 * Pages now have a single main landmark for screen readers. Before, Moodle's
   main content area added a second one inside the page's main element.
   Developers: in the GCWeb layout, the main content area is
   `[data-region="gcweb-main-content"]`, not `[role="main"]`.
+* The theme's "Hide local login" setting works again. It hides the username
+  and password form, the same way as Moodle's "Display manual login form"
+  setting.
 * The sign-up page has a single heading and its fields line up under their
   labels. Form fields on other pages also line up correctly.
 * Following GC Design System guidance, text fields in forms with labels above

@@ -179,12 +179,6 @@ function theme_gcweb_get_extra_scss($theme) {
         $customcss .= ' displaynone {display: none;}';
     }
 
-    // Hide local login form on login page.
-    if (!empty($theme->settings->hidelocallogin)) {
-        $customcss .= '#page-login-index .card-body div.col-md-5:first-child, .forgetpass {display:none;}';
-        $customcss .= '#page-login-index .card-body div.col-md-5 {flex: auto;max-width: 100%;}';
-    }
-
     // Always return the scss when we have it.
     return $customcss . $theme->settings->scss;
 }

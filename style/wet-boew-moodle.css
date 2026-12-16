@@ -907,6 +907,44 @@ a {
 #directlogin .form-control {
     width: 100%;
 }
+/* Login form "Show password" button: inside the password field outline, as on Moodle's login page.
+   WET's button border and corners are replaced with the field's. */
+#directlogin .form-control {
+    box-shadow: none;
+}
+#directlogin .toggle-sensitive-wrapper > .form-control {
+    width: 1%;
+}
+#directlogin .toggle-sensitive-btn {
+    --bs-btn-bg: var(--bs-gray-100);
+    --bs-btn-hover-bg: var(--bs-gray-200);
+    --bs-btn-active-bg: var(--bs-gray-200);
+    --bs-btn-border-color: var(--bs-gray-500);
+    --bs-btn-hover-border-color: var(--bs-gray-500);
+    --bs-btn-active-border-color: var(--bs-gray-500);
+    --bs-btn-color: var(--bs-gray-700);
+    --bs-btn-hover-color: var(--bs-gray-900);
+    --bs-btn-active-color: var(--bs-gray-900);
+    border: var(--bs-border-width) solid var(--bs-btn-border-color);
+    border-left: 0;
+    border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
+}
+/* Login page "or" line between the login form and the other ways to log in, as on Moodle's login page. */
+.pagelayout-login .login-separator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--bs-gray-700);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.pagelayout-login .login-separator::before,
+.pagelayout-login .login-separator::after {
+    content: "";
+    flex: 1;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
 
 /* Fix for Group edit form. */
 #groupeditform .form-control {
@@ -1122,10 +1160,6 @@ a.eupopup-closebutton {
     color: #ffffff;
 }
 
-/* Login page heading */
-.pagelayout-login h2.card-header {
-    margin-top: 0;
-}
 /* Login box: 500px wide on larger screens, full width on phones, lined up with the page heading. */
 @media (min-width: 768px) {
     .pagelayout-login .gcweb-login-col {
@@ -1292,11 +1326,6 @@ a#next-activity-link:hover {
 /* Increase endentation of sub-lists on Appearance page (mostly for theme setting pages). */
 #linkappearance li li {
     margin-left: 20px;
-}
-
-/* Hide login box heading. */
-.pagelayout-login h2.card-header {
-    display: none;
 }
 
 /* Fix position and size of error messages on form submissions. */
