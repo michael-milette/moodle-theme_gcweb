@@ -163,4 +163,26 @@ final class core_renderer_test extends \advanced_testcase {
         $this->assertSame('a', $menu->firstElementChild->tagName);
         $this->assertSame('a', $menu->lastElementChild->tagName);
     }
+
+    /**
+     * Pages have one main landmark: the layout's <main> element, without core's role="main" wrapper inside it.
+     */
+    public function test_page_has_one_main_landmark(): void {
+        global $OUTPUT, $PAGE;
+        $this->resetAfterTest();
+
+        $PAGE = new \moodle_page();
+        $PAGE->set_course(get_site());
+        $PAGE->set_url('/my/');
+        $PAGE->set_context(\core\context\system::instance());
+        $PAGE->set_pagelayout('standard');
+        $PAGE->force_theme('gcweb');
+        $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+
+        $html = $OUTPUT->header();
+
+        $this->assertSame(1, substr_count($html, 'role="main"'));
+        $this->assertStringContainsString('<main role="main"', $html);
+        $this->assertStringContainsString('<div data-region="gcweb-main-content">', $html);
+    }
 }

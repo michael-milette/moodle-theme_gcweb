@@ -75,6 +75,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   "Sorry, you may not use this page".
 * The login page shows the "Is this your first time here?" box again when there
   are login instructions or visitors can sign up.
+* Pages now have a single main landmark for screen readers. Before, Moodle's
+  main content area added a second one inside the page's main element.
+  Developers: in the GCWeb layout, the main content area is
+  `[data-region="gcweb-main-content"]`, not `[role="main"]`.
 * The sign-up page has a single heading and its fields line up under their
   labels. Form fields on other pages also line up correctly.
 * Following GC Design System guidance, text fields in forms with labels above

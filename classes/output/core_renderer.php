@@ -626,6 +626,32 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Returns the main content placeholder for layouts that already have a <main> element.
+     *
+     * Core's main_content() wraps the content in role="main", which would put a second main landmark
+     * inside the layout's <main> element. Layouts without a <main> element still use main_content().
+     *
+     * @return string
+     */
+    public function main_content_in_landmark(): string {
+        return '<div data-region="gcweb-main-content">' . $this->unique_main_content_token . '</div>';
+    }
+
+    /**
+     * Starts streaming content into an element, as core does, but into the GCWeb main content area by default.
+     *
+     * @param string $selector Where new content should be appended.
+     * @param string $element Which element contains the streamed content.
+     * @return string|null HTML to be written.
+     */
+    public function select_element_for_append(
+        string $selector = '#region-main [data-region="gcweb-main-content"]',
+        string $element = 'div'
+    ) {
+        return parent::select_element_for_append($selector, $element);
+    }
+
+    /**
      * Returns the URL for the favicon.
      *
      * @since Moodle 2.5.1 2.6
