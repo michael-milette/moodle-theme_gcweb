@@ -2212,6 +2212,26 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
     margin-right: 8px;
 }
 
+/*
+ * Activity completion button and its "You must" dialog. Boost sizes these in rem, which is too small
+ * with WET's 10px root font, and WET's .icon min-width stretches the status icons.
+ */
+.activity-item .activity-completion .btn {
+    white-space: nowrap;
+}
+.activity-item .activity-completion .completion-dialog {
+    font-size: 14px;
+    min-width: 192px;
+}
+.activity-item .activity-completion .completion-dialog .icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    min-width: 0;
+    min-height: 0;
+    margin-right: 4px;
+}
+
 /* Fix for heading of site pages. */
 #page-mod-page-view.course-1 #maincontent + h2 {
     display: none;
