@@ -1910,6 +1910,26 @@ a.btn-secondary:focus {
 #gcweb-courseindex .courseindex .courseindex-item .icon {
     font-size: 14px;
 }
+/*
+ * Completed activity: a GCWeb green circle with a white checkmark instead of Moodle's plain filled circle.
+ * The checkmark has 4.8:1 contrast with the green, and 11.6:1 with the dark sidebar around it.
+ */
+#gcweb-courseindex .courseindex .courseindex-item .completioninfo.completion_complete .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    min-width: 0;
+    height: 16px;
+    margin: 0 8px;
+    border-radius: 50%;
+    background-color: #278400;
+    color: #fff;
+    font-size: 10px;
+}
+#gcweb-courseindex .courseindex .courseindex-item .completioninfo.completion_complete .icon.fa-circle::before {
+    content: "\f00c";
+}
 /* The section twisty is an icon-only link: no underline. */
 #gcweb-courseindex .courseindex .courseindex-chevron,
 #gcweb-courseindex .courseindex .courseindex-chevron:hover,
