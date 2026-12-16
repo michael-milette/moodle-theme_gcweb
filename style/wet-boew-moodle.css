@@ -989,6 +989,14 @@ a {
     margin-top: 1.25rem;
     text-align: center;
 }
+/* Moodle's sticky footer (for example the Save buttons on long forms): keep it above the WET footer, which
+   has z-index 5, and leave room under the page so it never covers the end of the footer. */
+.stickyfooter {
+    z-index: 6;
+}
+body.hasstickyfooter #page-wrapper {
+    padding-bottom: var(--sticky-footer-total-height, 4rem);
+}
 #wb-info .footertext,
 #wb-info .ftr-urlt-lnk {
     text-align: left;

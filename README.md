@@ -113,6 +113,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
     `login/index.php?loginredirect=0&local=1`.
   * `saml=off` (SAML2 plugin) or `noredirect=1` (OpenID Connect plugin) if
     that plugin sends visitors straight to its own login page.
+* Moodle 5.3's sticky buttons at the bottom of long forms, such as "Update
+  profile", stay visible when scrolling to the end of the page. Before, the
+  GCWeb footer covered them. The page also leaves room at the bottom so the
+  buttons don't hide the end of the footer.
 * The sign-up page has a single heading and its fields line up under their
   labels. Form fields on other pages also line up correctly.
 * Following GC Design System guidance, text fields in forms with labels above
