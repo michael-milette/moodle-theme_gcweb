@@ -6,9 +6,23 @@
     --gcweb-page-inset: 6px;
 }
 
+/*
+ * GCWeb sets the root font size to 10px (Bootstrap 3). Restore the browser default so rem means 16px,
+ * as Moodle (Boost) expects, and so users' browser text-size preferences apply. WET and GCWeb use
+ * only px and em, so they are not affected.
+ */
+html {
+    font-size: 100%;
+}
+
+/* GCWeb sets the main content to 20px. Use the same 16px as the rest of the page, which suits Moodle's denser pages. */
+main {
+    font-size: 1rem;
+}
+
 body {
     font-family: 'Noto Sans', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.4375;
     color: #333333;
     background-color: #fff;
@@ -120,7 +134,7 @@ ul.app-list-account {
 /* Bootstrap 5 only defines the divider variables inside .dropdown-menu, so primary menu dividers in the WET menu had no border. */
 #wb-sm .dropdown-divider {
     --bs-dropdown-divider-bg: var(--bs-border-color-translucent);
-    --bs-dropdown-divider-margin-y: 0.5rem;
+    --bs-dropdown-divider-margin-y: 0.3125rem;
 }
 /* Keep the site name and all account items on one line in the desktop app bar. */
 @media (min-width: 768px) {
@@ -331,9 +345,14 @@ h6 .small,
 .h6 .small {
     font-size: 75%;
 }
+/*
+ * Type scale: a 1.2 ratio ("minor third") scale reduced by 20% so headings suit Moodle's dense pages.
+ * No heading is smaller than the 1rem body text. Small text is one step below the body.
+ */
 h1,
 .h1 {
-    font-size: 34px;
+    font-size: 2.389rem;
+    line-height: 1.15;
 }
 /* Replace WET's full-width line under headings with the short red bar from the GC Design System. */
 h1 {
@@ -355,30 +374,45 @@ h1::after {
 }
 h2,
 .h2 {
-    font-size: 26px;
+    font-size: 1.99rem;
+    line-height: 1.2;
 }
 h3,
 .h3 {
-    font-size: 22px;
+    font-size: 1.659rem;
+    line-height: 1.25;
 }
 h4,
 .h4 {
-    font-size: 18px;
+    font-size: 1.382rem;
+    line-height: 1.3;
 }
 h5,
 .h5 {
-    font-size: 16px;
+    font-size: 1.152rem;
+    line-height: 1.35;
 }
-
 h6,
 .h6 {
-    font-size: 14px;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+/* On small screens, the two largest headings drop one step on the scale so long titles stay readable. */
+@media (max-width: 991.98px) {
+    h1,
+    .h1 {
+        font-size: 1.99rem;
+    }
+    h2,
+    .h2 {
+        font-size: 1.659rem;
+    }
 }
 
 /* Font-size. */
 small,
 .small {
-    font-size: 70%;
+    font-size: 0.833rem;
 }
 
 /* Login box */
@@ -542,7 +576,7 @@ a.disabled {
 .app-bar .navbar-plugin-output > * > :is(a, button, [role="button"]).btn {
     background-color: transparent;
 }
-/* Moodle's "Edit mode" switch, left of the plugin icons. Sized in px because WET sets the root font size to 10px. */
+/* Moodle's "Edit mode" switch, left of the plugin icons. */
 .app-bar .gcweb-editswitch .editmode-switch-form {
     margin: 0 8px 0 0;
     /* When Edit mode is on, the switch is red (Canada.ca danger red) instead of Moodle's blue. */
@@ -673,7 +707,7 @@ a.disabled {
     color: #000;
     background-color: #81c6ff;
     border-color: #4f94cd;
-    line-height: 2rem;
+    line-height: 1.25rem;
 }
 .notification-area .content-area .header,
 .notification-area .content-area .header .subject-container {
@@ -693,20 +727,20 @@ a.disabled {
 }
 .YAK .content-item-container.notification .content-item-body .notification-message,
 .notification-area .content-item-container.notification .content-item-body .notification-message {
-    line-height: 2rem;
-    font-size: 1.6rem;
+    line-height: 1.25rem;
+    font-size: 1rem;
 }
 .notification-area .content-area .header .timestamp,
 .content-item-container .content-item-footer .timestamp {
     color: #000 !important;
     padding-top: 5px;
-    font-size: 1.3rem;
+    font-size: 0.8125rem;
 }
 .content-item-container > div {
     padding: 5px;
 }
 .popover-region-header-text {
-    font-size: 1.6rem;
+    font-size: 1rem;
     font-weight: normal;
     line-height: 27px;
 }
@@ -833,7 +867,7 @@ a {
 /* Give the user menu room to breathe: 228px wide (never wider than the screen) and about 37px per item. */
 .usermenu .dropdown-menu {
     width: 228px;
-    max-width: calc(100vw - 1rem);
+    max-width: calc(100vw - 0.625rem);
 }
 .usermenu .dropdown-menu .dropdown-item {
     padding: 7px 16px;
@@ -845,7 +879,7 @@ a {
     align-items: center;
 }
 .usermenu .userfirstname {
-    margin-inline: 0.5rem;
+    margin-inline: 0.3125rem;
     max-width: 20ch;
     overflow: hidden;
     white-space: nowrap;
@@ -914,7 +948,7 @@ a {
     font-size: 1em;
 }
 #wb-info {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
     text-align: center;
 }
 #wb-info .footertext,
@@ -927,7 +961,7 @@ a {
 }
 .performanceinfo li {
     text-align: left;
-    line-height: 1rem;
+    line-height: 0.625rem;
 }
 .cachesused li {
     width: 290px;
@@ -964,7 +998,7 @@ div.dropdown a {
 .dropdown-menu {
     min-width: max-content;
     right: auto;
-    font-size: 1.5rem;
+    font-size: 0.9375rem;
 }
 
 #page {
@@ -985,7 +1019,7 @@ body.editing .path-course-view li-.activity > div {
 }
 #page-course-view-topics .section-modchooser button {
   text-align: left;
-    border-radius: 0.25rem;
+    border-radius: 0.1562rem;
     color: #3586ce;
     background-color: #f5f9fd;
     border-color: #3586ce;
@@ -1007,12 +1041,12 @@ a.dropdown-toggle.focus, a.dropdown-toggle:focus {
 
 /* All unordered lists */
 ul {
-    margin-left: 4rem;
+    margin-left: 2.5rem;
 }
 
 /* form labels on settings page */
 .form-label .form-shortname {
-    font-size: 1.1rem;
+    font-size: 0.6875rem;
 }
 
 /* Fix for Moodle using "hidden" to hide fieldset borders instead of whole element. */
@@ -1031,7 +1065,7 @@ fieldset {
 }
 
 .pagination-sm .page-link {
-    font-size: 1.5rem;
+    font-size: 0.9375rem;
 }
 
 /* Fix for forum topics list. */
@@ -1074,7 +1108,7 @@ fieldset {
 
 /* Policy acceptance prompt in footer when logged-out. */
 .eupopup-container {
-    font-size: 1.6rem;
+    font-size: 1rem;
 }
 .eupopup-body a {
     color: #41a7ff;
@@ -1125,7 +1159,7 @@ a.eupopup-closebutton {
 
 /* Popup help. */
 .popover {
-    font-size: 1.5rem;
+    font-size: 0.9375rem;
 }
 .fade {
     opacity: 1;
@@ -1167,19 +1201,19 @@ li.section.hidden,
 /* Adjust size of close button. */
 .close,
 .moodle-dialogue-base .closebutton {
-    font-size: 3rem;
+    font-size: 1.875rem;
 }
 
 /* Fix font size for capabilities */
 .path-admin .rolecap .cap-name,
 .path-admin .rolecap .note {
-    font-size: 1.2rem;
+    font-size: 0.75rem;
 }
 
 /* Fix font size for pluginname and version on plugins page. */
 #page-admin-plugins #plugins-control-panel .pluginname .componentname,
 #page-admin-plugins #plugins-control-panel .version .versionnumber {
-    font-size: 1.2rem;
+    font-size: 0.75rem;
     color: #666666 !important;
 }
 
@@ -1191,8 +1225,8 @@ region-main {
 
 /* Site administration: line the section names and dividers up under the tabs, as in Moodle 3.9. */
 #page-admin-search #region-main .tab-pane > .container-fluid {
-    padding-left: calc(0.5rem + 15px);
-    padding-right: calc(0.5rem + 15px);
+    padding-left: calc(0.3125rem + 15px);
+    padding-right: calc(0.3125rem + 15px);
 }
 
 /* Position of gear menu when editing an activity/resource. */
@@ -1277,7 +1311,7 @@ a#next-activity-link:hover {
 /* Logged-in as role label. */
 .userloggedinas .usermenu .usertext .meta,
 .userswitchedrole .usermenu .usertext .meta {
-    font-size: 1rem;
+    font-size: 0.625rem;
 }
 
 /* Remove Modified Date generated by Moodle at the bottom of Page resources */
@@ -1297,7 +1331,7 @@ table caption {
 /* Make Switch_Role_to horizontal instead of vertical. */
 #page-course-switchrole .m-x-3,
 #page-course-switchrole .mx-3 {
-    margin-left: 3rem !important;
+    margin-left: 1.875rem !important;
     display: inline-block;
 }
 
@@ -1321,7 +1355,7 @@ a[rel~='external']:after {
     text-decoration: none;
     padding-left: 7px;
     display: inline-block;
-    font-size: 1.6rem;
+    font-size: 1rem;
 }
 
 /* Line up the text of the first main menu item and the first breadcrumb with the page content.
@@ -1344,17 +1378,17 @@ ol.breadcrumb {
     padding: 0;
 }
 .breadcrumb > li + li:before {
-    padding: 0 1.5rem !important;
+    padding: 0 0.9375rem !important;
 }
 .breadcrumb > li + li:last-child:before {
-    padding-right: 1.2rem !important;
+    padding-right: 0.75rem !important;
 }
 /* Fix focus outline. */
 .breadcrumb-item a {
     margin: 0 2px;
 }
 .breadcrumb-item {
-    line-height: 2.6rem;
+    line-height: 1.625rem;
 }
 
 /* Fix subtitles and captions section of Insert Media dialogue. */
@@ -1366,7 +1400,7 @@ ol.breadcrumb {
     display: flex;
     margin-left: 0;
 }
-/* Secondary navigation pills. WET sets the root font size to 10px, so the design system's rem sizes are set in px here,
+/* Secondary navigation pills: the theme's spacing and text size for the design system tokens,
    and WET's Bootstrap 3 ".nav > li > a" block layout is undone. */
 .secondary-navigation {
     --mds-spacing-xxs: 4px;
@@ -1720,7 +1754,7 @@ a.dimmed_text:visited,
 
 /* Font size fix for activity types list displayed in course outline. */
 .course-content .section-summary .section-summary-activities .activity-count {
-    font-size: 1.3rem;
+    font-size: 0.8125rem;
 }
 
 /* Fix display for quiz "Review options". */
@@ -1730,7 +1764,7 @@ a.dimmed_text:visited,
 }
 #id_reviewoptionshdr label.fitem {
     font-weight: 400;
-    font-size: 1.4rem;
+    font-size: 0.875rem;
 }
 #id_reviewoptionshdr i {
     padding-top: 10px !important;
@@ -1760,8 +1794,8 @@ a.btn-secondary:focus {
     border-color: #0c5596;
 }
 a.btn-secondary:focus {
-    -webkit-box-shadow: 0 0 0 0.2rem rgba(17, 119, 209, 0.5);
-    box-shadow: 0 0 0 0.2rem rgba(17, 119, 209, 0.5);
+    -webkit-box-shadow: 0 0 0 0.125rem rgba(17, 119, 209, 0.5);
+    box-shadow: 0 0 0 0.125rem rgba(17, 119, 209, 0.5);
 }
 
 /* Fix line height on Quiz Edit screen. */
@@ -1781,7 +1815,7 @@ a.btn-secondary:focus {
     border: none;
 }
 
-/* Tooltips: Bootstrap sizes them in rem, which is too small with WET's 10px root font size. Same sizes as in Boost. */
+/* Tooltips: the same sizes as in Boost. */
 .tooltip {
     --bs-tooltip-font-size: 14px;
     --bs-tooltip-padding-x: 8px;
@@ -1819,8 +1853,8 @@ a.btn-secondary:focus {
 }
 #gcweb-courseindex .drawerheadertop {
     height: auto;
-    min-height: 3rem;
-    padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+    min-height: 1.875rem;
+    padding: 0.3125rem 0.3125rem 0.3125rem 0.4688rem;
 }
 #page.show-drawer-left .gcweb-courseindex-toggle {
     display: none;
@@ -1862,7 +1896,7 @@ a.btn-secondary:focus {
     margin: 0;
 }
 
-/* Course index colours and sizes. WET sets the root font size to 10px, so Moodle's rem sizes are set in px here. */
+/* Course index colours and sizes. */
 #gcweb-courseindex .courseindex .courseindex-item,
 #gcweb-courseindex .courseindex .courseindex-item .courseindex-link,
 #gcweb-courseindex .courseindex .courseindex-chevron,
@@ -2105,8 +2139,8 @@ ul.section li.activity {
     border-left: 1px solid #dee2e6;
     border-right: 1px solid #dee2e6;
     border-bottom: 1px solid #dee2e6;
-    padding: 1rem;
-    margin: 0 1.7rem;
+    padding: 0.625rem;
+    margin: 0 1.0625rem;
 }
 li.activity.label {
     border: initial;
@@ -2163,7 +2197,7 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 
 /* Fix line height. */
 .line-height-3 {
-    line-height: 1.8rem !important;
+    line-height: 1.125rem !important;
 }
 
 /* Make Configurable Reports header sticky when scrolling. */
@@ -2185,7 +2219,7 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 
 /* Fix display of Forums Ratings in course settings. */
 [data-fieldtype='modgrade'] {
-    max-width: 48rem;
+    max-width: 30rem;
 }
 
 /* Force white text. */
@@ -2209,7 +2243,7 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 }
 .path-course-view li.activity form.togglecompletion img.icon {
     min-width: 0;
-    height: 1.6rem;
+    height: 1rem;
     margin-right: 8px;
 }
 
@@ -2220,8 +2254,8 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 }
 
 /*
- * Activity completion button and its "You must" dialog. Boost sizes these in rem, which is too small
- * with WET's 10px root font, and WET's .icon min-width stretches the status icons.
+ * Activity completion button and its "You must" dialog. Keep the button text on one line, and stop
+ * WET's .icon min-width from stretching the status icons.
  */
 .activity-item .activity-completion .btn {
     white-space: nowrap;
@@ -2244,10 +2278,10 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
     display: none;
 }
 
-/* Card titles */
+/* Card titles, including block titles: the same size as course names on course cards. */
 .card-body h5,
 .card-body .h5 {
-    font-size: 2.8rem;
+    font-size: 1.25rem;
 }
 /* Card Text small line-heigth. */
 .card-text.small {
@@ -2352,15 +2386,20 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 .card-grid[data-region="card-deck"]:not(.flex-nowrap)::after {
     content: none;
 }
+/* Course names on cards: one step above the summary text so the cards stay compact. */
+.gcweb-course-grid h3,
+.courses .card-columns h3 {
+    font-size: 1.25rem;
+}
 /* Layout: Masonry. */
 .courses .card-columns {
     column-width: var(--gcweb-card-min);
-    column-gap: 1.5rem;
+    column-gap: 0.9375rem;
 }
 .courses .card-columns .card {
     display: inline-block;
     width: 100%;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.9375rem;
     break-inside: avoid;
 }
 /* Course images use the "Course image aspect ratio" setting (--gcweb-card-ratio, set in the page head). */
@@ -2392,8 +2431,8 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
     overflow: hidden;
 }
 .gcweb-cardsummary-toggle {
-    min-height: 2.4rem;
-    margin: 0 0 1rem;
+    min-height: 1.5rem;
+    margin: 0 0 0.625rem;
     padding: 0;
     text-align: start;
     text-decoration: underline;
@@ -2406,7 +2445,7 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
     display: none;
 }
 .courses .card-footer {
-    padding: 0 1.25rem;
+    padding: 0 0.7812rem;
 }
 .courses .card.coursedimmed {
     opacity: 0.7;
@@ -2447,7 +2486,7 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 .bookexit i.fa,
 .bookprev i.fa,
 .booknext i.icon.fa {
-    font-size: 2.9rem;
+    font-size: 1.8125rem;
     padding: 0.5em 0.5em 1em 0.5em;
 }
 .booknext .arrow,
@@ -2502,7 +2541,7 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 }
 .path-admin #assignrole .c1,
 .path-admin #assignrole .c3 {
-    padding-top: 0.75rem;
+    padding-top: 0.4688rem;
 }
 .path-admin #assignrole .c0,
 .path-admin #assignrole .c2,
@@ -2517,8 +2556,8 @@ body.path-mod-feedback div.feedback-item-label span.d-inline-block {
 
 /* Fix for Completion Progress block. */
 .block_completion_progress .progressBarCell {
-    height: 2.7rem;
-    font-size: 1.4rem;
+    height: 1.6875rem;
+    font-size: 0.875rem;
 }
 
 /* All pages: Makes multi-line textarea boxes in forms full width. */

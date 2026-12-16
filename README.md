@@ -59,6 +59,12 @@ By using this theme, departments and agencies in the Government of Canada can fo
   edge.
 * Main headings (h1) have a short red bar under them, as in the GC Design
   System, instead of a thin line across the whole page.
+* Headings follow a type scale based on the 16 pixel body text: a 1.2 ratio
+  scale reduced by 20%, and never smaller than the body text (h1 is about 38
+  pixels, h6 is 16 pixels). Small text is about 13 pixels. Page content uses the
+  same 16 pixel text as the rest of the page, instead of GCWeb's 20 pixels. Text sizes are in rem, so they follow the
+  text size people set in their browser. On phones and tablets, h1 and h2 drop
+  one step on the scale.
 * The login form is left-aligned with the page heading, has no border and is
   500 pixels wide (full width on phones). The "Log in" button is a normal-size
   button instead of stretching across the form.
