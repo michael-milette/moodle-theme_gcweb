@@ -146,6 +146,28 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
+     * The Sign out button for OAuth2 users runs the alternate logout URL through the site's filters.
+     *
+     * This lets sites use filter tags in the URL, such as a session key or a different URL for each language.
+     */
+    public function test_alternate_logout_url_is_filtered(): void {
+        $this->resetAfterTest();
+        filter_set_global_state('multilang', TEXTFILTER_ON);
+        filter_set_applies_to_strings('multilang', true);
+        set_config('alternatelogouturl', '<span lang="en" class="multilang">https://idp.example.com/logout?lang=en</span>'
+            . '<span lang="fr" class="multilang">https://idp.example.com/logout?lang=fr</span>', 'theme_gcweb');
+
+        $this->setUser($this->getDataGenerator()->create_user(['auth' => 'oauth2']));
+        $header = $this->setup_page(null, 'standard')->page_context()->header();
+        $this->assertSame('https://idp.example.com/logout?lang=en', $header['signouturl']);
+
+        // Other users still sign out through Moodle.
+        $this->setUser($this->getDataGenerator()->create_user());
+        $header = $this->setup_page(null, 'standard')->page_context()->header();
+        $this->assertStringStartsWith((new \moodle_url('/login/logout.php'))->out(false), $header['signouturl']);
+    }
+
+    /**
      * When "shownavdrawer" is off, only users who can update the course see the course index.
      */
     public function test_course_index_visibility(): void {

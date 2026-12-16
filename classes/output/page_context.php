@@ -282,7 +282,9 @@ class page_context {
 
         if ($links['loggedin']) {
             if ($this->page->pagetype != 'login-logout') {
-                $alternatelogouturl = $this->config->alternatelogouturl ?? '';
+                // Filtered so the URL can use filter tags, such as a session key or a URL for each language.
+                $alternatelogouturl = format_string($this->config->alternatelogouturl ?? '', true,
+                    ['context' => context_system::instance(), 'escape' => false]);
                 if ($USER->auth == 'oauth2' && !empty($alternatelogouturl)) {
                     $links['signouturl'] = (new moodle_url($alternatelogouturl))->out(false);
                 } else {
