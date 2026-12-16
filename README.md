@@ -103,6 +103,16 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * The theme's "Hide local login" setting works again. It hides the username
   and password form, the same way as Moodle's "Display manual login form"
   setting.
+* If the login form is hidden by "Hide local login" or "Display manual login
+  form", add `?local=1` to the login page address to show it, for example
+  `https://example.com/login/index.php?local=1`. This lets administrators
+  with manual accounts log in even without command line access. It lasts until
+  the browser session ends; `?local=0` hides the form again. Hiding the form
+  doesn't stop manual logins, so this gives no extra access. Combine it with:
+  * `loginredirect=0` if an "Alternate login URL" is set, for example
+    `login/index.php?loginredirect=0&local=1`.
+  * `saml=off` (SAML2 plugin) or `noredirect=1` (OpenID Connect plugin) if
+    that plugin sends visitors straight to its own login page.
 * The sign-up page has a single heading and its fields line up under their
   labels. Form fields on other pages also line up correctly.
 * Following GC Design System guidance, text fields in forms with labels above

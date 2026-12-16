@@ -265,7 +265,7 @@ $string['footertextdesc'] = 'Ajoutez du contenu optionnel dans la section pied d
 //
 $string['tablogin'] = 'Connexion';
 $string['hidelocallogin'] = 'Masquer la connexion locale';
-// $string['hidelocallogin_desc'] = '';
+$string['hidelocallogin_desc'] = 'Masquer la connexion locale sur la page de connexion. REMARQUE : N\'activez cette option que si tous les utilisateurs utilisent un service d\'authentification externe comme OAuth2 ou SAML, ou si vous avez un autre moyen de vous connecter. Pour afficher quand même le formulaire, ajoutez ?local=1 à l\'adresse de la page de connexion.';
 $string['confirmlogout'] = 'Confirmer fin de session';
 // $string['confirmlogout_desc'] = '';
 $string['alternatelogouturl'] = 'URL de déconnexion alternative';

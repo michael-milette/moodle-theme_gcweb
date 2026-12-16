@@ -215,6 +215,26 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
+     * ?local=1 shows the hidden login form, and keeps showing it in the session until ?local=0.
+     */
+    public function test_login_form_shown_by_local_param(): void {
+        $this->resetAfterTest();
+        set_config('hidelocallogin', 1, 'theme_gcweb');
+        set_config('showloginform', 0);
+
+        $_GET['local'] = '1';
+        $this->assertStringContainsString('id="directlogin"', $this->render_login_form());
+
+        unset($_GET['local']);
+        $this->assertStringContainsString('id="directlogin"', $this->render_login_form());
+
+        $_GET['local'] = '0';
+        $html = $this->render_login_form();
+        unset($_GET['local']);
+        $this->assertStringNotContainsString('id="directlogin"', $html);
+    }
+
+    /**
      * With self registration on, the sign-up link is under the login form. The "Is this your first time here?"
      * box only shows when an admin has entered login instructions.
      */

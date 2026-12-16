@@ -600,6 +600,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function render_login(\core_auth\output\login $form) {
+        global $SESSION;
+
         $context = $form->export_for_template($this);
 
         // Moodle 4.x+ no longer exports this flag. Show the "Is this your first time here?" box when there are
@@ -610,6 +612,18 @@ class core_renderer extends \theme_boost\output\core_renderer {
         // The theme's "Hide local login" setting hides the form the same way as Moodle's "Display manual login form" setting.
         if (!empty(get_config('theme_gcweb', 'hidelocallogin'))) {
             $context->showloginform = false;
+        }
+
+        // Adding ?local=1 to the login page URL shows the login form even when one of those settings hides it, so
+        // administrators can still log in with a manual account. It is remembered in the session because a failed
+        // login reloads the page without it. ?local=0 forgets it. This adds no access: the login page accepts a
+        // username and password even when the form is hidden.
+        $local = optional_param('local', null, PARAM_BOOL);
+        if ($local !== null) {
+            $SESSION->theme_gcweb_locallogin = (bool) $local;
+        }
+        if (!empty($SESSION->theme_gcweb_locallogin)) {
+            $context->showloginform = true;
         }
 
         return $this->render_from_template('theme_gcweb/loginform', $context);
