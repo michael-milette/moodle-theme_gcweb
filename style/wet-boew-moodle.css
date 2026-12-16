@@ -1962,9 +1962,10 @@ a.btn-secondary:focus {
     body:has(#page.show-drawer-left) {
         padding-left: 285px;
     }
+    /* Same width rule as when the course index is closed, so the gap beside it stays small on wide screens. */
     body:has(#page.show-drawer-left) .container {
-        width: auto;
-        max-width: 1170px;
+        width: 100%;
+        max-width: 95%;
     }
 }
 @media print {
