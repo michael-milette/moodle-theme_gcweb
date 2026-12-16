@@ -48,7 +48,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * Removed the Internet Explorer (IE) detection alert and its settings.
 * The course index is now a full-height panel on the left of the window, in
   dark blue (#26374A) with white text. On large screens the page moves over
-  to make room for it.
+  to make room for it. Its links are underlined only when you point to them or
+  move to them with the keyboard.
 * The course secondary navigation (Course, Settings, Participants and so on)
   now uses the full width of the page.
 * As in Moodle, the user menu button shows the user's picture and first name,
