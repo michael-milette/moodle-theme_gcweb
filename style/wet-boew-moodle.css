@@ -250,7 +250,7 @@ a.btn-secondary:focus,
     outline-offset: -2px;
 }
 
-/* Headings. */
+/* Headings. "h3.lead" is used by core for the user profile sections; it must look like any other h3. */
 h1,
 h2,
 h3,
@@ -262,7 +262,8 @@ h6,
 .h3,
 .h4,
 .h5,
-.h6 {
+.h6,
+h3.lead {
     -webkit-font-variant-ligatures: no-common-ligatures;
     font-variant-ligatures: no-common-ligatures;
     font-family: Lato, sans-serif;
@@ -303,7 +304,8 @@ h1,
 h2,
 .h2,
 h3,
-.h3 {
+.h3,
+h3.lead {
     margin-top: 23px;
     margin-bottom: 11.5px;
 }
@@ -378,7 +380,8 @@ h2,
     line-height: 1.2;
 }
 h3,
-.h3 {
+.h3,
+h3.lead {
     font-size: 1.659rem;
     line-height: 1.25;
 }
@@ -1103,9 +1106,8 @@ fieldset {
     min-width: min-content;
 }
 
-/* User profile heading */
-.lead,
-.userprofile .profile_tree section h3 {
+/* Lead text */
+.lead {
     font-size: inherit;
     font-weight: bold;
 }

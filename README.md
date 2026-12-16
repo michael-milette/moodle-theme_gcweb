@@ -117,6 +117,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
   profile", stay visible when scrolling to the end of the page. Before, the
   GCWeb footer covered them. The page also leaves room at the bottom so the
   buttons don't hide the end of the footer.
+* The section headings on user profile pages (such as "User details") are
+  the same size as other level 3 headings. Before, they were the size of
+  normal text.
 * The sign-up page has a single heading and its fields line up under their
   labels. Form fields on other pages also line up correctly.
 * Following GC Design System guidance, text fields in forms with labels above
