@@ -31,6 +31,9 @@ use stdClass;
  * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class page_context {
+    /** @var string User preference that stores whether the block drawer is open. Registered by theme_boost. */
+    public const BLOCKDRAWER_PREFERENCE = 'drawer-open-block';
+
     /** @var stdClass The theme_gcweb plugin configuration. */
     protected stdClass $config;
 
@@ -123,6 +126,9 @@ class page_context {
         $courseindex = $this->navigation->course_index();
         $courseindexopen = $this->navigation->course_index_open();
         $blocks = $this->blocks();
+        if ($courseindex !== '' || $blocks['hasblocks']) {
+            $this->page->requires->js_call_amd('theme_gcweb/drawer_toggles', 'init');
+        }
         $regionmainsettingsmenu = $this->region_main_settings_menu();
         $context = context_system::instance();
 
@@ -471,6 +477,15 @@ class page_context {
         $sidepost = $this->output->blocks('side-post');
         $hassidepost = empty($this->page->layout_options['noblocks'])
             && $this->page->blocks->region_has_content('side-post', $this->output);
+        $hasblocks = $hassidepre || $hassidepost || $addblockbutton !== '';
+
+        // As in theme_boost, the drawer opens on the first visit to an activity with fake blocks, such as quiz navigation.
+        $open = $hasblocks && ($this->output->firstview_fakeblocks() || self::block_drawer_open());
+
+        // The drawer is rendered closed, and the script opens it, so that it can't close the course index on page load.
+        if ($hasblocks) {
+            $this->page->requires->js_call_amd('theme_gcweb/block_drawer', 'init', [$open]);
+        }
 
         return [
             'addblockbutton' => $addblockbutton,
@@ -480,7 +495,20 @@ class page_context {
             'sidepostblocks' => $sidepost,
             'haspreblocks' => $hassidepre,
             'haspostblocks' => $hassidepost,
-            'hasblocks' => $hassidepre || $hassidepost || $addblockbutton !== '',
+            'hasblocks' => $hasblocks,
+            'blockdraweropen' => $open,
         ];
+    }
+
+    /**
+     * Whether the block drawer is open.
+     *
+     * Unlike theme_boost, it starts open, so blocks stay visible as in earlier versions of GCWeb, until the user closes it.
+     *
+     * @return bool
+     */
+    public static function block_drawer_open(): bool {
+        // Same comparison as theme_boost: the drawer JavaScript saves the preference as a boolean.
+        return get_user_preferences(self::BLOCKDRAWER_PREFERENCE, true) == true;
     }
 }

@@ -2050,6 +2050,115 @@ a.btn-secondary:focus {
     }
 }
 
+/*
+ * Block drawer: the blocks column, which users can hide and show again with a button at the end of the page title row.
+ * From 992px wide, it is a column in the page, as in earlier versions of GCWeb, and the main content widens when it is hidden.
+ * On smaller screens, it slides in over the page, as in theme_boost. Without JavaScript, the blocks always show in the page.
+ */
+.no-js .gcweb-blocks-toggle,
+.no-js #theme_boost-drawers-blocks .drawerheader,
+#page.show-drawer-right .gcweb-blocks-toggle {
+    display: none;
+}
+.gcweb-blocks-toggle {
+    flex: 0 0 auto;
+    padding: 6px 8px;
+    /* Stays in the title row: Boost moves drawer open buttons sideways when the page scrolls sideways. */
+    transform: none !important;
+}
+.gcweb-blocks-toggle .icon {
+    min-width: 0;
+    margin: 0;
+}
+/* Same title row spacing as for the other buttons beside the page title. */
+.gcweb-page-title:has(> .gcweb-blocks-toggle) {
+    margin-top: 23px;
+    margin-bottom: 11.5px;
+}
+.gcweb-page-title:has(> .gcweb-blocks-toggle) > h1 {
+    margin: 0;
+}
+/* The header holds only the close button. It sits at the right end, where the open button is. Boost reverses this row. */
+#theme_boost-drawers-blocks .drawerheadertop {
+    justify-content: flex-start;
+    height: auto;
+    padding: 0 0 8px;
+}
+#theme_boost-drawers-blocks .drawerheading {
+    display: none;
+}
+#theme_boost-drawers-blocks .drawertoggle {
+    margin: 0;
+}
+/* Centre the icon in the drawer close buttons: no minimum width, and no space below the text baseline. */
+.drawer .drawertoggle .icon {
+    display: block;
+    min-width: 0;
+    margin: 0;
+}
+/* The blocks keep their own spacing. */
+#theme_boost-drawers-blocks .drawercontent {
+    padding: 0;
+}
+/* In the page, the drawer is an ordinary box that follows the column. Overrides Boost's fixed drawer. */
+@media (min-width: 992px), (scripting: none) {
+    html:not(.no-js) #page:not(.show-drawer-right) #side-blocks {
+        display: none;
+    }
+    #side-blocks .drawer.drawer-right,
+    #side-blocks .drawer.drawer-right.show,
+    #side-blocks .drawer.drawer-right.not-initialized {
+        display: block !important;
+        position: static;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        padding: 0;
+        visibility: visible;
+        clip-path: none;
+        /* Boost moves drawers sideways with an inline transform when the page scrolls sideways. Not needed in the page. */
+        transform: none !important;
+        transition: none;
+        border-radius: 0;
+        background-color: transparent;
+        z-index: auto;
+    }
+    #side-blocks .drawer.drawer-right .drawercontent {
+        overflow: visible;
+        z-index: auto;
+    }
+    #side-blocks .drawer.drawer-right .drawerheader {
+        padding-top: 0;
+    }
+    #side-blocks .drawer.scrolled .drawerheader {
+        box-shadow: none;
+    }
+}
+@media (max-width: 991.98px) {
+    /* The drawer is fixed to the window, so the column takes no space. */
+    html:not(.no-js) #side-blocks {
+        flex: 0 0 0;
+        width: 0;
+        padding: 0;
+    }
+    html:not(.no-js) #side-blocks .drawer.drawer-right {
+        top: 0;
+        height: 100vh;
+        max-height: none;
+        padding: 10px;
+        background-color: #fff;
+        box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+        z-index: 1050;
+    }
+}
+@media print {
+    .gcweb-blocks-toggle {
+        display: none;
+    }
+}
+
 [data-region='drawer'] {
     padding: 20px 10px;
 }

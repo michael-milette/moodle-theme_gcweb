@@ -28,7 +28,7 @@
     <div id="page-wrapper">
         <main role="main" property="mainContentOfPage" class="container">
 
-            <div id="page" class="container-fluid{{#courseindexopen}} show-drawer-left{{/courseindexopen}}">
+            <div id="page" class="container-fluid{{#courseindexopen}} show-drawer-left{{/courseindexopen}}{{#blockdraweropen}} show-drawer-right{{/blockdraweropen}}">
                 {{! Extra buttons }}
                 {{>theme_gcweb/navbar}}
                 <div class="gcweb-page-title">
@@ -47,6 +47,15 @@
                         <div class="header-action ms-2">{{{.}}}</div>
                         {{/headeractions}}
                     </div>
+                    {{#hasblocks}}
+                    <button type="button" class="btn btn-default gcweb-blocks-toggle"
+                            data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-blocks"
+                            data-bs-toggle="tooltip" data-bs-placement="left" title="{{#str}} opendrawerblocks, core {{/str}}">
+                        <span class="wb-inv">{{#str}} opendrawerblocks, core {{/str}}</span>
+                        <span class="dir-rtl-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                        <span class="dir-ltr-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+                    </button>
+                    {{/hasblocks}}
                 </div>
                 {{#secondarymoremenu}}
                 <div class="secondary-navigation d-print-none">
@@ -109,15 +118,30 @@
                     </div>
                     {{#hasblocks}}
                     <div id="side-blocks" class="col-xl-3 col-lg-4 col-md-5">
-                        <section data-region="blocks-column" class="hidden-print">
-                            {{{ addblockbutton }}}
-                            {{#haspreblocks}}
-                            {{{ sidepreblocks }}}
-                            {{/haspreblocks}}
-                            {{#haspostblocks}}
-                            {{{ sidepostblocks }}}
-                            {{/haspostblocks}}
-                        </section>
+                        {{< theme_boost/drawer }}
+                            {{$id}}theme_boost-drawers-blocks{{/id}}
+                            {{$drawerclasses}}drawer drawer-right{{/drawerclasses}}
+                            {{$drawercontent}}
+                                <section data-region="blocks-column" class="hidden-print">
+                                    {{{ addblockbutton }}}
+                                    {{#haspreblocks}}
+                                    {{{ sidepreblocks }}}
+                                    {{/haspreblocks}}
+                                    {{#haspostblocks}}
+                                    {{{ sidepostblocks }}}
+                                    {{/haspostblocks}}
+                                </section>
+                            {{/drawercontent}}
+                            {{$drawerpreferencename}}drawer-open-block{{/drawerpreferencename}}
+                            {{$drawerstate}}show-drawer-right{{/drawerstate}}
+                            {{$tooltipplacement}}left{{/tooltipplacement}}
+                            {{$drawercloseonresize}}1{{/drawercloseonresize}}
+                            {{$closebuttontext}}{{#str}}closeblockdrawer, core{{/str}}{{/closebuttontext}}
+                            {{$closebuttonicon}}
+                                <span class="dir-rtl-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                                <span class="dir-ltr-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+                            {{/closebuttonicon}}
+                        {{/ theme_boost/drawer }}
                     </div>
                     {{/hasblocks}}
                     {{#contentpostblocks}}

@@ -147,6 +147,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * On course pages, the "Open course index" button is now an icon to the left of
   the page title, with a tooltip, instead of a full-width button.
 * Tooltips are readable again: their text was too small.
+* As in Moodle, a button at the right end of the page title hides and shows
+  the blocks. Each user's choice is remembered. Unlike Moodle, the blocks are
+  shown until the user hides them. On screens 992 pixels wide or more, the
+  blocks stay in a column beside the content, and the content widens when they
+  are hidden. On smaller screens, they open in a panel over the page.
 * Moodle's "Edit mode" switch is now in the application bar, to the left of
   the plugin icons. It replaces the "Turn editing on/off" button and the
   three-dots course menu on course pages, and the "Customise this page" button

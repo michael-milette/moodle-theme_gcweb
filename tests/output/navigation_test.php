@@ -270,4 +270,40 @@ final class navigation_test extends \advanced_testcase {
             $html
         );
     }
+
+    /**
+     * The block drawer and its button only show when there are blocks, and the drawer starts open unless the user closed it.
+     */
+    public function test_columns_layout_renders_block_drawer(): void {
+        global $USER;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $render = function () use ($course): string {
+            global $PAGE;
+            $output = $this->setup_page($course, 'course');
+            $PAGE->blocks->load_blocks();
+            $PAGE->blocks->create_all_block_instances();
+            return $output->render_from_template('theme_gcweb/columns', $output->page_context()->layout());
+        };
+        $pageopen = '/<div id="page" class="[^"]*\bshow-drawer-right\b/';
+
+        // No blocks, and not editing, so no add block button: no drawer.
+        $html = $render();
+        $this->assertStringNotContainsString('id="theme_boost-drawers-blocks"', $html);
+        $this->assertStringNotContainsString('gcweb-blocks-toggle', $html);
+
+        // In edit mode, the add block button is a block: the drawer shows, open by default.
+        $USER->editing = 1;
+        $html = $render();
+        $this->assertStringContainsString('id="theme_boost-drawers-blocks"', $html);
+        $this->assertStringContainsString('gcweb-blocks-toggle', $html);
+        $this->assertMatchesRegularExpression($pageopen, $html);
+
+        set_user_preference(page_context::BLOCKDRAWER_PREFERENCE, false);
+        $html = $render();
+        $this->assertStringContainsString('id="theme_boost-drawers-blocks"', $html);
+        $this->assertDoesNotMatchRegularExpression($pageopen, $html);
+    }
 }
