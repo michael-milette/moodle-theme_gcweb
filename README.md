@@ -252,6 +252,28 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Moodle 3.x (for example Dashboard > Courses > Course > Section > Activity).
   Repeated items are removed, so the Home page shows "Home" instead of
   "Home > Home".
+* Page headings no longer end with " | " and the site name. Moodle adds the
+  site name to every page title, and some pages use their title as the
+  heading (for example Dashboard, My courses and Messages).
+* The top of the course index shows the course name as a link to the course
+  page, as in Boost.
+* The mobile menu has a fixed width. It no longer grows when a submenu opens,
+  long item names wrap onto a second line, and the Canada flag stays visible.
+* Keyboard users now see a clear focus ring on dropdown menu links, such as
+  the "⋮" edit menus. Mouse users see no change.
+* The login page no longer has a hidden "Skip to create new account" link.
+  The "Register" button is a Tab press or two after "Sign in".
+* The site favicon now shows on every page, including the maintenance page.
+  Site administrators can replace it in Site administration > Appearance >
+  Logos (Favicon). Without one, the theme uses the Canada.ca favicon.
+* Fixed the hidden heading and a French typo on the CLI maintenance pages.
+  To use one, copy `assets/climaintenance-en-fr.html` (English first) or
+  `assets/climaintenance-fr-en.html` (French first) to `climaintenance.html` in
+  the Moodle data folder. Delete the file to end maintenance.
+* For a GCWeb-styled "page not found" page with a real 404 status, point the
+  web server's 404 error at Moodle's error page. For Apache:
+  `ErrorDocument 404 /error/index.php` (add the site's path if Moodle isn't at
+  the root of the domain).
 * We have completed initial development and specification design.
 * The theme is now compatible with Moodle LMS 3.9, 3.10 and 3.11.
 * The theme now supports H5P activity content types and the H5P Content Bank.
