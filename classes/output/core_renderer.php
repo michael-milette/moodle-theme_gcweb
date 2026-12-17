@@ -659,16 +659,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
         return parent::select_element_for_append($selector, $element);
     }
 
-    /**
-     * Returns the URL for the favicon.
-     *
-     * @since Moodle 2.5.1 2.6
-     * @return string The favicon URL
-     */
-    public function favicon() {
-        global $CFG;
-        return $CFG->wwwroot . '/theme/' . $this->page->theme->name . '/framework/assets/favicon.ico';
-    }
     /*
      * Overriding the custom_menu function ensures the custom menu is
      * always shown, even if no menu items are configured in the global
