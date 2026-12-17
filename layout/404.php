@@ -15,7 +15,10 @@
 // along with Contact Form.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * This the "404 Page Not Found" page.
+ * The "Page not found" page for sites whose web server still points 404 errors here.
+ *
+ * Kept for sites that copied the theme's old webroot.htaccess. New sites should point 404 errors at Moodle's
+ * /error/index.php, which shows the same page (see README.md).
  *
  * @package    theme_gcweb
  * @copyright  2016-2026 TNG Consulting Inc. - www.tngconsulting.ca
@@ -23,38 +26,11 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-require_once('../../../config.php');
+require_once(__DIR__ . '/../../../config.php');
 
-if (empty(get_local_referer(false))) {
-    $PAGE->set_url('/theme/gcweb/layout/404.php');
-} else {
-    $PAGE->set_url(get_local_referer(false));
-}
+http_response_code(404);
+\theme_gcweb\output\page_not_found::setup_page();
 
-$context = context_system::instance();
-$PAGE->set_context($context);
-$PAGE->set_heading($SITE->fullname);
-$PAGE->set_pagelayout('popup');
-$PAGE->set_title(get_string('err404title', 'theme_gcweb'));
-$PAGE->navbar->add('');
-
-$extraheader = '
-<link rel="stylesheet" href="' . $CFG->wwwroot . '/GCWeb/css/theme-srv.min.css">
-<link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css">
-<style>
-#page {margin-top: 0px;}
-#gcwu-sig, #wmms {height: 2em;}
-.wb-inv {display:none;}
-#wmms {float:right;}
-body {font-family: "Noto Sans",sans-serif;font-size: 16px;}
-.h2, h2 {margin-top: 38px;font-weight: 700;font-size: 26px;}
-#region-main {border:none;}
-</style>
-';
-$header = $OUTPUT->header();
-$header = str_replace('</head>', $extraheader, $header) . '</head>';
-
-// Display page.
-echo $header;
-echo get_string('err404body', 'theme_gcweb', $CFG->wwwroot);
+echo $OUTPUT->header();
+echo $OUTPUT->render(new \theme_gcweb\output\page_not_found());
 echo $OUTPUT->footer();

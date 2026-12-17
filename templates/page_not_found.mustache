@@ -1,0 +1,33 @@
+{{!
+    This file is part of the GCWeb theme for Moodle - http://moodle.org/
+
+    GCWeb is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    GCWeb is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_gcweb/page_not_found
+
+    Body of the "Page not found" page. The page heading (H1) comes from the layout.
+
+    Context variables required for this template:
+    * returnto - HTML: "Return to" sentence with a link to the site home page.
+
+    Example context (json):
+    {
+        "returnto": "Return to <a href=\"https://example.com/?redirect=0&amp;lang=en\">GCcampus</a>"
+    }
+}}
+<div class="gcweb-page-not-found">
+    <p>{{#str}}pagenotfoundmessage, theme_gcweb{{/str}}</p>
+    <p>{{{returnto}}}</p>
+</div>

@@ -270,10 +270,15 @@ By using this theme, departments and agencies in the Government of Canada can fo
   To use one, copy `assets/climaintenance-en-fr.html` (English first) or
   `assets/climaintenance-fr-en.html` (French first) to `climaintenance.html` in
   the Moodle data folder. Delete the file to end maintenance.
-* For a GCWeb-styled "page not found" page with a real 404 status, point the
-  web server's 404 error at Moodle's error page. For Apache:
-  `ErrorDocument 404 /error/index.php` (add the site's path if Moodle isn't at
-  the root of the domain).
+* The "Page not found" page now has the GCWeb look and shows its message in
+  the user's language (English or French), with a link back to the site. It
+  still returns a real 404 status and keeps Moodle's support contact and
+  "Send a message" form. To use it, point the web server's 404 error at
+  Moodle's error page. For Apache: `ErrorDocument 404 /error/index.php` (add
+  the site's path if Moodle isn't at the root of the domain). The language
+  link keeps the visitor on the address they asked for (Apache passes it to
+  the error page). Sites that still point it at the old
+  `/theme/gcweb/layout/404.php` get the same page.
 * We have completed initial development and specification design.
 * The theme is now compatible with Moodle LMS 3.9, 3.10 and 3.11.
 * The theme now supports H5P activity content types and the H5P Content Bank.

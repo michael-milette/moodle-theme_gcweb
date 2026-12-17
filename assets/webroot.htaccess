@@ -1,1 +1,3 @@
-ErrorDocument 404 /theme/gcweb/layout/404.php
+# Copy to the web root (or add to its .htaccess) to show Moodle's themed "Page not found" page.
+# Add the site's path in front of /error if Moodle isn't at the root of the domain.
+ErrorDocument 404 /error/index.php
