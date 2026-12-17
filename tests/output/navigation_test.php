@@ -267,7 +267,7 @@ final class navigation_test extends \advanced_testcase {
 
         $this->resetAfterTest();
         $this->setAdminUser();
-        $course = $this->getDataGenerator()->create_course();
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Course & index']);
 
         $output = $this->setup_page($course, 'course');
         // Core loads the blocks in header() before the layout is built.
@@ -279,6 +279,13 @@ final class navigation_test extends \advanced_testcase {
         $this->assertStringContainsString('id="theme_boost-drawers-courseindex"', $html);
         $this->assertStringContainsString('show-drawer-left', $html);
         $this->assertStringContainsString('href="#gcweb-courseindex"', $html);
+        // The drawer heading links to the course, like in Boost, and the name is escaped once.
+        $courseurl = (new \moodle_url('/course/view.php', ['id' => $course->id]))->out();
+        $this->assertMatchesRegularExpression(
+            '~<div id="courseindexdrawerheading">\s*<a class="[^"]*courseindex-link[^"]*" href="' . preg_quote($courseurl, '~') .
+                '">\s*Course &amp; index\s*</a>~',
+            $html
+        );
         $this->assertMatchesRegularExpression(
             '/<ul class="list-inline menu" role="menubar">\s*<li role="presentation">\s*<a class="item"/',
             $html

@@ -16,6 +16,7 @@
 
 namespace theme_gcweb\output;
 
+use core\context\course as context_course;
 use core\context\system as context_system;
 use core\url as moodle_url;
 use moodle_page;
@@ -155,6 +156,7 @@ class page_context {
             'headercontent' => $this->activity_header(),
             'courseindex' => $courseindex,
             'courseindexopen' => $courseindexopen,
+        ] + $this->course_index_heading() + [
             'showproblembutton' => !empty($this->config->showproblem),
             'problembuttonurl' => $this->problem_button_url(),
             'showsharebutton' => !empty($this->config->showshare),
@@ -346,6 +348,26 @@ class page_context {
             return ' property="name" class="wb-inv"';
         }
         return '';
+    }
+
+    /**
+     * Course name and link for the course index drawer heading, like Boost's drawers layout.
+     *
+     * @return array
+     */
+    protected function course_index_heading(): array {
+        $course = $this->page->course;
+        if (empty($course->id)) {
+            return ['coursefullname' => '', 'courseurl' => null];
+        }
+        return [
+            'coursefullname' => format_string(
+                $course->fullname,
+                true,
+                ['context' => context_course::instance($course->id), 'escape' => false]
+            ),
+            'courseurl' => (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+        ];
     }
 
     /**

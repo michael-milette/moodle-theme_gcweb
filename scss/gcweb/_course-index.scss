@@ -53,6 +53,18 @@
     min-height: 1.875rem;
     padding: 0.3125rem 0.3125rem 0.3125rem 0.4688rem;
 }
+/* The course name at the top of the course index, a link back to the course page. Long names wrap. */
+#gcweb-courseindex .drawerheading #courseindexdrawerheading .courseindex-link {
+    color: gcweb-color(on-dark);
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#gcweb-courseindex .drawerheading #courseindexdrawerheading .courseindex-link:hover,
+#gcweb-courseindex .drawerheading #courseindexdrawerheading .courseindex-link:focus {
+    color: gcweb-color(on-dark);
+    text-decoration: underline;
+}
 #page.show-drawer-left .gcweb-courseindex-toggle {
     display: none;
 }
