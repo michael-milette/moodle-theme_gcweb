@@ -275,4 +275,31 @@ final class core_renderer_test extends \advanced_testcase {
         $this->assertStringContainsString('<main role="main"', $html);
         $this->assertStringContainsString('<div data-region="gcweb-main-content">', $html);
     }
+
+    /**
+     * The H1 doesn't repeat the site name that Moodle adds to the end of page titles.
+     */
+    public function test_page_heading_leaves_out_site_name(): void {
+        global $CFG, $SITE;
+        $this->resetAfterTest();
+        $SITE->shortname = 'GCSHORT';
+        $SITE->fullname = 'GC full name';
+
+        $render = function (string $title, bool $appendsitename = true): string {
+            global $OUTPUT, $PAGE;
+            $PAGE = new \moodle_page();
+            $PAGE->set_url('/my/');
+            $PAGE->set_context(\core\context\system::instance());
+            $PAGE->set_pagelayout('mydashboard');
+            $PAGE->set_title($title, $appendsitename);
+            $PAGE->force_theme('gcweb');
+            $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+            return $OUTPUT->pageheading($PAGE->title);
+        };
+
+        $this->assertSame('Dashboard', $render('Dashboard'));
+        $this->assertSame('Dashboard | Other', $render('Dashboard | Other', false));
+        $CFG->sitenameintitle = 'fullname';
+        $this->assertSame('Dashboard', $render('Dashboard'));
+    }
 }

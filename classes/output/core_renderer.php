@@ -326,6 +326,27 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Remove the site name that Moodle adds to the end of page titles (since Moodle 4.2), so it isn't repeated in the H1.
+     *
+     * Mirrors moodle_page::set_title(). Titles set without the site name are returned unchanged.
+     *
+     * @param string $title The page title.
+     * @return string
+     */
+    protected function title_without_site_name(string $title): string {
+        global $CFG;
+
+        $field = empty($CFG->sitenameintitle) ? 'shortname' : $CFG->sitenameintitle;
+        $site = get_site();
+        $sitename = empty(trim($site->{$field} ?? '')) ? 'Moodle' : format_string($site->{$field});
+        $suffix = \moodle_page::TITLE_SEPARATOR . $sitename;
+        if ($title !== $suffix && str_ends_with($title, $suffix)) {
+            return substr($title, 0, -strlen($suffix));
+        }
+        return $title;
+    }
+
+    /**
      * @brief Better page headings.
      *
      * @param [string] $title Default title if not found in list of links.
@@ -334,6 +355,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
     public function pageheading($title) {
         global $DB, $COURSE, $USER;
 
+        $title = $this->title_without_site_name((string) $title);
         $mode = optional_param('mode', '', PARAM_ALPHA);
         if (!isguestuser() && isloggedin()) {
             $profilefullname = ' (' . $USER->firstname . ' ' . $USER->lastname . ')';
