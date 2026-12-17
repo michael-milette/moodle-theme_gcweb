@@ -27,8 +27,6 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import $ from 'jquery';
-
 const SELECTORS = {
     nav: '#wb-sm',
     menubar: '.menu[role="menubar"]',
@@ -44,6 +42,8 @@ const CLASSES = {
     current: 'wb-navcurr',
     item: 'item',
     expandicon: 'expicon',
+    // WET adds this to the menu in the same step that it reports the menu ready (wb-ready.wb-menu).
+    menubuilt: 'wb-navcurr-inited',
 };
 
 /**
@@ -171,24 +171,33 @@ const setup = (nav) => {
 
     new ResizeObserver(() => schedule()).observe(container);
     // Item widths change when web fonts load or when WET detects a text size change.
+    // WET has its own copy of jQuery, so its events can only be heard through WET's jQuery (wb.doc).
     document.fonts?.ready.then(() => schedule(true));
-    $(document).on('txt-rsz.wb', () => schedule(true));
+    window.wb?.doc?.on('txt-rsz.wb', () => schedule(true));
     schedule(true);
 };
 
 /**
  * Start once WET has built the main menu. WET replaces the menu HTML while it builds it.
+ *
+ * WET has its own copy of jQuery, so its "ready" events don't reach Moodle's jQuery. Watch for the
+ * class that WET adds to the menu instead. The menu may already be built when this module loads.
  */
 export const init = () => {
     const nav = document.querySelector(SELECTORS.nav);
     if (!nav) {
         return;
     }
-    const start = () => setup(nav);
-    if (window.wb?.isReady) {
-        start();
+    const built = () => nav.classList.contains(CLASSES.menubuilt);
+    if (built()) {
+        setup(nav);
         return;
     }
-    $(nav).one('wb-ready.wb-menu', start);
-    $(document).one('wb-ready.wb', start);
+    const observer = new MutationObserver(() => {
+        if (built()) {
+            observer.disconnect();
+            setup(nav);
+        }
+    });
+    observer.observe(nav, {attributes: true, attributeFilter: ['class']});
 };
