@@ -48,12 +48,10 @@ body.editing .path-course-view li-.activity > div {
     padding: 8px 0;
 }
 
-// Edit links - add focus ring.
-// This rule has never applied: the old CSS file used "//" here, which is not valid CSS, so
-// browsers dropped the rule. It stays off so converting to SCSS changes nothing on screen.
-// a.dropdown-toggle.focus, a.dropdown-toggle:focus {
-//     box-shadow: gcweb-color(focus-ring-color) 0px 0px 0px 3px;
-// }
+// Dropdown links (action menus, user menu, More menus): clear focus ring for keyboard users only.
+a.dropdown-toggle:focus-visible {
+    box-shadow: gcweb-color(focus-ring-color) 0 0 0 3px;
+}
 
 /* All unordered lists */
 ul {
