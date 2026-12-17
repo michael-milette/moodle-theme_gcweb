@@ -72,6 +72,10 @@ body.sitetype-staging {
 #mb-pnl.modal-content.open {
     display: inline-block !important;
 }
+/* The theme indents all lists (see "All unordered lists"). WET's mobile menu lists set their own spacing. */
+#mb-pnl ul {
+    margin-left: 0;
+}
 
 /* Fix mobile search field */
 #app-srch-mb.modal-content {
