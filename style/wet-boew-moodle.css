@@ -779,9 +779,9 @@ a {
 
 /* Only on extra small mobile screens... */
 @media screen and (max-width: 479px) {
-    /* Logo. */
-    header .brand.col-md-4.col-xs-5{
-        width: 100%!important;
+    /* Logo: keep the application template column width. WET sets "width: auto !important" here. */
+    header .brand.col-md-4.col-xs-5 {
+        width: 75% !important;
     }
     /* Hide "Account settings" label on buttons. */
     .sr-only-xs {
@@ -798,30 +798,35 @@ a {
 }
 
 /*
- * Government of Canada signature: match the Canada.ca application templates.
- * The signature fills a Bootstrap 3 sized column (col-xs-5, then col-md-4 from
- * 992px) and is capped at the width it gets in the fixed GCWeb containers.
- * Bootstrap 5 would otherwise make the column full width below 768px and use
- * different container widths above it. From 768px the right padding is dropped
- * so the narrower Bootstrap 5 containers still leave room for the full size.
+ * Government of Canada signature: match the Canada.ca application templates (CDTS).
+ * There, the signature is in a "col-xs-9 col-sm-5 col-md-4" Bootstrap 3 column. Below 768px it keeps
+ * its natural width, up to the column width and 30px high. From 768px it fills the column, capped at
+ * the width it gets in the fixed GCWeb containers. Bootstrap 5 has different breakpoints and
+ * container widths, so the column widths are set here. From 768px the right padding is dropped so
+ * the narrower Bootstrap 5 containers still leave room for the full size.
  */
-@media screen and (min-width: 480px) {
-    header .brand.col-md-4.col-xs-5 {
-        flex: 0 0 auto;
-        width: 41.66666667%;
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-    header .brand img {
-        width: 100%;
-    }
+header .brand.col-md-4.col-xs-5 {
+    flex: 0 0 auto;
+    width: 75%;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+header .brand img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 30px;
 }
 @media screen and (min-width: 768px) {
     header .brand.col-md-4.col-xs-5 {
+        width: 41.66666667%;
         padding-right: 0;
     }
     header .brand img {
+        width: 100%;
         max-width: 282.5px;
+        max-height: 40px;
     }
 }
 @media screen and (min-width: 768px) and (max-width: 991.98px) {
