@@ -270,6 +270,12 @@ By using this theme, departments and agencies in the Government of Canada can fo
   To use one, copy `assets/climaintenance-en-fr.html` (English first) or
   `assets/climaintenance-fr-en.html` (French first) to `climaintenance.html` in
   the Moodle data folder. Delete the file to end maintenance.
+* When maintenance mode is on (Site administration > Server > Maintenance
+  mode), visitors see the GCWeb maintenance page with the message in both
+  official languages side by side, like the CLI maintenance pages. The
+  visitor's language, as chosen by Moodle, is on the left. The maintenance
+  message entered by the administrator shows under it, as typed. Upgrade
+  pages use the same simple layout in one column.
 * The "Page not found" page now has the GCWeb look and shows its message in
   the user's language (English or French), with a link back to the site. It
   still returns a real 404 status and keeps Moodle's support contact and

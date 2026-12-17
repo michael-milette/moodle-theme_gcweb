@@ -338,6 +338,8 @@ $string['coursereview'] = 'Review<span class="sr-only"> the completed course:</s
 $string['pagenotfound'] = 'Page not found';
 $string['pagenotfoundmessage'] = 'We\'re sorry you ended up here. Sometimes a page gets moved or deleted, but hopefully we can help you find what you\'re looking for. Check that the web address (URL) is spelled correctly.';
 $string['pagenotfoundreturn'] = 'Return to {$a}';
+// Maintenance page.
+$string['maintenancetitle'] = 'Systems maintenance';
 
 $string['styleguide'] = 'Style guide';
 

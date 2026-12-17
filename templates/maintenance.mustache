@@ -1,51 +1,97 @@
 {{!
     This file is part of the GCWeb theme for Moodle - http://moodle.org/
-    
+
     GCWeb is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.
-    
+
     GCWeb is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU General Public License for more details.
-    
+
     You should have received a copy of the GNU General Public License
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
     @template theme_gcweb/maintenance
 
-    GCWeb maintenance layout template.
+    GCWeb maintenance layout. Used for the "site under maintenance" message and for upgrade and install pages.
+
+    The maintenance message is shown side by side in the current language and in the other official language,
+    like the theme's CLI maintenance pages (assets/climaintenance-*.html).
+
+    Context variables required for this template:
+    * output - The core renderer for the page.
+    * wetboew - URL of the theme's WET-BOEW framework folder.
+    * bilingual - True to show the message in both official languages.
+    * title - Hidden page heading in the current language (maintenance message only).
+    * other - The other language: lang (HTML lang code), title and message.
+
+    Example context (json):
+    {
+        "output": {
+            "doctype": "<!DOCTYPE html>",
+            "page_title": "Test page",
+            "favicon": "favicon.ico",
+            "main_content": "<h2>The site is undergoing maintenance and is currently not available</h2>"
+        },
+        "wetboew": "https://example.com/theme/gcweb/framework",
+        "bilingual": true,
+        "title": "Systems maintenance",
+        "other": {
+            "lang": "fr-ca",
+            "title": "Entretien du système",
+            "message": "Ce site est en cours de maintenance, et donc temporairement non disponible"
+        }
+    }
 }}
 {{{ output.doctype }}}
 <html {{{ output.htmlattributes }}}>
 <head>
     <title>{{{ output.page_title }}}</title>
     <link rel="shortcut icon" href="{{{ output.favicon }}}" />
+    <link rel="stylesheet" href="{{{ wetboew }}}/GCWeb/css/theme.min.css">
     {{{ output.standard_head_html }}}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        #page-content {
-          display: block;
-        }
-    </style>
 </head>
 
 <body {{{ output.body_attributes }}}>
 {{> core/local/toast/wrapper}}
 <div id="page-wrapper">
     {{{ output.standard_top_of_body_html }}}
-    <div id="page" class="container-fluid">
-        <div id="page-content">
-            {{{ output.main_content }}}
+    <div id="page" class="container py-3">
+        {{#title}}
+        <h1 class="wb-inv">{{ title }}{{#other}} / <span lang="{{ lang }}">{{ title }}</span>{{/other}}</h1>
+        {{/title}}
+        {{#bilingual}}
+        <div id="page-content" class="row">
+            <section class="col-md-6">
+                {{{ output.main_content }}}
+            </section>
+            {{#other}}
+            <section class="col-md-6" lang="{{ lang }}">
+                <h2>{{ message }}</h2>
+            </section>
+            {{/other}}
         </div>
+        {{/bilingual}}
+        {{^bilingual}}
+        <div id="page-content">
+            <div id="region-main">
+                {{{ output.main_content }}}
+            </div>
+        </div>
+        {{/bilingual}}
     </div>
 </div>
 {{{ output.standard_end_of_body_html }}}
 </body>
 </html>
 {{#js}}
-require(['theme_boost/loader']);
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+    M.util.js_complete('theme_boost/loader');
+});
 {{/js}}
