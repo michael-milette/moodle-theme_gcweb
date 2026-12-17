@@ -103,7 +103,7 @@ $string['homesecondarynavnever'] = 'Désactivé (jamais affiché)';
 $string['courselistsettings'] = 'Listes des cours';
 // $string['courselistsettings_desc'] = '';
 // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
-// wet-boew-moodle.css, wet-boew-moodle-min.css and classes/output/course_renderer.php.
+// scss/gcweb/_cards.scss, scss/gcweb/_course-list-legacy.scss and classes/output/course_renderer.php.
 $string['courselistlayout'] = 'Disposition';
 $string['courselistlayout_desc'] = 'Choisissez le style de mise en page pour les listes de cours.';
 $string['courselistlayout-3'] = 'Liste extensible (nom/détails)';
@@ -177,7 +177,8 @@ $string['filtercoursesbylang_desc'] = 'Les cours dont la langue est imposée, si
 //
 // Advanced tab (the settings use strings from the Boost theme).
 //
-$string['tabadvanced'] = 'Avanc?';
+$string['tabadvanced'] = 'Avancé';
+$string['rawscssdisabled'] = 'Désactivé par la mise à niveau du thème GCWeb : ce SCSS empêchait la compilation des styles du thème. Corrigez-le, puis retirez les // au début de chaque ligne.';
 
 //
 // Profile tab (the rest are all built into Moodle).

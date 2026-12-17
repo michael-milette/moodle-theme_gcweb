@@ -103,7 +103,7 @@ $string['homesecondarynavnever'] = 'Off (never show)';
 $string['courselistsettings'] = 'Course lists';
 $string['courselistsettings_desc'] = 'When viewing course listings on the Front Page, All Courses, Categories and search results, you can choose what information to include, the layout of how it is going to look, and filter courses based on language and tags.';
 // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
-// wet-boew-moodle.css, wet-boew-moodle-min.css and classes/output/course_renderer.php.
+// scss/gcweb/_cards.scss, scss/gcweb/_course-list-legacy.scss and classes/output/course_renderer.php.
 $string['courselistlayout'] = 'Layout';
 $string['courselistlayout_desc'] = 'Choose a styles to display courses</a>.';
 $string['courselistlayout-3'] = 'Twister Expandable list (name/details)';
@@ -178,6 +178,7 @@ $string['filtercoursesbylang_desc'] = 'Courses whose forced language, if set, do
 // Advanced tab (the settings use strings from the Boost theme).
 //
 $string['tabadvanced'] = 'Advanced';
+$string['rawscssdisabled'] = 'Turned off by the GCWeb theme upgrade: this SCSS stopped the theme styles from compiling. Fix it, then remove the // at the start of each line.';
 
 //
 // Profile tab (the rest are all built into Moodle).

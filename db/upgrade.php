@@ -64,5 +64,13 @@ function xmldb_theme_gcweb_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121503, 'theme', 'gcweb');
     }
 
+    if ($oldversion < 2026121700) {
+        // The theme styles are now compiled with the raw SCSS settings. Turn off saved SCSS that
+        // would stop them from compiling, so the site doesn't lose the GCWeb look.
+        \theme_gcweb\local\raw_scss::disable_broken();
+
+        upgrade_plugin_savepoint(true, 2026121700, 'theme', 'gcweb');
+    }
+
     return true;
 }

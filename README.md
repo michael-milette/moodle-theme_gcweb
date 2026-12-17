@@ -221,6 +221,30 @@ By using this theme, departments and agencies in the Government of Canada can fo
   at WCAG AA contrast.
 * Browsers now load the theme's latest styles after an upgrade or a cache purge,
   instead of keeping an old copy.
+* The theme's styles are now SCSS files (in the `scss` folder) that Moodle
+  compiles into its single theme stylesheet, like other Boost-based themes.
+  The old `style/wet-boew-moodle.css` file was removed. The page looks the same.
+  What this means for site administrators:
+  * After changing the theme's SCSS files, purge Moodle's caches to see the
+    change.
+  * The GCWeb colours and sizes are SCSS variables named `$gcweb-...` (see
+    `scss/gcweb/_variables.scss`). To change one, set it in the "Raw initial
+    SCSS" setting on the Advanced tab. For example:
+    `$gcweb-link-color: #284162;`
+  * CSS in the "Raw SCSS" setting now comes after the theme's own styles, so
+    it can override them without `!important`.
+  * Moodle now flips the theme's styles for right-to-left languages, and the
+    embedded and maintenance pages also get the GCWeb styles.
+  * The colours are also available as CSS custom properties (`--gcweb-...`).
+    This gets the theme ready for a dark mode once the GC Design System
+    defines one. The theme has no dark mode yet.
+* If the "Raw initial SCSS" or "Raw SCSS" setting no longer compiles with
+  Moodle 5.3 (for example, old Bootstrap 4 code), the upgrade turns it off by
+  commenting out every line, with a note at the top. Nothing is deleted:
+  review and fix the code on the Advanced tab, then remove the `// ` at the
+  start of each line. SCSS saved after the upgrade isn't checked: if it
+  doesn't compile, Moodle shows plain Boost styles instead of GCWeb, so test
+  changes on a test site first.
 * The "Course image aspect ratio" setting now applies to the course card images
   on all of those pages.
 * My courses now uses the GCWeb page layout.
