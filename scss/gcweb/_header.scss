@@ -20,11 +20,15 @@
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
 /* Fix mobile menu */
+// Fixed width so the panel doesn't grow when a submenu with a long name opens.
+// The max-width keeps the Canada flag in the signature visible on small phones.
 #mb-pnl.modal-content {
     position: fixed;
     display: none;
     flex-direction: row;
-    width: auto;
+    width: 20rem;
+    min-width: 0;
+    max-width: calc(100% - 4.5rem);
     pointer-events: auto;
     background-color: initial;
     -webkit-background-clip: border-box;
@@ -35,6 +39,11 @@
 }
 #mb-pnl.modal-content.open {
     display: inline-block !important;
+}
+#mb-pnl a,
+#mb-pnl summary {
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 /* The theme indents all lists (see "All unordered lists"). WET's mobile menu lists set their own spacing. */
 #mb-pnl ul {
