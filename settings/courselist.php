@@ -42,7 +42,7 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
 
 // Course List Display Styles
 // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
-// wet-boew-moodle.css, wet-boew-moodle-min.css and classes/output/course_renderer.php.
+// scss/gcweb/_cards.scss, scss/gcweb/_course-list-legacy.scss and classes/output/course_renderer.php.
 
 // Course Listing.
 $name = $themename . '/courselisting';

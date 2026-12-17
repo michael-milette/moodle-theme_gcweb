@@ -1,0 +1,76 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Search form and login form.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* WET Search form */
+.form-control {
+    font-size: inherit;
+}
+#wb-srch form {
+    float: right;
+}
+
+/* Fix for username and password fields on login form */
+#directlogin .form-control {
+    width: 100%;
+}
+/* Login form "Show password" button: inside the password field outline, as on Moodle's login page.
+   WET's button border and corners are replaced with the field's. */
+#directlogin .form-control {
+    box-shadow: none;
+}
+#directlogin .toggle-sensitive-wrapper > .form-control {
+    width: 1%;
+}
+#directlogin .toggle-sensitive-btn {
+    --bs-btn-bg: var(--bs-gray-100);
+    --bs-btn-hover-bg: var(--bs-gray-200);
+    --bs-btn-active-bg: var(--bs-gray-200);
+    --bs-btn-border-color: var(--bs-gray-500);
+    --bs-btn-hover-border-color: var(--bs-gray-500);
+    --bs-btn-active-border-color: var(--bs-gray-500);
+    --bs-btn-color: var(--bs-gray-700);
+    --bs-btn-hover-color: var(--bs-gray-900);
+    --bs-btn-active-color: var(--bs-gray-900);
+    border: var(--bs-border-width) solid var(--bs-btn-border-color);
+    border-left: 0;
+    border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
+}
+/* Login page "or" line between the login form and the other ways to log in, as on Moodle's login page. */
+.pagelayout-login .login-separator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--bs-gray-700);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.pagelayout-login .login-separator::before,
+.pagelayout-login .login-separator::after {
+    content: "";
+    flex: 1;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+/* Fix for Group edit form. */
+#groupeditform .form-control {
+    width: 100%;
+}

@@ -1,0 +1,209 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Course index panel and the page title row.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Course index: a full-height panel on the left of the window. On large screens the page moves over to make room for it. */
+
+/* The course index needs JavaScript. Without it, the course page still lists every section and activity. */
+.no-js #gcweb-courseindex,
+.no-js .gcweb-courseindex-toggle {
+    display: none;
+}
+/* The panel is fixed to the window, so its place in the page layout takes no space. */
+#gcweb-courseindex {
+    flex: 0 0 0;
+    width: 0;
+    padding: 0;
+}
+#gcweb-courseindex .drawer.drawer-left {
+    top: 0;
+    height: 100vh;
+    max-height: none;
+    background-color: gcweb-color(courseindex-bg);
+    color: gcweb-color(on-dark);
+    border-right: none;
+    z-index: 1050;
+}
+/*
+ * WET's ".show { display: block !important }" stops Boost drawers from being flex columns,
+ * so their content never shrinks to the drawer height and cannot scroll. Restore flex.
+ */
+.drawer.show {
+    display: flex !important;
+}
+#gcweb-courseindex .drawerheadertop {
+    height: auto;
+    min-height: 1.875rem;
+    padding: 0.3125rem 0.3125rem 0.3125rem 0.4688rem;
+}
+#page.show-drawer-left .gcweb-courseindex-toggle {
+    display: none;
+}
+/* The page title. On course pages, the course index button is to its left, as an icon. */
+.gcweb-page-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-left: var(--gcweb-page-inset);
+}
+#page-content {
+    padding-left: var(--gcweb-page-inset);
+}
+.gcweb-page-title > h1 {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* Move the title's spacing from the heading to the row, so the buttons line up with the heading. */
+.gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) {
+    margin-top: 23px;
+    margin-bottom: 11.5px;
+}
+.gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) > h1 {
+    margin: 0;
+}
+/* Page actions, such as "Bulk edit" in a course, sit at the right end of the title row. */
+.gcweb-page-title > .header-actions-container {
+    display: flex;
+    flex: 0 0 auto;
+    align-self: center;
+}
+.gcweb-courseindex-toggle {
+    flex: 0 0 auto;
+    padding: 6px 8px;
+}
+.gcweb-courseindex-toggle .icon {
+    min-width: 0;
+    margin: 0;
+}
+
+/* Course index colours and sizes. */
+#gcweb-courseindex .courseindex .courseindex-item,
+#gcweb-courseindex .courseindex .courseindex-item .courseindex-link,
+#gcweb-courseindex .courseindex .courseindex-chevron,
+#gcweb-courseindex .courseindex .completioninfo,
+#gcweb-courseindex .courseindex .icon {
+    color: gcweb-color(on-dark);
+}
+#gcweb-courseindex .courseindex .courseindex-item .courseindex-link {
+    font-size: 14px;
+}
+#gcweb-courseindex .courseindex .courseindex-item .icon {
+    font-size: 14px;
+}
+/*
+ * Completed activity: a GCWeb green circle with a white checkmark instead of Moodle's plain filled circle.
+ * The checkmark has 4.8:1 contrast with the green, and 11.6:1 with the dark sidebar around it.
+ */
+#gcweb-courseindex .courseindex .courseindex-item .completioninfo.completion_complete .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    min-width: 0;
+    height: 16px;
+    margin: 0 8px;
+    border-radius: 50%;
+    background-color: gcweb-color(courseindex-complete-bg);
+    color: gcweb-color(on-dark);
+    font-size: 10px;
+}
+#gcweb-courseindex .courseindex .courseindex-item .completioninfo.completion_complete .icon.fa-circle::before {
+    content: "\f00c";
+}
+/* The section twisty is an icon-only link: no underline. */
+#gcweb-courseindex .courseindex .courseindex-chevron,
+#gcweb-courseindex .courseindex .courseindex-chevron:hover,
+#gcweb-courseindex .courseindex .courseindex-chevron:focus {
+    text-decoration: none;
+}
+/*
+ * The course index is a navigation menu, so its links are not underlined until hover or focus.
+ * WCAG 1.4.1 does not require underlines for links that are clearly part of a menu.
+ */
+#gcweb-courseindex .courseindex .courseindex-link {
+    text-decoration: none;
+}
+#gcweb-courseindex .courseindex .courseindex-item:hover,
+#gcweb-courseindex .courseindex .courseindex-item.hovering {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+#gcweb-courseindex .courseindex .courseindex-item .courseindex-link:hover,
+#gcweb-courseindex .courseindex .courseindex-item .courseindex-link:focus {
+    color: gcweb-color(on-dark);
+    text-decoration: underline;
+}
+/* The current page. */
+#gcweb-courseindex .courseindex .courseindex-item.pageitem {
+    background-color: gcweb-color(surface-bg);
+}
+#gcweb-courseindex .courseindex .courseindex-item.pageitem,
+#gcweb-courseindex .courseindex .courseindex-item.pageitem .courseindex-link,
+#gcweb-courseindex .courseindex .courseindex-item.pageitem .icon,
+#gcweb-courseindex .courseindex .courseindex-item.pageitem .completioninfo {
+    color: gcweb-color(courseindex-current-color);
+}
+#gcweb-courseindex a:focus,
+#gcweb-courseindex .btn:focus,
+#gcweb-courseindex .aabtn:focus {
+    outline: 2px solid gcweb-color(on-dark);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+#gcweb-courseindex .courseindex-collapsemenu,
+#gcweb-courseindex .courseindex-collapsemenu:hover,
+#gcweb-courseindex .courseindex-collapsemenu:focus {
+    color: gcweb-color(on-dark);
+    border-color: gcweb-color(on-dark);
+    background-color: transparent;
+}
+
+@media (min-width: 992px) {
+    #page:not(.show-drawer-left) #gcweb-courseindex {
+        display: none;
+    }
+    /* Always in place on large screens: override Boost's slide-in and hide behaviour. Same width as Boost's drawer. */
+    #gcweb-courseindex .drawer.drawer-left {
+        position: fixed;
+        left: 0;
+        width: 285px;
+        max-width: 285px;
+        visibility: visible;
+        transform: none !important;
+        transition: none;
+    }
+    /* Move the whole page, header included, to the right of the open course index. */
+    body:has(#page.show-drawer-left) {
+        padding-left: 285px;
+    }
+    /* Same width rule as when the course index is closed, so the gap beside it stays small on wide screens. */
+    body:has(#page.show-drawer-left) .container {
+        width: 100%;
+        max-width: 95%;
+    }
+}
+@media print {
+    #gcweb-courseindex,
+    .gcweb-courseindex-toggle {
+        display: none;
+    }
+    body:has(#page.show-drawer-left) {
+        padding-left: 0;
+    }
+}

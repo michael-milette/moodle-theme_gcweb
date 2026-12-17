@@ -222,7 +222,7 @@ class course_renderer extends \core_course_renderer {
         global $USER;
 
         // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
-        // wet-boew-moodle.css, wet-boew-moodle-min.css and classes/output/course_renderer.php.
+        // scss/gcweb/_cards.scss, scss/gcweb/_course-list-legacy.scss and classes/output/course_renderer.php.
         $courselistlayout = optional_param('layout', $this->page->theme->settings->courselistlayout, PARAM_INT);
 
         $context = context_system::instance();

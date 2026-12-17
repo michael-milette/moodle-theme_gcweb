@@ -1,0 +1,167 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Header: mobile menu, application bar, main menu and its More menu.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Fix mobile menu */
+#mb-pnl.modal-content {
+    position: fixed;
+    display: none;
+    flex-direction: row;
+    width: auto;
+    pointer-events: auto;
+    background-color: initial;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+}
+#mb-pnl.modal-content.open {
+    display: inline-block !important;
+}
+/* The theme indents all lists (see "All unordered lists"). WET's mobile menu lists set their own spacing. */
+#mb-pnl ul {
+    margin-left: 0;
+}
+
+/* Fix mobile search field */
+#app-srch-mb.modal-content {
+    display: none;
+}
+#app-srch-mb.modal-content.open {
+    display: block !important;
+}
+#app-srch-mb.overlay-def .modal-header {
+    background: gcweb-color(appbar-search-bg) !important;
+}
+
+/* Make a little more room in the app-bar. */
+ul.app-list-account {
+    margin-left: 0;
+}
+.app-bar-mb a.btn {
+    margin-left: 0;
+}
+.app-bar-mb .usermenu .dropdown a:first-child {
+    color: gcweb-color(link-color);
+}
+/* The user menu toggle is white for the dark desktop bar. On the light grey mobile bar it must be dark to be seen. */
+.app-bar-mb .usermenu .action-menu-trigger .dropdown a.dropdown-toggle {
+    color: gcweb-color(link-color);
+}
+/* The WET main menu and breadcrumb are 100% wide plus a margin, made for Bootstrap 3 gutters. Let them fit the page. */
+#wb-sm .row > .menu,
+#wb-bc .row > .breadcrumb {
+    width: auto;
+}
+/* WET resets the margin on the main menu but not on its dropdowns, so the theme's indent for all lists shifted them right. */
+.wb-menu .sm {
+    margin-left: 0;
+}
+/* Main menu "More" (amd/src/main_menu_more.js). Items stay on one line so the module can tell when they don't fit. */
+#wb-sm.gcweb-moremenu-enabled .menu > li > a {
+    white-space: nowrap;
+}
+/* More is the last item, so line its menu up with the right edge of the menu bar to keep it on the page. */
+#wb-sm .gcweb-moremenu > .sm.open {
+    right: 0;
+}
+[dir=rtl] #wb-sm .gcweb-moremenu > .sm.open {
+    left: 0;
+    right: auto;
+}
+/* Menus moved into More open as indented sections. */
+#wb-sm .sm details > ul {
+    margin: 0;
+    padding-left: 1em;
+}
+[dir=rtl] #wb-sm .sm details > ul {
+    padding-left: 0;
+    padding-right: 1em;
+}
+#wb-sm .sm summary {
+    cursor: pointer;
+}
+/* Menu dividers are drawn as a line above the next item, so WET's mobile menu has no blank items. */
+#wb-sm .gcweb-divider-before {
+    margin-top: 0.3125rem;
+    padding-top: 0.3125rem;
+    border-top: 1px solid var(--bs-border-color-translucent);
+}
+/* Keep the site name and all account items on one line in the desktop app bar. */
+@media (min-width: 768px) {
+    .app-bar .container > .row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        /* CDTS widens this row by 30px for Bootstrap 3 gutters. Moodle's Bootstrap 5 gutters are smaller, so it would overflow. */
+        width: auto;
+    }
+    .app-bar .container > .row::before,
+    .app-bar .container > .row::after {
+        content: none;
+    }
+    .app-bar .container > .row > section {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        float: none;
+    }
+    /* A long word in the site name wraps instead of running under the account items. */
+    .app-bar .app-name {
+        padding-left: var(--gcweb-page-inset);
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+    .app-bar .container > .row > nav {
+        flex: 0 0 auto;
+        width: auto;
+        float: none;
+    }
+    .app-bar ul.app-list-account {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+    .app-bar ul.app-list-account > li {
+        flex: 0 0 auto;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+/* On medium screens, the user menu shows only the user's picture. The picture keeps the user's name as its text alternative. */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .app-bar .usermenu .usertext {
+        display: none;
+    }
+}
+/* Fix colour of focus rings in app-bar. Plugin icons can be plain links, so include them too. */
+.app-bar [role="button"]:focus,
+.app-bar .navbar-plugin-output > * > a:focus,
+.app-bar .navbar-plugin-output > * > button:focus {
+    background-color: transparent;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    outline: -webkit-focus-ring-color auto 1px;
+    outline-offset: 1px;
+    outline-color: auto;
+}

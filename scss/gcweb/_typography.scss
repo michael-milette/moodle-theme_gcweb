@@ -1,0 +1,188 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Headings, type scale and small text.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Headings. "h3.lead" is used by core for the user profile sections; it must look like any other h3. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+h3.lead {
+    -webkit-font-variant-ligatures: no-common-ligatures;
+    font-variant-ligatures: no-common-ligatures;
+    font-family: Lato, sans-serif;
+    font-weight: 600;
+    line-height: 1.1;
+    color: inherit;
+}
+h1 small,
+h1 .small,
+h2 small,
+h2 .small,
+h3 small,
+h3 .small,
+h4 small,
+h4 .small,
+h5 small,
+h5 .small,
+h6 small,
+h6 .small,
+.h1 small,
+.h1 .small,
+.h2 small,
+.h2 .small,
+.h3 small,
+.h3 .small,
+.h4 small,
+.h4 .small,
+.h5 small,
+.h5 .small,
+.h6 small,
+.h6 .small {
+    font-weight: 400;
+    line-height: 1;
+    color: gcweb-color(muted-color);
+}
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h3.lead {
+    margin-top: 23px;
+    margin-bottom: 11.5px;
+}
+h1 small,
+h1 .small,
+.h1 small,
+.h1 .small,
+h2 small,
+h2 .small,
+.h2 small,
+.h2 .small,
+h3 small,
+h3 .small,
+.h3 small,
+.h3 .small {
+    font-size: 65%;
+}
+
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+    margin-top: 11.5px;
+    margin-bottom: 11.5px;
+}
+h4 small,
+h4 .small,
+.h4 small,
+.h4 .small,
+h5 small,
+h5 .small,
+.h5 small,
+.h5 .small,
+h6 small,
+h6 .small,
+.h6 small,
+.h6 .small {
+    font-size: 75%;
+}
+/*
+ * Type scale: a 1.2 ratio ("minor third") scale reduced by 20% so headings suit Moodle's dense pages.
+ * No heading is smaller than the 1rem body text. Small text is one step below the body.
+ */
+h1,
+.h1 {
+    font-size: 2.389rem;
+    line-height: 1.15;
+}
+/* Replace WET's full-width line under headings with the short red bar from the GC Design System. */
+h1 {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 6px;
+    margin-top: 8px;
+    background-color: gcweb-color(heading-bar);
+}
+@media (forced-colors: active) {
+    h1::after {
+        background-color: CanvasText;
+    }
+}
+h2,
+.h2 {
+    font-size: 1.99rem;
+    line-height: 1.2;
+}
+h3,
+.h3,
+h3.lead {
+    font-size: 1.659rem;
+    line-height: 1.25;
+}
+h4,
+.h4 {
+    font-size: 1.382rem;
+    line-height: 1.3;
+}
+h5,
+.h5 {
+    font-size: 1.152rem;
+    line-height: 1.35;
+}
+h6,
+.h6 {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+/* On small screens, the two largest headings drop one step on the scale so long titles stay readable. */
+@media (max-width: 991.98px) {
+    h1,
+    .h1 {
+        font-size: 1.99rem;
+    }
+    h2,
+    .h2 {
+        font-size: 1.659rem;
+    }
+}
+
+/* Font-size. */
+small,
+.small {
+    font-size: 0.833rem;
+}

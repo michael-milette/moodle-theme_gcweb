@@ -1,0 +1,75 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Page basics: page inset, root font size, body text and the site type indicator.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* The site name, main menu, breadcrumbs, page title, page content and page details all start at this distance from the
+   inside edge of the page container, so they line up. */
+:root {
+    --gcweb-page-inset: 6px;
+}
+
+/*
+ * GCWeb sets the root font size to 10px (Bootstrap 3). Restore the browser default so rem means 16px,
+ * as Moodle (Boost) expects, and so users' browser text-size preferences apply. WET and GCWeb use
+ * only px and em, so they are not affected.
+ */
+html {
+    font-size: 100%;
+}
+
+/* GCWeb sets the main content to 20px. Use the same 16px as the rest of the page, which suits Moodle's denser pages. */
+main {
+    font-size: 1rem;
+}
+
+body {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.4375;
+    color: gcweb-color(body-color);
+    background-color: gcweb-color(body-bg);
+}
+
+/* Site type indicator. */
+body.sitetype-test {
+    border-top: 5px solid gcweb-color(sitetype-test);
+}
+body.sitetype-dev {
+    border-top: 5px solid gcweb-color(sitetype-dev);
+}
+body.sitetype-qa {
+    border-top: 5px solid gcweb-color(sitetype-qa);
+}
+body.sitetype-staging {
+    border-top: 5px solid gcweb-color(sitetype-staging);
+}
+@media print {
+    body.sitetype-test,
+    body.sitetype-dev,
+    body.sitetype-qa,
+    body.sitetype-staging {
+        border-top: none;
+    }
+}
+
+/* Fix height of page for IE. */
+#page-wrapper {
+    height: auto;
+}

@@ -1,0 +1,443 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Fixes for Moodle pages: course editing, forms, forums, dashboard, admin and navigation.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Adjust position of move activity icon when editing a course. */
+body.editing li.activity > div,
+body.editing .path-course-view li-.activity > div {
+    padding: 0 16px;
+}
+
+/* Enhance appearance of "Add an activity or resource" button. */
+#page-course-view-week .mdl-right,
+#page-course-view-topics .mdl-right {
+  text-align: left;
+  margin: 10px 21px 5px 12px;
+}
+#page-course-view-topics .section-modchooser button {
+  text-align: left;
+    border-radius: 0.1562rem;
+    color: gcweb-color(modchooser-color);
+    background-color: gcweb-color(modchooser-bg);
+    border-color: gcweb-color(modchooser-color);
+    border-width: 1px;
+    border-style: solid;
+    width: 100%;
+    border-radius: 4px;
+    padding: 16px;
+}
+#page-course-view-topics .section-modchooser button i {
+    border: 1px solid;
+    padding: 8px 0;
+}
+
+// Edit links - add focus ring.
+// This rule has never applied: the old CSS file used "//" here, which is not valid CSS, so
+// browsers dropped the rule. It stays off so converting to SCSS changes nothing on screen.
+// a.dropdown-toggle.focus, a.dropdown-toggle:focus {
+//     box-shadow: gcweb-color(focus-ring-color) 0px 0px 0px 3px;
+// }
+
+/* All unordered lists */
+ul {
+    margin-left: 2.5rem;
+}
+
+/* form labels on settings page */
+.form-label .form-shortname {
+    font-size: 0.6875rem;
+}
+
+/* Fix for Moodle using "hidden" to hide fieldset borders instead of whole element. */
+fieldset.hidden {
+    display: inherit !important;
+}
+fieldset {
+    min-width: min-content;
+}
+
+/* Lead text */
+.lead {
+    font-size: inherit;
+    font-weight: bold;
+}
+
+.pagination-sm .page-link {
+    font-size: 0.9375rem;
+}
+
+/* Fix for forum topics list. */
+.media-body {
+    width: 100%;
+}
+
+/* Fix display of forum search form and block. */
+@media (min-width: 768px) {
+    .form-inline .input-group > .form-control,
+    .forumsearch .form-inline .input-group > .form-control {
+        width: auto;
+    }
+}
+@media (min-width: 768px) {
+    .forumsearch .form-inline .input-group {
+        display: inherit;
+    }
+}
+.context-header-settings-menu {
+    display: flex;
+    justify-content: flex-end;
+    max-width: none;
+    height: auto;
+}
+.form-inline .input-group {
+    display: flex;
+}
+
+/* Remove duplicate background for buttons in navbar */
+#navbar > div.btn {
+    background-color: transparent;
+    border: none;
+}
+
+[data-region='drawer'] {
+    top: 0;
+    height: 100%;
+}
+
+/* Policy acceptance prompt in footer when logged-out. */
+.eupopup-container {
+    font-size: 1rem;
+}
+.eupopup-body a {
+    color: gcweb-color(policy-link-color);
+    padding-top: 10px;
+    display: block;
+}
+.eupopup-button:visited {
+    color: gcweb-color(policy-button-visited);
+}
+a.eupopup-closebutton {
+    color: gcweb-color(on-dark);
+}
+
+/* Login box: 500px wide on larger screens, full width on phones, lined up with the page heading. */
+@media (min-width: 768px) {
+    .pagelayout-login .gcweb-login-col {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 100%;
+    }
+    .pagelayout-login .gcweb-login-col > .card {
+        width: 500px;
+        max-width: 100%;
+    }
+}
+.pagelayout-login .gcweb-login-col .btn {
+    margin-left: 0;
+}
+/* Sign-up form: same width as the login box, labels above fields. */
+.signupform {
+    max-width: 500px;
+}
+/*
+ * GC Design System: size each field for the expected answer (from its size or cols attribute)
+ * instead of stretching it. Applies to every vertical form (sign-up, MFA, feedback, quiz preflight, modals).
+ */
+.mform.full-width-labels .fitem.row .form-control {
+    width: auto;
+    max-width: 100%;
+}
+.signupform .mform .fitem > .felement .btn:first-child {
+    margin-left: 0;
+}
+
+/* Popup help. */
+.popover {
+    font-size: 0.9375rem;
+}
+.fade {
+    opacity: 1;
+}
+
+/* Show sections hidden from students. */
+li.section.hidden,
+.block.hidden,
+.block.invisible {
+    display: block !important;
+}
+.dropdown a.dropdown-toggle > b.caret {
+    display: none;
+}
+
+/* Dashboard: Recently accessed courses - wrap instead of scroll. */
+.dashboard-card-deck.one-row {
+    flex-flow: wrap;
+    overflow-x: unset;
+}
+/* Dashboard: More space, better looking cards. */
+.dashboard-card {
+    width: 360px !important;
+    background-color: gcweb-color(dashboard-card-bg) !important;
+    margin: 25px !important;
+    /* padding: 10px; */
+    border: none;
+    -webkit-box-shadow: 3px 3px 5px 0px rgba(159, 159, 159, 1);
+    -moz-box-shadow: 3px 3px 5px 0px rgba(159, 159, 159, 1);
+    box-shadow: 3px 3px 5px 0px rgba(159, 159, 159, 1);
+}
+.dashboard-card .card-footer {
+    background-color: gcweb-color(dashboard-card-bg) !important;
+}
+.dashboard-card .card-footer .progress {
+    margin-bottom: 0;
+}
+
+/* Adjust size of close button. */
+.close,
+.moodle-dialogue-base .closebutton {
+    font-size: 1.875rem;
+}
+
+/* Fix font size for capabilities */
+.path-admin .rolecap .cap-name,
+.path-admin .rolecap .note {
+    font-size: 0.75rem;
+}
+
+/* Fix font size for pluginname and version on plugins page. */
+#page-admin-plugins #plugins-control-panel .pluginname .componentname,
+#page-admin-plugins #plugins-control-panel .version .versionnumber {
+    font-size: 0.75rem;
+    color: gcweb-color(plugin-version-color) !important;
+}
+
+/* Fix overflow and turn off the border around main content region. */
+region-main {
+    overflow-x: visible;
+    border: none;
+}
+
+/* Site administration: line the section names and dividers up under the tabs, as in Moodle 3.9. */
+#page-admin-search #region-main .tab-pane > .container-fluid {
+    padding-left: calc(0.3125rem + 15px);
+    padding-right: calc(0.3125rem + 15px);
+}
+
+/* Position of gear menu when editing an activity/resource. */
+#region-main-settings-menu > div {
+    top: -60px;
+}
+
+/* Fix overflow in sidebar blocks. */
+.no-overflow {
+    overflow: hidden;
+}
+
+/* To make text stick to the top of the screen. */
+.sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    z-index: 9999;
+}
+
+/* Fix alignment of drawer toggle button. */
+#navbar .d-inline-block.mr-3 {
+    margin-top: 7px;
+}
+.pagelayout-frontpage #navbar .d-inline-block.mr-3,
+.pagelayout-course #navbar .d-inline-block.mr-3,
+.pagelayout-incourse #navbar .d-inline-block.mr-3 {
+    margin-top: 0px;
+}
+
+/* Remove course search from navbar (when searching courses andlogged out). */
+#coursesearchnavbar {
+    display: none;
+}
+
+/* Activity Navigation buttons. (bottom of activities) */
+.activity-navigation .btn-link {
+    border: 1px solid;
+}
+/* Just the next activity button. */
+a#next-activity-link:visited {
+    color: gcweb-color(on-dark);
+}
+#next-activity-link {
+    color: gcweb-color(on-dark);
+    background-color: gcweb-color(next-activity-bg);
+    border-color: gcweb-color(next-activity-bg);
+}
+a#next-activity-link:hover {
+    background-color: gcweb-color(next-activity-hover-bg);
+    border-color: gcweb-color(next-activity-hover-bg);
+    text-decoration: none;
+}
+
+/* Change Password error messages. */
+#page-login-change_password .form-control-feedback {
+    position: relative;
+    width: 100%;
+    height: auto;
+    line-height: unset;
+    text-align: initial;
+}
+
+/* Increase endentation of sub-lists on Appearance page (mostly for theme setting pages). */
+#linkappearance li li {
+    margin-left: 20px;
+}
+
+/* Fix position and size of error messages on form submissions. */
+.form-control-feedback {
+    position: relative;
+    text-align: left;
+    font-size: inherit;
+    height: auto;
+    line-height: inherit;
+}
+
+/* Logged-in as role label. */
+.userloggedinas .usermenu .usertext .meta,
+.userswitchedrole .usermenu .usertext .meta {
+    font-size: 0.625rem;
+}
+
+/* Remove Modified Date generated by Moodle at the bottom of Page resources */
+.modified {
+    display: none;
+}
+
+table caption {
+    text-align: center;
+}
+
+/* Footer: Performance information (if enabled) */
+.performanceinfo {
+    color: gcweb-color(on-dark);
+}
+
+/* Make Switch_Role_to horizontal instead of vertical. */
+#page-course-switchrole .m-x-3,
+#page-course-switchrole .mx-3 {
+    margin-left: 1.875rem !important;
+    display: inline-block;
+}
+
+/* Fix embedded popup (e.g. Moodle Adminer) */
+.embed-responsive {
+    height: auto;
+}
+
+/* Line up the Report a Problem button and the date modified with the page content. 1.1em is WET's padding on details. */
+.pagedetails summary.btn {
+    margin-left: calc(var(--gcweb-page-inset) - 1.1em);
+}
+#wb-dtmd {
+    margin-left: var(--gcweb-page-inset);
+}
+
+/* Add extenal icon for links with rel=external. */
+a[rel~='external']:after {
+    font-family: FontAwesome;
+    content: '\f08e';
+    text-decoration: none;
+    padding-left: 7px;
+    display: inline-block;
+    font-size: 1rem;
+}
+
+/* Line up the text of the first main menu item and the first breadcrumb with the page content.
+   The menu subtracts the first item's 16px padding and 1px border.
+   The breadcrumbs subtract the row's -7.5px gutter, the list's 15px padding and the link's 2px margin. */
+.wb-menu .menu {
+    margin-left: calc(var(--gcweb-page-inset) - 17px);
+}
+ol.breadcrumb {
+    margin-left: calc(var(--gcweb-page-inset) - 9.5px);
+}
+.breadcrumb {
+    padding: 8px 15px 0 15px;
+}
+/* Even out spacing around separators. */
+.breadcrumb-item + .breadcrumb-item {
+    padding: 0;
+}
+#wb-bc a {
+    padding: 0;
+}
+.breadcrumb > li + li:before {
+    padding: 0 0.9375rem !important;
+}
+.breadcrumb > li + li:last-child:before {
+    padding-right: 0.75rem !important;
+}
+/* Fix focus outline. */
+.breadcrumb-item a {
+    margin: 0 2px;
+}
+.breadcrumb-item {
+    line-height: 1.625rem;
+}
+
+/* Fix subtitles and captions section of Insert Media dialogue. */
+.nav {
+    display: block;
+}
+/* Moodle's navigation bars (secondary navigation) are flex rows. Moodle moves items that don't fit into "More". */
+.nav.more-nav {
+    display: flex;
+    margin-left: 0;
+}
+/* Secondary navigation pills: the theme's spacing and text size for the design system tokens,
+   and WET's Bootstrap 3 ".nav > li > a" block layout is undone. */
+.secondary-navigation {
+    --mds-spacing-xxs: 4px;
+    --mds-spacing-xs: 8px;
+    --mds-spacing-sm: 12px;
+    --mds-border-radius-md: 8px;
+    --mds-font-size-paragraph-small: 16px;
+    --mds-line-height-paragraph-xs: 20px;
+}
+.secondary-navigation .nav > li > .mds-nav-pill {
+    display: inline-flex;
+    padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
+}
+.secondary-navigation .nav > li > .mds-nav-pill:hover,
+.secondary-navigation .nav > li > .mds-nav-pill:focus {
+    background-color: var(--mds-bg-nav-pill-hover);
+}
+.secondary-navigation .nav > li > .mds-nav-pill--selected:hover,
+.secondary-navigation .nav > li > .mds-nav-pill--selected:focus {
+    background-color: var(--mds-bg-nav-pill-selected);
+}
+.form-check-input {
+    position: static;
+}
+
+/* Fix tabs in Activity Chooser tabs. */
+.chooser-container .nav.nav-tabs {
+    display: inherit;
+}
+
+/* For for WET media objects that should be pulled to the right. */
+.media {
+    display: list-item;
+}

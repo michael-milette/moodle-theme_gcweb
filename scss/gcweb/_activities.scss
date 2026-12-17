@@ -1,0 +1,178 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Course sections, activities and activity completion.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Modernize course sections. */
+ul.section li.activity:hover {
+    -webkit-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    -o-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background-color: gcweb-color(activity-hover-bg);
+}
+ul.section li.activity {
+    border-bottom: 1px dashed gcweb-color(section-border);
+}
+.course-content ul.section {
+    -webkit-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    -o-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.course-content ul.section:hover {
+    -webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+.course-content ul.section {
+    border-top: 5px solid gcweb-color(section-top-border);
+    border-left: 1px solid gcweb-color(section-border);
+    border-right: 1px solid gcweb-color(section-border);
+    border-bottom: 1px solid gcweb-color(section-border);
+    padding: 0.625rem;
+    margin: 0 1.0625rem;
+}
+li.activity.label {
+    border: initial;
+}
+/* Completion icons. */
+.icon.iconsmall {
+    height: 24px;
+    width: 24px;
+}
+/* Activity icons. */
+img.activityicon {
+    height: 32px;
+    width: 32px;
+}
+/* Remove Front Page background hover. */
+#page-site-index ul.section li.activity:hover {
+    -webkit-transition: none;
+    -o-transition: none;
+    transition: none;
+    background-color: transparent;
+}
+/* Home page: Lets notices, alerts and link boxes use the full page width. */
+#page-site-index .section .label .contentwithoutlink {
+    padding-right: 0px !important;
+}
+
+/* Course enrolment page. */
+#page-enrol-index .coursebox {
+    max-width: 960px;
+}
+
+/* Choice: Add space between radio button options. */
+.path-mod-choice .horizontal .choices .option {
+    margin-right: 15px;
+}
+
+/* Allow feedback questions to go almost full width. */
+.feedback_itemlist .col-md-3 {
+    max-width: 95%;
+}
+/* Remove blank line between vertical answers. */
+.feedback_itemlist br {
+    display: none;
+}
+/* Add spacing between radio buttons. */
+.feedback_itemlist .form-check-input {
+    margin-left: 15px;
+}
+/* Move the Edit link to the right of fields when editing Feedback activity forms. */
+body.path-mod-feedback div.feedback_itemlist .moodle-actionmenu,
+body.path-mod-feedback div.feedback-item-label span.d-inline-block {
+    float: right;
+}
+
+/* Fix line height. */
+.line-height-3 {
+    line-height: 1.125rem !important;
+}
+
+/* Make Configurable Reports header sticky when scrolling. */
+#page-blocks-configurable_reports-viewreport th {
+    position: sticky;
+    top: 0;
+}
+
+/* Fix width of right sidebar for blocks so it doesn't overlap. */
+[data-region='blocks-column'] {
+    width: auto;
+    float: none;
+}
+
+/* Fix for width of Enrolled Users field. */
+.userselector select {
+    width: 100%;
+}
+
+/* Fix display of Forums Ratings in course settings. */
+[data-fieldtype='modgrade'] {
+    max-width: 30rem;
+}
+
+/* Force white text. */
+.text-white,
+.text-white a,
+.text-white a:visited,
+.text-white a:hover {
+    color: gcweb-color(on-dark) !important;
+}
+
+/* Show focus outline when tabbing onto a completion checkbox. See MDL-68337. */
+.path-course-view li.activity form.togglecompletion .btn {
+    min-height: 0;
+    min-width: 0;
+    padding: 0 0 4px 4px;
+    margin-top: 5px;
+    border: 2px solid transparent;
+}
+.path-course-view li.activity form.togglecompletion .btn:focus {
+    border-color: gcweb-color(completion-focus-border);
+}
+.path-course-view li.activity form.togglecompletion img.icon {
+    min-width: 0;
+    height: 1rem;
+    margin-right: 8px;
+}
+
+/* Align autocompletion checkboxes with togglecompletion ones. */
+.path-course-view li.activity span.autocompletion img.icon {
+    min-width: 0;
+    margin-right: 8px;
+}
+
+/*
+ * Activity completion button and its "You must" dialog. Keep the button text on one line, and stop
+ * WET's .icon min-width from stretching the status icons.
+ */
+.activity-item .activity-completion .btn {
+    white-space: nowrap;
+}
+.activity-item .activity-completion .completion-dialog {
+    font-size: 14px;
+    min-width: 192px;
+}
+.activity-item .activity-completion .completion-dialog .icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    min-width: 0;
+    min-height: 0;
+    margin-right: 4px;
+}

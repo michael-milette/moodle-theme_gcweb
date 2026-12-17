@@ -1,0 +1,76 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Fixes for specific pages and plugins.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* ******************** */
+/* Kludge/Hack section. */
+/* ******************** */
+/* Kludge fix for question in lesson. */
+#page-mod-lesson-view .mform .contents .no-overflow {
+    width: 100%;
+}
+
+/* Fix Site Admin > Users > Permissions > Role assignment table. */
+.path-admin #assignrole {
+    width: 100%;
+}
+.path-admin #assignrole .c1,
+.path-admin #assignrole .c3 {
+    padding-top: 0.4688rem;
+}
+.path-admin #assignrole .c0,
+.path-admin #assignrole .c2,
+.path-admin #assignrole .c3 {
+    white-space: nowrap;
+}
+/* Fix Site Admin > Users > Permissions > Manage Roles table. */
+.path-admin .admintable td.c0,
+.path-admin .admintable td.c3 {
+    min-width: 210px;
+}
+
+/* Fix for Completion Progress block. */
+.block_completion_progress .progressBarCell {
+    height: 1.6875rem;
+    font-size: 0.875rem;
+}
+
+/* All pages: Makes multi-line textarea boxes in forms full width. */
+main textarea.form-control {
+    width: 100%;
+}
+
+/* Main content area: the theme leaves out core's role="main" wrapper (the layout already has a <main> element),
+   so Boost's div[role="main"] rules are repeated here. */
+.path-grade-report-grader #region-main [data-region="gcweb-main-content"] {
+    flex: 1 1 auto;
+}
+#page-message-index #region-main [data-region="gcweb-main-content"] {
+    height: 100%;
+}
+#page-message-index #region-main [data-region="gcweb-main-content"] #maincontent {
+    margin-top: -1px;
+}
+#page-message-index #region-main [data-region="gcweb-main-content"] .message-app.main {
+    height: 100%;
+}
+body.reset-style #page-content #region-main-box #region-main [data-region="gcweb-main-content"] {
+    flex: 1 0 auto;
+}

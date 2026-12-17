@@ -1,0 +1,210 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// WET breakpoint gaps at fractional page widths.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/*
+ * WET 4 (Bootstrap 3) breakpoint gaps.
+ * WET's responsive rules use whole-pixel limits such as "max-width: 767px" and "min-width: 768px".
+ * With browser zoom or display scaling, the page can be a fraction of a pixel wide (for example
+ * 767.33px at 150%), so neither rule applies: both the mobile and the desktop header disappear.
+ * Like Bootstrap 5 and WET's own scripts, which use whole pixels, these gaps belong to the smaller
+ * range. This restores WET's show/hide helpers and the CDTS header rules for them.
+ */
+@media (width > 767px) and (width < 768px) {
+    .visible-xs,
+    .visible-xs-block {
+        display: block !important;
+    }
+    table.visible-xs {
+        display: table !important;
+    }
+    tr.visible-xs {
+        display: table-row !important;
+    }
+    td.visible-xs,
+    th.visible-xs {
+        display: table-cell !important;
+    }
+    .visible-xs-inline {
+        display: inline !important;
+    }
+    .visible-xs-inline-block {
+        display: inline-block !important;
+    }
+    .hidden-xs {
+        display: none !important;
+    }
+    /* CDTS application bar on phones (framework/cdts/cdtsapps.css). */
+    .app-name {
+        font-size: 18px;
+        margin: 5px 0 6px;
+        padding: 5px;
+    }
+    .app-bar-mb {
+        background: gcweb-color(appbar-mobile-bg);
+        padding-top: 5px;
+    }
+    .app-list-main,
+    .app-list-account {
+        margin: 0;
+    }
+    .app-list-main li,
+    .app-list-account li {
+        float: left;
+        margin-bottom: 5px;
+        margin-right: 5px;
+    }
+    .app-list-account {
+        float: left;
+    }
+    .app-list-account li:last-child {
+        margin-right: 0;
+    }
+    .wb-disable .app-list-main,
+    .wb-disable #app-srch-mb,
+    .app-list-main h2,
+    .srch-pnl,
+    .lng-ofr {
+        display: none;
+    }
+    .app-list-main .btn,
+    .app-list-account .btn {
+        min-height: 30px;
+        padding: 3px 6px 2px;
+    }
+    .app-list-main .btn,
+    .app-list-main .btn:visited {
+        background-color: gcweb-color(appbar-btn-bg);
+        color: gcweb-color(on-dark);
+    }
+    .app-list-main .active,
+    .app-list-main .active:visited,
+    .app-list-main .btn:active,
+    .app-list-main .btn:focus,
+    .app-list-main .btn:hover {
+        background-color: gcweb-color(appbar-btn-active-bg);
+        color: gcweb-color(on-dark);
+    }
+    #wb-glb-mn {
+        float: left !important;
+        margin-top: 0;
+    }
+    #mb-pnl .sm-pnl {
+        padding-top: 0;
+    }
+    #app-srch-mb {
+        background: transparent;
+        -webkit-box-shadow: none;
+        box-shadow: none;
+        margin-top: calc(1.4375em + 7px);
+        padding-top: 5px;
+        position: absolute;
+        top: auto;
+    }
+    #app-srch-mb .modal-header {
+        background: transparent;
+        border-bottom: 0;
+        color: gcweb-color(on-dark);
+        padding: 0;
+    }
+    #app-srch-mb .modal-header::before {
+        border-bottom: 5px solid gcweb-color(appbar-search-bg);
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        content: "";
+        left: calc(46px + 2.6em);
+        position: absolute;
+        top: 0;
+    }
+    #app-srch-mb .modal-title,
+    #app-srch-mb .modal-body {
+        background: gcweb-color(appbar-search-bg);
+    }
+    #app-srch-mb .modal-title {
+        padding: 15px 15px 0;
+    }
+    #app-srch-mb .modal-body {
+        padding-top: 5px;
+    }
+    #app-srch-mb #wb-srch-sub {
+        border: 0;
+        margin-left: 0;
+    }
+    #app-srch-mb .mfp-close {
+        padding-right: 15px;
+        top: 5px;
+        width: 59px;
+    }
+}
+@media (width > 991px) and (width < 992px) {
+    .visible-sm,
+    .visible-sm-block {
+        display: block !important;
+    }
+    table.visible-sm {
+        display: table !important;
+    }
+    tr.visible-sm {
+        display: table-row !important;
+    }
+    td.visible-sm,
+    th.visible-sm {
+        display: table-cell !important;
+    }
+    .visible-sm-inline {
+        display: inline !important;
+    }
+    .visible-sm-inline-block {
+        display: inline-block !important;
+    }
+    .hidden-sm {
+        display: none !important;
+    }
+    /* CDTS shows the desktop search box and menu bar from 768px. */
+    #wb-srch,
+    #wb-sm {
+        display: block !important;
+    }
+}
+@media (width > 1199px) and (width < 1200px) {
+    .visible-md,
+    .visible-md-block {
+        display: block !important;
+    }
+    table.visible-md {
+        display: table !important;
+    }
+    tr.visible-md {
+        display: table-row !important;
+    }
+    td.visible-md,
+    th.visible-md {
+        display: table-cell !important;
+    }
+    .visible-md-inline {
+        display: inline !important;
+    }
+    .visible-md-inline-block {
+        display: inline-block !important;
+    }
+    .hidden-md {
+        display: none !important;
+    }
+}

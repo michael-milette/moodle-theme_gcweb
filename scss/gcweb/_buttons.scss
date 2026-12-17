@@ -1,0 +1,139 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Buttons and icons.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Login box */
+#rememberusername {
+    margin-left: -12px;
+}
+
+/* Buttons. */
+.btn {
+    border: 1px outset gcweb-color(btn-border);
+    font-size: 16px;
+    border-radius: 4px;
+    margin-left: 5px;
+    padding-top: 6px;
+    white-space: normal;
+    padding: 6px 12px;
+    line-height: 1.4375;
+    border-radius: 4px;
+}
+.btn-link {
+    /* no border for icons */
+    border: none;
+}
+.btn-default {
+    background-color: gcweb-color(btn-default-bg);
+}
+.btn-default:hover {
+    background-color: gcweb-color(btn-default-hover-bg);
+}
+main .btn-primary,
+.btn-primary {
+    background-color: gcweb-color(primary);
+}
+main .btn-primary:hover,
+.btn-primary:hover {
+    background-color: gcweb-color(btn-primary-hover-bg);
+}
+.btn-success {
+    background-color: gcweb-color(btn-success-bg);
+}
+.btn-success:hover {
+    background-color: gcweb-color(btn-success-hover-bg);
+}
+.btn-info {
+    color: gcweb-color(on-dark);
+    background-color: gcweb-color(btn-info-bg);
+}
+.btn-info:hover {
+    background-color: gcweb-color(btn-info-hover-bg);
+}
+.btn-warning {
+    background-color: gcweb-color(btn-warning-bg);
+    border: 1px solid gcweb-color(btn-warning-border);
+}
+.btn-warning:hover {
+    background-color: gcweb-color(btn-warning-hover-bg);
+}
+.btn-danger,
+.btn-danger:not(:disabled):not(.disabled):active,
+.btn-danger:not(:disabled):not(.disabled).active,
+.show > .btn-danger.dropdown-toggle {
+    background-color: gcweb-color(btn-danger-bg);
+}
+.btn-danger:hover,
+.btn-danger:not(:disabled):not(.disabled):hover,
+.btn-danger:not(:disabled):not(.disabled):hover,
+.show > .btn-danger.dropdown-toggle:hover {
+    background-color: gcweb-color(btn-danger-hover-bg);
+}
+.btn.btn-dark {
+    color: gcweb-color(on-dark);
+}
+.btn-outline-success,
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-warning,
+.btn-outline-dark,
+.btn-outline-light,
+.btn-outline-info,
+.btn-outline-default {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+.btn-lg {
+    font-size: 18px;
+}
+.btn-sm,
+.btn-xs {
+    padding: 5px 10px;
+    font-size: 14px;
+}
+.btn-xs {
+    padding: 1px 5px;
+}
+a.disabled:hover,
+a.disabled {
+    font-style: normal;
+}
+.btn-group-lg > .btn,
+.btn-lg {
+    padding: 10px 16px;
+    font-size: 18px;
+    line-height: 1.3333333;
+    border-radius: 6px;
+}
+.btn-group-sm > .btn,
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 3px;
+}
+.btn-group,
+.btn-group-vertical {
+    display: table;
+}
+
+/* Icons */
+.icon {
+    min-height: 0;
+}

@@ -1,0 +1,89 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Book navigation buttons and activity navigation.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Book style of navigation buttons. */
+
+.navtext .bookexit {
+    border: 1px outset gcweb-color(btn-border);
+    font-size: 16px;
+    margin-left: 5px;
+    white-space: normal;
+    padding: 6px 12px;
+    line-height: 1.4375;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.bookexit i.fa,
+.bookprev .arrow,
+.bookprev i.fa,
+.booknext .arrow,
+.booknext i.icon.fa {
+    display: inline-block;
+    border-radius: 60px;
+    box-shadow: 0px 0px 2px gcweb-color(book-btn-shadow);
+    padding: 0.2em 0.4em;
+}
+.bookprev .arrow {
+    margin-right: 10px;
+}
+.bookexit i.fa,
+.bookprev i.fa,
+.booknext i.icon.fa {
+    font-size: 1.8125rem;
+    padding: 0.5em 0.5em 1em 0.5em;
+}
+.booknext .arrow,
+.booknext i.icon.fa {
+    margin-left: 10px;
+    background-color: gcweb-color(primary);
+    color: gcweb-color(on-dark);
+}
+.navtext .bookexit,
+.bookexit .arrow,
+.bookexit i.icon.fa {
+    margin-left: 10px;
+    color: gcweb-color(on-dark);
+    background-color: gcweb-color(btn-success-bg);
+}
+.navtop.navtext a.bookprev,
+.navbottom.navtext a.bookprev {
+    margin-right: 20px; /* Space between the two. */
+    float: none;
+}
+.navtop.navtext,
+.navbottom.navtext {
+    text-align: center;
+}
+.navtop.navimages,
+.navbottom.navimages {
+    text-align: left;
+}
+
+.path-mod-book .book_toc li {
+    flex-basis: auto;
+}
+
+/* Separator between content and actiivty navigation. */
+
+.activity-navigation {
+    border-top: 1px solid gcweb-color(activity-nav-border);
+    padding-top: 15px;
+}

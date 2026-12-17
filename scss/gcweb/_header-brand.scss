@@ -1,0 +1,177 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Government of Canada signature, language link and user menu.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Default for all links */
+a {
+    text-decoration: underline;
+}
+
+/* Only on extra small mobile screens... */
+@media screen and (max-width: 479.98px) {
+    /* Logo: keep the application template column width. WET sets "width: auto !important" here. */
+    header .brand.col-md-4.col-xs-5 {
+        width: 75% !important;
+    }
+    /* Hide "Account settings" label on buttons. */
+    .sr-only-xs {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+/*
+ * Government of Canada signature: match the Canada.ca application templates (CDTS).
+ * There, the signature is in a "col-xs-9 col-sm-5 col-md-4" Bootstrap 3 column. Below 768px it keeps
+ * its natural width, up to the column width and 30px high. From 768px it fills the column, capped at
+ * the width it gets in the fixed GCWeb containers. Bootstrap 5 has different breakpoints and
+ * container widths, so the column widths are set here. From 768px the right padding is dropped so
+ * the narrower Bootstrap 5 containers still leave room for the full size.
+ */
+header .brand.col-md-4.col-xs-5 {
+    flex: 0 0 auto;
+    width: 75%;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+header .brand img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 30px;
+}
+@media screen and (min-width: 768px) {
+    header .brand.col-md-4.col-xs-5 {
+        width: 41.66666667%;
+        padding-right: 0;
+    }
+    header .brand img {
+        width: 100%;
+        max-width: 282.5px;
+        max-height: 40px;
+    }
+}
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+    /* Keep the search box on the same row as the signature. */
+    #wb-srch.col-lg-8 {
+        flex: 0 0 auto;
+        width: 58.33333333%;
+    }
+}
+@media screen and (min-width: 992px) {
+    header .brand.col-md-4.col-xs-5 {
+        width: 33.33333333%;
+    }
+    header .brand img {
+        max-width: 293.33px;
+    }
+}
+@media screen and (min-width: 1200px) {
+    header .brand img {
+        max-width: 360px;
+    }
+}
+
+/*
+ * Language link: like the Canada.ca application templates (CDTS). Below 768px it shows the
+ * language code in bold on the same row as the signature, on the right. From 768px it shows the
+ * full language name on its own row above the signature.
+ */
+#wb-lng {
+    order: 1;
+    flex: 0 0 auto;
+    width: 25%;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+#wb-lng abbr {
+    margin-top: 5px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+@media screen and (min-width: 768px) {
+    #wb-lng {
+        order: 0;
+        width: 100%;
+        padding-right: calc(var(--bs-gutter-x, 1.5rem) * .5);
+    }
+}
+
+
+/* Usermenu */
+.usermenu .icon {
+    margin-right: 0;
+    min-height: 0;
+    min-width: 0;
+}
+.usermenu .dropdown .caret {
+    display: inline;
+    width: auto;
+    height: auto;
+    margin-left: 0px;
+    vertical-align: baseline;
+    border: none;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+    color: gcweb-color(on-dark) !important;
+}
+.usermenu .action-menu-trigger .dropdown a.dropdown-toggle {
+    color: gcweb-color(on-dark);
+}
+/* Give the user menu room to breathe: 228px wide (never wider than the screen) and about 37px per item. */
+.usermenu .dropdown-menu {
+    width: 228px;
+    max-width: calc(100vw - 0.625rem);
+}
+.usermenu .dropdown-menu .dropdown-item {
+    padding: 7px 16px;
+    white-space: normal;
+}
+/* User menu button: the picture, then the first name on wide screens, like Boost. */
+.usermenu .userbutton {
+    display: inline-flex;
+    align-items: center;
+}
+.usermenu .userfirstname {
+    margin-inline: 0.3125rem;
+    max-width: 20ch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.dropdown-menu > li > a:focus,
+.dropdown-menu > li > a:hover {
+    background-color: gcweb-color(dropdown-hover-bg);
+}
+
+/* Menu */
+#wb-sm .menu {
+    background: inherit;
+}

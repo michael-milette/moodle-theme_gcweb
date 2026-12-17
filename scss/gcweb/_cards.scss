@@ -1,0 +1,205 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Cards and course card lists.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Fix for heading of site pages. */
+#page-mod-page-view.course-1 #maincontent + h2 {
+    display: none;
+}
+
+/* Card titles, including block titles: the same size as course names on course cards. */
+.card-body h5,
+.card-body .h5 {
+    font-size: 1.25rem;
+}
+/* Card Text small line-heigth. */
+.card-text.small {
+    line-height: 1.5em;
+}
+
+/* Course and category card shadows. */
+.zshadow {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease-in-out;
+}
+/* Scale up the box on hover and add shadow. */
+.zshadow:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    opacity: 1;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+    .zshadow:hover,
+    .zshadow:hover {
+        transform: scale(1.02, 1.02);
+    }
+}
+.categories .card-img,
+.courses .card-img {
+    flex: none;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.categories .card {
+    min-width: 325px;
+    max-width: 325px;
+}
+.categories .card-img {
+    height: 162px;
+}
+.categories .card-img-overlay {
+    height: fit-content;
+    top: auto;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.courses .clayout2 .card-bg,
+.courses .clayout3 .card-bg {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+}
+.courses .clayout2 h3,
+.courses .clayout3 h3 {
+    line-height: 1.5em;
+    margin: 0;
+}
+.courses .clayout2 .card-img-overlay {
+    bottom: auto;
+}
+.courses .clayout3 .card-img-overlay {
+    top: auto;
+}
+
+/*
+ * Course card lists on the Home page, course category pages, the Dashboard and My courses.
+ * Cards keep a steady size whatever space the list has (wide screen, blocks or no blocks), so
+ * more space shows more cards instead of bigger ones. Each row holds enough cards to keep them
+ * under --gcweb-card-max, but never so many that they drop below --gcweb-card-min. Both sizes
+ * include the gutter. A short list doesn't stretch its cards either.
+ */
+.gcweb-course-grid,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap),
+.courses .card-columns {
+    --gcweb-card-min: 300px;
+    --gcweb-card-max: 400px;
+}
+/* Fallback for browsers without CSS round(): as many cards as fit, each at least --gcweb-card-min. */
+.gcweb-course-grid,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--gcweb-card-min)), 1fr));
+}
+.gcweb-course-grid > *,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap) > * {
+    width: auto;
+    max-width: none;
+}
+@supports (width: calc(1px / max(1, round(2px / 1px, 1)))) {
+    .gcweb-course-grid,
+    .card-grid[data-region="card-deck"]:not(.flex-nowrap) {
+        display: flex;
+        container-type: inline-size;
+    }
+    /* 100cqw is the row width, gutters included, so each card plus its gutter gets an equal share. */
+    .row.gcweb-course-grid > *,
+    .card-grid[data-region="card-deck"]:not(.flex-nowrap) > * {
+        flex: 0 0 auto;
+        width: calc(100cqw / max(1, min(round(up, 100cqw / var(--gcweb-card-max), 1), round(down, 100cqw / var(--gcweb-card-min), 1))));
+    }
+}
+/* WET's Bootstrap 3 clearfix on .row would otherwise take up the first and last grid cells. */
+.gcweb-course-grid::before,
+.gcweb-course-grid::after,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap)::before,
+.card-grid[data-region="card-deck"]:not(.flex-nowrap)::after {
+    content: none;
+}
+/* Course names on cards: one step above the summary text so the cards stay compact. */
+.gcweb-course-grid h3,
+.courses .card-columns h3 {
+    font-size: 1.25rem;
+}
+/* Layout: Masonry. */
+.courses .card-columns {
+    column-width: var(--gcweb-card-min);
+    column-gap: 0.9375rem;
+}
+.courses .card-columns .card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 0.9375rem;
+    break-inside: avoid;
+}
+/* Course images use the "Course image aspect ratio" setting (--gcweb-card-ratio, set in the page head). */
+.courses .card-img,
+.course-card .card-img-top {
+    height: auto;
+    padding-top: 0;
+    aspect-ratio: var(--gcweb-card-ratio, 3 / 2);
+}
+
+.courses .card-subtitle {
+    font-size: smaller;
+}
+/*
+ * Long course summaries show their first lines until "Show more" is used (theme_gcweb/card_summary).
+ * The height is in lines, so it follows the user's text size and spacing. It applies as soon as
+ * Moodle marks the page as having JavaScript (body.jsenabled), so the page doesn't jump when the
+ * script starts. Without JavaScript, the whole summary shows.
+ */
+.gcweb-cardsummary-short {
+    --gcweb-summary-lines: 4;
+}
+.gcweb-cardsummary-medium {
+    --gcweb-summary-lines: 8;
+}
+.jsenabled [data-region="gcweb-cardsummary"]:not(.gcweb-cardsummary-expanded) {
+    max-height: calc(var(--gcweb-summary-lines) * 1.5em);
+    max-height: calc(var(--gcweb-summary-lines) * 1lh);
+    overflow: hidden;
+}
+.gcweb-cardsummary-toggle {
+    min-height: 1.5rem;
+    margin: 0 0 0.625rem;
+    padding: 0;
+    text-align: start;
+    text-decoration: underline;
+}
+.gcweb-cardsummary-toggle:focus-visible {
+    outline: 2px solid gcweb-color(focus-outline-color);
+    outline-offset: 2px;
+}
+.gcweb-cardsummary-toggle[hidden] {
+    display: none;
+}
+.courses .card-footer {
+    padding: 0 0.7812rem;
+}
+.courses .card.coursedimmed {
+    opacity: 0.7;
+}
+
+.enrolmenticons {
+    float: right;
+}
+.myprogressbar {
+    margin: 0;
+}

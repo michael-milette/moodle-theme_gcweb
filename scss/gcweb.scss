@@ -1,0 +1,50 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// GCWeb theme styles, compiled after theme_boost's preset (see theme_gcweb_get_main_scss_content()).
+// They adapt Moodle to the WET-BOEW and GCWeb styles loaded from the framework/ folder.
+//
+// The partials are in cascade order: a later rule wins over an earlier one with the same specificity,
+// so keep that in mind when moving rules between files.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+@import "gcweb/variables";
+@import "gcweb/functions";
+@import "gcweb/custom-properties";
+
+@import "gcweb/page";
+@import "gcweb/header";
+@import "gcweb/links";
+@import "gcweb/typography";
+@import "gcweb/buttons";
+@import "gcweb/navbar-plugins";
+@import "gcweb/header-brand";
+@import "gcweb/login";
+@import "gcweb/footer";
+@import "gcweb/moodle-fixes";
+@import "gcweb/labels";
+@import "gcweb/course-list-legacy";
+@import "gcweb/utilities";
+@import "gcweb/course-index";
+@import "gcweb/block-drawer";
+@import "gcweb/forms";
+@import "gcweb/activities";
+@import "gcweb/cards";
+@import "gcweb/book";
+@import "gcweb/kludges";
+@import "gcweb/breakpoint-gaps";

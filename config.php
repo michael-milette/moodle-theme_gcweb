@@ -58,9 +58,6 @@ $THEME->yuicssmodules = [];
 // Most themes will use this rendererfactory as this is the one that allows the theme to override any other renderer.
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 
-// Call css/scss processing functions and renderers.
-// TODO: $THEME->prescsscallback = 'theme_gcweb_get_pre_scss'; //.
-
 // This is a list of blocks that are required to exist on all pages for this theme to function correctly. For example
 // bootstrap base requires the settings and navigation blocks because otherwise there would be no way to navigate to all the
 // pages in Moodle. Boost does not require these blocks because it provides other ways to navigate built into the theme.
@@ -76,12 +73,10 @@ $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
 $THEME->haseditswitch = true;
 
 // This is the function that returns the SCSS source for the main file in our theme.
-// Intentionally disabled (scssx): the theme's SCSS is broken, so styles come from the CSS files in the style/ folder.
-$THEME->scssx = function($theme) {
+$THEME->scss = function($theme) {
     return theme_gcweb_get_main_scss_content($theme);
 };
-// TODO: $THEME->csstreepostprocessor = 'theme_gcweb_css_tree_post_processor';
-// Causes issues. Requires Clear Cache to take effect.
+// Adds the CSS that the theme settings generate. Raw initial SCSS and raw SCSS are added by Boost's callbacks.
 $THEME->extrascsscallback = 'theme_gcweb_get_extra_scss';
 
 // Since we are using 2 parent themes the correct location of the layout files needs to be defined.

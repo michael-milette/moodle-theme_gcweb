@@ -1,0 +1,256 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Application bar icons: notifications, messages and the Edit mode switch.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Notification and Message icons */
+.YAK {
+    margin-top: 12px;
+}
+.YAK .popover-region-container {
+    top: 33px;
+}
+.YAK .popover-region-header-actions .nav-item i,
+.YAK .popover-region-toggle.nav-link i {
+    color: gcweb-color(popover-icon-color);
+}
+.YAK .popover-region-header-actions i,
+.YAK .nav-item a.view-more {
+    color: gcweb-color(link-color);
+}
+.YAK .nav-item a.view-more:visited {
+    text-decoration: underline;
+    color: gcweb-color(link-hover-color);
+}
+.YAK .popover-region-header-actions .nav-item i:hover,
+.YAK .popover-region-toggle.nav-link i:hover {
+    color: gcweb-color(on-dark);
+}
+.YAK .popover-region-header-actions i:hover,
+.YAK .nav-item a.view-more:hover {
+    color: gcweb-color(link-color);
+}
+/* Keep navbar plugin controls together and visible without changing their menus. */
+.app-bar .navbar-plugin-output {
+    display: flex;
+    align-items: center;
+}
+// The * before :is() changes nothing in the browser. It stops scssphp warnings when a selector starts with :is() and contains [attr].
+.app-bar .navbar-plugin-output > *:is(a, button, [role="button"]),
+.app-bar .navbar-plugin-output > * > *:is(a, button, [role="button"]),
+.app-bar .navbar-plugin-output > *:is(a, button, [role="button"]) i,
+.app-bar .navbar-plugin-output > * > *:is(a, button, [role="button"]) i {
+    color: gcweb-color(on-dark);
+}
+.app-bar .navbar-plugin-output > *:is(a, button, [role="button"]).btn,
+.app-bar .navbar-plugin-output > * > *:is(a, button, [role="button"]).btn {
+    background-color: transparent;
+}
+/* Moodle's "Edit mode" switch, left of the plugin icons. */
+.app-bar .gcweb-editswitch .editmode-switch-form {
+    margin: 0 8px 0 0;
+    /* When Edit mode is on, the switch is red (Canada.ca danger red) instead of Moodle's blue. */
+    --mds-bg-interactive-primary-default: #{gcweb-color(editswitch-bg)};
+    --mds-bg-interactive-primary-default-light: #{gcweb-color(editswitch-light-bg)};
+    --mds-bg-interactive-primary-hover: #{gcweb-color(editswitch-hover-bg)};
+    --mds-bg-interactive-primary-disabled: #{gcweb-color(editswitch-disabled-bg)};
+}
+/* WET gives every label a bottom margin, which pushed the switch 2.5px above the other app bar items. */
+.app-bar .gcweb-editswitch .mds-switch-control {
+    gap: 8px;
+    margin-bottom: 0;
+}
+.app-bar .gcweb-editswitch .mds-switch-label {
+    color: gcweb-color(on-dark);
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+/* Below 1200px, the Edit mode switch and the account buttons show only their icons to leave room for the site name.
+   Their text stays available to screen readers, and the buttons have a tooltip. Boost does the same for the switch. */
+@media (max-width: 1199.98px) {
+    .app-bar .gcweb-editswitch .mds-switch-label,
+    .app-bar .app-list-account .gcweb-btn-text {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+    }
+}
+/*
+.YAK .content-item-container:hover,
+.YAK .popover-region-container,
+.YAK .nav-item a:visited {
+    color: black;
+}
+*/
+/* Notification icon (bell). */
+.YAK .popover-region-toggle::before {
+    bottom: -10px;
+    right: 11px;
+}
+.YAK .popover-region-toggle::after {
+    bottom: -10px;
+    right: 12px;
+}
+/* Messaging drawer icon (speech bubble). */
+[data-region='right-hand-drawer'].drawer {
+    top: 115px;
+}
+
+.YAK .nav-item a.view-more {
+    text-decoration: none;
+}
+.YAK .nav-item a.view-more:hover,
+.YAK .nav-item a.view-more:focus {
+    text-decoration: underline;
+}
+/* The notification tray sits inside the CDTS account list. Undo that list's right alignment and account button styles in the tray. */
+.app-list-account .popover-region-container {
+    text-align: left;
+}
+.app-list-account .popover-region-header-actions .btn {
+    min-height: 0;
+    padding: 0;
+    color: gcweb-color(link-color);
+    background-color: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+.app-list-account .popover-region-header-actions .btn:focus-visible {
+    outline: 2px solid gcweb-color(focus-outline-color);
+    outline-offset: 2px;
+}
+.YAK .popover-region {
+    display: inline-block;
+}
+/* On phones and tablets the plugin icons sit near the left, so a tray anchored to the bell's right edge would open off-screen. Anchor it to the account nav instead. */
+@media (max-width: 991.98px) {
+    .app-bar .navbar-plugin-output .popover-region {
+        position: static;
+    }
+    /* Keep the unread count badge and the tray arrow on the bell itself. */
+    .app-bar .navbar-plugin-output .popover-region-toggle {
+        position: relative;
+    }
+    .app-bar .navbar-plugin-output .popover-region-container {
+        left: 15px;
+        right: auto;
+        width: calc(100% - 30px);
+        max-width: 380px;
+    }
+}
+/* On phones, keep the plugin icons on the same line as the site name, at the right, so the app bar stays short. The tray opens from the right edge of the bar. */
+@media (max-width: 767.98px) {
+    .app-bar > .container > .row {
+        position: relative;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+    .app-bar > .container > .row > section {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+    .app-bar > .container > .row > nav {
+        position: static;
+        flex: 0 0 auto;
+        width: auto;
+    }
+    .app-bar .navbar-plugin-output .popover-region-container {
+        left: auto;
+        right: 15px;
+    }
+}
+.YAK .content-item-container:hover {
+    background-color: gcweb-color(popover-hover-bg);
+}
+.content-item-container.selected,
+.content-item-container,
+.content-item-container:hover {
+    color: gcweb-color(text-dark);
+    background-color: gcweb-color(notification-hover-bg);
+    border-color: gcweb-color(notification-hover-border);
+    line-height: 1.25rem;
+}
+.notification-area .content-area .header,
+.notification-area .content-area .header .subject-container {
+    height: auto;
+}
+.YAK .nav-link {
+    padding: 0;
+}
+
+.YAK .content-item-container.selected,
+.YAK .content-item-container:hover,
+.notification-area .content-item-container.selected,
+.notification-area .content-item-container:hover {
+    color: gcweb-color(text-dark);
+    background-color: gcweb-color(notification-hover-bg);
+    border-color: gcweb-color(notification-hover-border);
+}
+.YAK .content-item-container.notification .content-item-body .notification-message,
+.notification-area .content-item-container.notification .content-item-body .notification-message {
+    line-height: 1.25rem;
+    font-size: 1rem;
+}
+.notification-area .content-area .header .timestamp,
+.content-item-container .content-item-footer .timestamp {
+    color: gcweb-color(text-dark) !important;
+    padding-top: 5px;
+    font-size: 0.8125rem;
+}
+.content-item-container > div {
+    padding: 5px;
+}
+.popover-region-header-text {
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 27px;
+}
+.popover-region-header-container {
+    margin-top: 2px;
+}
+
+/* For /message/index.php page, show header and hide icon. */
+#page-message-index #page-header {
+    display: block;
+}
+#page-message-index a[id^='message-drawer-toggle-'] {
+    display: none !important;
+}
+
+/* Fix for Notification Preferences page. */
+.preferences-container .preference-table .preference-row .preference-state .preference-state-status-container {
+    background-color: gcweb-color(preference-off-bg);
+}
+.preferences-container
+    .preference-table
+    .preference-row
+    .preference-state
+    input[type='checkbox']:checked
+    + .preference-state-status-container {
+    background-color: gcweb-color(preference-on-bg);
+}

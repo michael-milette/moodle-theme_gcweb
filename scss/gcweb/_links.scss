@@ -1,0 +1,73 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Content width, links and focus outlines.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Make content wide */
+@media (max-width: 767.98px) {
+    .container {
+        max-width: 100%;
+    }
+}
+@media (min-width: 768px) {
+    .container {
+        max-width: 95%;
+    }
+}
+
+.container-fluid {
+    padding: 0;
+}
+
+/* Links in general. */
+a {
+    color: gcweb-color(link-color);
+}
+a:focus,
+a:hover {
+    color: gcweb-color(link-hover-color);
+}
+
+/* Focus outlines. */
+/* Breadcrumbs and course activity links. */
+.breadcrumb-item a:focus,
+.aalink:focus,
+.activityinstance>a:focus,
+.aalink:focus,
+.activityinstance>a:focus,
+#page-footer a:not([class]):focus,
+a:not([class]):focus {
+    color: gcweb-color(link-hover-color);
+    background-color: transparent;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    outline: -webkit-focus-ring-color auto 1px;
+    outline-offset: 4px;
+    outline-color: auto;
+}
+.breadcrumb-item a:focus {
+    outline-offset: 1px;
+}
+a.btn-secondary:focus,
+#sm-pnl a:focus,
+.form-control:focus,
+.dropdown-toggle:focus {
+    outline: -webkit-focus-ring-color auto 1px;
+    outline-offset: -2px;
+}

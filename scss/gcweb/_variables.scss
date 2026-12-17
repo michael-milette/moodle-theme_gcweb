@@ -1,0 +1,224 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Colour variables. Each one can be overridden in "Raw initial SCSS" (scsspre).
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+// Page text and backgrounds.
+$gcweb-body-color: #333 !default; // Body text.
+$gcweb-body-bg: #fff !default; // Page background.
+$gcweb-surface-bg: #fff !default; // Panels that sit on the page, such as the block drawer and the current course index item.
+$gcweb-text-dark: #000 !default; // Dark text on pale backgrounds (labels, alerts, notifications).
+$gcweb-on-dark: #fff !default; // Text, icons and outlines on dark or coloured backgrounds.
+$gcweb-muted-color: #6f6f6f !default; // Small text inside the smallest heading.
+
+// Links and focus.
+$gcweb-link-color: #284142 !default; // Links.
+$gcweb-link-hover-color: #0535d2 !default; // Links on hover and focus.
+$gcweb-focus-ring-color: #0535d2 !default; // Focus ring on dropdown toggles.
+$gcweb-focus-outline-color: #284142 !default; // Focus outline on light buttons.
+$gcweb-completion-focus-border: #6eb5f3 !default; // Border of a focused activity completion button.
+
+// Site type indicator (top border).
+$gcweb-sitetype-test: #000 !default; // Test site.
+$gcweb-sitetype-dev: #ed0000 !default; // Development site.
+$gcweb-sitetype-qa: #0000ff !default; // Quality assurance site.
+$gcweb-sitetype-staging: #008a00 !default; // Staging site.
+
+// Headings.
+$gcweb-heading-bar: #a62a1e !default; // Short red bar under the page title.
+
+// Application bar (CDTS).
+$gcweb-appbar-btn-bg: #335075 !default; // Main menu buttons on phones.
+$gcweb-appbar-btn-active-bg: #243850 !default; // Active, hovered or focused main menu buttons on phones.
+$gcweb-appbar-search-bg: #243850 !default; // Search panel on phones.
+$gcweb-appbar-mobile-bg: #e1e4e7 !default; // Application bar on phones.
+$gcweb-popover-icon-color: #d3d3d3 !default; // Notification and message icons (legacy .YAK rules).
+$gcweb-popover-hover-bg: #86c2f3 !default; // Notification item on hover (legacy .YAK rules).
+$gcweb-dropdown-hover-bg: #1177d1 !default; // Dropdown menu item on hover.
+
+// Edit mode switch.
+$gcweb-editswitch-bg: #d3080c !default; // Switch when on.
+$gcweb-editswitch-light-bg: #fbe5e5 !default; // Switch light background.
+$gcweb-editswitch-hover-bg: #a90609 !default; // Switch on hover.
+$gcweb-editswitch-disabled-bg: #ed9c9e !default; // Switch when disabled.
+
+// Notifications and preferences.
+$gcweb-notification-hover-bg: #81c6ff !default; // Notification item on hover.
+$gcweb-notification-hover-border: #4f94cd !default; // Notification item border on hover.
+$gcweb-preference-off-bg: #cc4444 !default; // Notification preference turned off.
+$gcweb-preference-on-bg: #298529 !default; // Notification preference turned on.
+
+// Buttons (WET).
+$gcweb-primary: #2572b4 !default; // Primary colour: primary buttons, .text-primary and .bg-primary.
+$gcweb-btn-border: #ccc !default; // Button border.
+$gcweb-btn-default-bg: #eaebed !default; // Default button.
+$gcweb-btn-default-hover-bg: #bbbfc5 !default; // Default button on hover.
+$gcweb-btn-primary-hover-bg: #1c578a !default; // Primary button on hover.
+$gcweb-btn-success-bg: #1b6c1c !default; // Success button.
+$gcweb-btn-success-hover-bg: #114311 !default; // Success button on hover.
+$gcweb-btn-info-bg: #4d4d4d !default; // Info button.
+$gcweb-btn-info-hover-bg: #222 !default; // Info button on hover.
+$gcweb-btn-warning-bg: #f2d40d !default; // Warning button.
+$gcweb-btn-warning-border: #181501 !default; // Warning button border.
+$gcweb-btn-warning-hover-bg: #c2aa0a !default; // Warning button on hover.
+$gcweb-btn-danger-bg: #bc3331 !default; // Danger button.
+$gcweb-btn-danger-hover-bg: #942826 !default; // Danger button on hover.
+$gcweb-btn-secondary-border: #335075 !default; // Secondary link button border.
+$gcweb-btn-secondary-focus-bg: #0d5ca2 !default; // Secondary link button on focus.
+$gcweb-btn-secondary-focus-border: #0c5596 !default; // Secondary link button border on focus.
+$gcweb-book-btn-shadow: #666 !default; // Shadow of the Book navigation arrows.
+
+// Course pages.
+$gcweb-modchooser-color: #3586ce !default; // "Add an activity or resource" button text and border.
+$gcweb-modchooser-bg: #f5f9fd !default; // "Add an activity or resource" button background.
+$gcweb-next-activity-bg: #335075 !default; // Next activity button.
+$gcweb-next-activity-hover-bg: #0e63ae !default; // Next activity button on hover.
+$gcweb-activity-hover-bg: #f6f6f6 !default; // Activity on hover.
+$gcweb-section-border: #dee2e6 !default; // Borders of course sections and activities.
+$gcweb-section-top-border: #546573 !default; // Top border of course sections.
+$gcweb-activity-nav-border: #777 !default; // Line above the activity navigation.
+$gcweb-dashboard-card-bg: #f9f9f9 !default; // Dashboard cards.
+
+// Course index.
+$gcweb-courseindex-bg: #26374a !default; // Course index panel.
+$gcweb-courseindex-current-color: #26374a !default; // Text of the current page in the course index.
+$gcweb-courseindex-complete-bg: #278400 !default; // Completed activity circle.
+
+// Labels, states and alerts (Bootstrap 3).
+$gcweb-label-default-bg: #eee !default; // .label-default.
+$gcweb-label-primary-bg: #e8f2f4 !default; // .label-primary.
+$gcweb-label-success-bg: #d8eeca !default; // .label-success.
+$gcweb-label-info-bg: #d7faff !default; // .label-info.
+$gcweb-label-warning-bg: #f9f4d4 !default; // .label-warning.
+$gcweb-label-danger-bg: #f3e9e8 !default; // .label-danger.
+$gcweb-success-color: #3c763d !default; // .text-success.
+$gcweb-success-bg: #dff0d8 !default; // .bg-success.
+$gcweb-info-color: #31708f !default; // .text-info.
+$gcweb-info-bg: #d9edf7 !default; // .bg-info.
+$gcweb-warning-color: #8a6d3b !default; // .text-warning.
+$gcweb-warning-bg: #fcf8e3 !default; // .bg-warning.
+$gcweb-danger-color: #a94442 !default; // .text-danger.
+$gcweb-danger-bg: #f2dede !default; // .bg-danger.
+$gcweb-badge-success-bg: #357a32 !default; // Success badges.
+$gcweb-badge-warning-bg: #f0ad4e !default; // Warning badges.
+$gcweb-alert-success-border: #278400 !default; // Success alert border.
+$gcweb-alert-warning-border: #f90 !default; // Warning alert border.
+$gcweb-alert-info-border: #269abc !default; // Info alert border.
+$gcweb-alert-danger-border: #d3080c !default; // Danger alert border.
+
+// Other.
+$gcweb-backup-stage-color: #707070 !default; // Backup and restore progress stages.
+$gcweb-plugin-version-color: #666 !default; // Version numbers on the Plugins overview page.
+$gcweb-well-bg: #f5f5f5 !default; // Wells.
+$gcweb-table-stripe-bg: #f5f5f5 !default; // Striped table rows.
+$gcweb-table-hover-bg: #f0f0f0 !default; // Permissions table row on hover.
+$gcweb-policy-link-color: #41a7ff !default; // Links in the policy acceptance prompt.
+$gcweb-policy-button-visited: #f6a21d !default; // Policy acceptance prompt button once visited.
+
+// Every colour, by role. Rules use gcweb-color(<role>), which compiles to var(--gcweb-<role>).
+$gcweb-colors: (
+    "body-color": $gcweb-body-color,
+    "body-bg": $gcweb-body-bg,
+    "surface-bg": $gcweb-surface-bg,
+    "text-dark": $gcweb-text-dark,
+    "on-dark": $gcweb-on-dark,
+    "muted-color": $gcweb-muted-color,
+    "link-color": $gcweb-link-color,
+    "link-hover-color": $gcweb-link-hover-color,
+    "focus-ring-color": $gcweb-focus-ring-color,
+    "focus-outline-color": $gcweb-focus-outline-color,
+    "completion-focus-border": $gcweb-completion-focus-border,
+    "sitetype-test": $gcweb-sitetype-test,
+    "sitetype-dev": $gcweb-sitetype-dev,
+    "sitetype-qa": $gcweb-sitetype-qa,
+    "sitetype-staging": $gcweb-sitetype-staging,
+    "heading-bar": $gcweb-heading-bar,
+    "appbar-btn-bg": $gcweb-appbar-btn-bg,
+    "appbar-btn-active-bg": $gcweb-appbar-btn-active-bg,
+    "appbar-search-bg": $gcweb-appbar-search-bg,
+    "appbar-mobile-bg": $gcweb-appbar-mobile-bg,
+    "popover-icon-color": $gcweb-popover-icon-color,
+    "popover-hover-bg": $gcweb-popover-hover-bg,
+    "dropdown-hover-bg": $gcweb-dropdown-hover-bg,
+    "editswitch-bg": $gcweb-editswitch-bg,
+    "editswitch-light-bg": $gcweb-editswitch-light-bg,
+    "editswitch-hover-bg": $gcweb-editswitch-hover-bg,
+    "editswitch-disabled-bg": $gcweb-editswitch-disabled-bg,
+    "notification-hover-bg": $gcweb-notification-hover-bg,
+    "notification-hover-border": $gcweb-notification-hover-border,
+    "preference-off-bg": $gcweb-preference-off-bg,
+    "preference-on-bg": $gcweb-preference-on-bg,
+    "primary": $gcweb-primary,
+    "btn-border": $gcweb-btn-border,
+    "btn-default-bg": $gcweb-btn-default-bg,
+    "btn-default-hover-bg": $gcweb-btn-default-hover-bg,
+    "btn-primary-hover-bg": $gcweb-btn-primary-hover-bg,
+    "btn-success-bg": $gcweb-btn-success-bg,
+    "btn-success-hover-bg": $gcweb-btn-success-hover-bg,
+    "btn-info-bg": $gcweb-btn-info-bg,
+    "btn-info-hover-bg": $gcweb-btn-info-hover-bg,
+    "btn-warning-bg": $gcweb-btn-warning-bg,
+    "btn-warning-border": $gcweb-btn-warning-border,
+    "btn-warning-hover-bg": $gcweb-btn-warning-hover-bg,
+    "btn-danger-bg": $gcweb-btn-danger-bg,
+    "btn-danger-hover-bg": $gcweb-btn-danger-hover-bg,
+    "btn-secondary-border": $gcweb-btn-secondary-border,
+    "btn-secondary-focus-bg": $gcweb-btn-secondary-focus-bg,
+    "btn-secondary-focus-border": $gcweb-btn-secondary-focus-border,
+    "book-btn-shadow": $gcweb-book-btn-shadow,
+    "modchooser-color": $gcweb-modchooser-color,
+    "modchooser-bg": $gcweb-modchooser-bg,
+    "next-activity-bg": $gcweb-next-activity-bg,
+    "next-activity-hover-bg": $gcweb-next-activity-hover-bg,
+    "activity-hover-bg": $gcweb-activity-hover-bg,
+    "section-border": $gcweb-section-border,
+    "section-top-border": $gcweb-section-top-border,
+    "activity-nav-border": $gcweb-activity-nav-border,
+    "dashboard-card-bg": $gcweb-dashboard-card-bg,
+    "courseindex-bg": $gcweb-courseindex-bg,
+    "courseindex-current-color": $gcweb-courseindex-current-color,
+    "courseindex-complete-bg": $gcweb-courseindex-complete-bg,
+    "label-default-bg": $gcweb-label-default-bg,
+    "label-primary-bg": $gcweb-label-primary-bg,
+    "label-success-bg": $gcweb-label-success-bg,
+    "label-info-bg": $gcweb-label-info-bg,
+    "label-warning-bg": $gcweb-label-warning-bg,
+    "label-danger-bg": $gcweb-label-danger-bg,
+    "success-color": $gcweb-success-color,
+    "success-bg": $gcweb-success-bg,
+    "info-color": $gcweb-info-color,
+    "info-bg": $gcweb-info-bg,
+    "warning-color": $gcweb-warning-color,
+    "warning-bg": $gcweb-warning-bg,
+    "danger-color": $gcweb-danger-color,
+    "danger-bg": $gcweb-danger-bg,
+    "badge-success-bg": $gcweb-badge-success-bg,
+    "badge-warning-bg": $gcweb-badge-warning-bg,
+    "alert-success-border": $gcweb-alert-success-border,
+    "alert-warning-border": $gcweb-alert-warning-border,
+    "alert-info-border": $gcweb-alert-info-border,
+    "alert-danger-border": $gcweb-alert-danger-border,
+    "backup-stage-color": $gcweb-backup-stage-color,
+    "plugin-version-color": $gcweb-plugin-version-color,
+    "well-bg": $gcweb-well-bg,
+    "table-stripe-bg": $gcweb-table-stripe-bg,
+    "table-hover-bg": $gcweb-table-hover-bg,
+    "policy-link-color": $gcweb-policy-link-color,
+    "policy-button-visited": $gcweb-policy-button-visited,
+) !default;

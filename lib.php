@@ -63,6 +63,9 @@ function theme_gcweb_css_tree_post_processor($tree, $theme) {
 /**
  * Inject additional SCSS.
  *
+ * Returns the CSS that hides the profile fields and front page items turned off in the theme settings.
+ * The "Raw SCSS" setting is not added here: Boost's callback, which runs first, already adds it.
+ *
  * @param theme_config $theme The theme config object.
  * @return string
  */
@@ -179,8 +182,7 @@ function theme_gcweb_get_extra_scss($theme) {
         $customcss .= ' displaynone {display: none;}';
     }
 
-    // Always return the scss when we have it.
-    return $customcss . $theme->settings->scss;
+    return $customcss;
 }
 
 /**
@@ -211,57 +213,14 @@ function theme_gcweb_pluginfile($course, $cm, $context, $filearea, $args, $force
 /**
  * Returns the main SCSS content.
  *
+ * Boost's main SCSS (its default preset: Bootstrap and Moodle's styles), followed by the GCWeb styles
+ * in scss/gcweb.scss.
+ *
  * @param theme_config $theme The theme config object.
  * @return string All fixed Sass for this theme.
  */
 function theme_gcweb_get_main_scss_content($theme) {
-    global $CFG;
+    require_once(core_component::get_component_directory('theme_boost') . '/lib.php');
 
-     // Main CSS - Get the main SCSS from out theme.
-    $scss = file_get_contents($CFG->dirroot . '/theme/gcweb/scss/default.scss');
-
-    // Combine them together.
-    return $scss;
+    return theme_boost_get_main_scss_content($theme) . "\n@import \"gcweb\";\n";
 }
-
-// /**
- // * Get compiled css.
- // *
- // * @return string compiled css
- // */
-// function theme_gcweb_get_precompiled_css() {
-    // global $CFG;
-    // return file_get_contents($CFG->dirroot . '/theme/gcweb/style/moodle.css');
-// }
-
-/**
- * Get SCSS to prepend.
- *
- * @param theme_config $theme The theme config object.
- * @return array
- */
-// function theme_gcweb_get_pre_scss($theme) {
-    // $scss = '';
-    // $configurable = [
-        // // Config key => [variableName, ...].
-        // 'brandcolor' => ['primary'],
-    // ];
-
-    // // Prepend variables first.
-    // foreach ($configurable as $configkey => $targets) {
-        // $value = isset($theme->settings->{$configkey}) ? $theme->settings->{$configkey} : null;
-        // if (empty($value)) {
-            // continue;
-        // }
-        // array_map(function($target) use (&$scss, $value) {
-            // $scss .= '$' . $target . ': ' . $value . ";\n";
-        // }, (array) $targets);
-    // }
-
-    // // Prepend pre-scss.
-    // if (!empty($theme->settings->scsspre)) {
-        // $scss .= $theme->settings->scsspre;
-    // }
-
-    // return $scss;
-// }

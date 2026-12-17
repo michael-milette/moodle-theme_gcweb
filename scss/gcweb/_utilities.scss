@@ -1,0 +1,313 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Tables, lists, wells and text and background utility classes.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Fix for tables padding=5 in Database activity pages. */
+.path-mod-data th,
+.path-mod-data td {
+    padding: 5px;
+}
+
+/* Remove indentation from WET list group and nav-pills. */
+ul.list-group,
+ul.nav-pills {
+    margin-left: 0;
+}
+
+/* Fix display when table column heading widths are specified. */
+th.col-1,
+th.col-xs-1,
+th.col-2,
+th.col-xs-2,
+th.col-3,
+th.col-xs-3,
+th.col-4,
+th.col-xs-4,
+th.col-5,
+th.col-xs-5,
+th.col-6,
+th.col-xs-6,
+th.col-7,
+th.col-xs-7,
+th.col-8,
+th.col-xs-8,
+th.col-9,
+th.col-xs-9,
+th.col-10,
+th.col-xs-10,
+th.col-11,
+th.col-xs-11,
+th.col-12,
+th.col-xs-12,
+th.col,
+th.col-auto,
+th.col-sm-1,
+th.col-sm-2,
+th.col-sm-3,
+th.col-sm-4,
+th.col-sm-5,
+th.col-sm-6,
+th.col-sm-7,
+th.col-sm-8,
+th.col-sm-9,
+th.col-sm-10,
+th.col-sm-11,
+th.col-sm-12,
+th.col-sm,
+th.col-sm-auto,
+th.col-md-1,
+th.col-md-2,
+th.col-md-3,
+th.col-md-4,
+th.col-md-5,
+th.col-md-6,
+th.col-md-7,
+th.col-md-8,
+th.col-md-9,
+th.col-md-10,
+th.col-md-11,
+th.col-md-12,
+th.col-md,
+th.col-md-auto,
+th.col-lg-1,
+th.col-lg-2,
+th.col-lg-3,
+th.col-lg-4,
+th.col-lg-5,
+th.col-lg-6,
+th.col-lg-7,
+th.col-lg-8,
+th.col-lg-9,
+th.col-lg-10,
+th.col-lg-11,
+th.col-lg-12,
+th.col-lg,
+th.col-lg-auto,
+th.col-xl-1,
+th.col-xl-2,
+th.col-xl-3,
+th.col-xl-4,
+th.col-xl-5,
+th.col-xl-6,
+th.col-xl-7,
+th.col-xl-8,
+th.col-xl-9,
+th.col-xl-10,
+th.col-xl-11,
+th.col-xl-12,
+th.col-xl,
+th.col-xl-auto {
+    width: inherit !important;
+}
+
+/* Fix background colour of Wells. */
+.well {
+    background-color: gcweb-color(well-bg);
+}
+
+/* Add support for Equalized/Equal Height sections */
+.wb-eqht section {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 15px;
+    width: 100%;
+}
+@media (min-width: 768px) {
+    .wb-eqht section {
+        width: 49%;
+    }
+}
+@media (min-width: 1200px) {
+    .wb-eqht section {
+        width: 33%;
+    }
+}
+
+/* Fix font size in h3 admin settings. */
+#adminsettings h3 {
+    font-size: inherit;
+}
+
+/* Greyed-out text */
+.text-muted,
+a.dimmed,
+a.dimmed:link,
+a.dimmed:visited,
+a.dimmed_text,
+a.dimmed_text:link,
+a.dimmed_text:visited,
+.dimmed_text,
+.dimmed_text a,
+.dimmed_text a:link,
+.dimmed_text a:visited,
+.usersuspended,
+.usersuspended a,
+.usersuspended a:link,
+.usersuspended a:visited,
+.dimmed_category,
+.dimmed_category a,
+.tag_feed .media .muted a,
+#page-admin-qtypes .disabled,
+#page-admin-qbehaviours .disabled,
+#page-admin-plugins #plugins-control-panel .pluginname .componentname,
+#page-admin-plugins #plugins-control-panel .version .versionnumber,
+#page-admin-plugins #plugins-control-panel .notes .requiredby,
+#plugins-check-page .page-description,
+#plugins-check-page #plugins-check .requires-ok,
+#plugins-check-page #plugins-check .displayname .plugindir,
+#plugins-check-page #plugins-check-available-dependencies .displayname .component,
+#page-admin-search .adminpagepath li,
+.block .minicalendar td.weekend,
+.section .activity .stealth,
+.course-content .section-summary .section-summary-activities .activity-count,
+.course-content ul li.section.hidden .sectionname > span,
+.course-content ul li.section.hidden .content > div.summary,
+.course-content ul li.section.hidden .activity .activityinstance,
+#course-category-listings .listitem[data-visible='0'],
+#course-category-listings .listitem[data-visible='0'] > div > a,
+#course-category-listings .listing-pagination-totals.dimmed,
+.fitem.disabled .fp-btn-choose,
+.form-defaultinfo,
+.form-label .form-shortname,
+.formsettingheading .form-horizontal,
+.no-felement.fstatic,
+.path-backup .backup_progress .backup_stage {
+    color: gcweb-color(backup-stage-color) !important;
+}
+.text-primary {
+    color: gcweb-color(primary) !important;
+}
+.bg-primary {
+    color: gcweb-color(on-dark) !important;
+    background-color: gcweb-color(primary) !important;
+}
+.text-success {
+    color: gcweb-color(success-color) !important;
+}
+.bg-success {
+    background-color: gcweb-color(success-bg) !important;
+}
+.text-info {
+    color: gcweb-color(info-color) !important;
+}
+.bg-info {
+    background-color: gcweb-color(info-bg) !important;
+}
+.text-warning {
+    color: gcweb-color(warning-color) !important;
+}
+.bg-warning {
+    background-color: gcweb-color(warning-bg) !important;
+}
+.text-danger {
+    color: gcweb-color(danger-color) !important;
+}
+.bg-danger {
+    background-color: gcweb-color(danger-bg) !important;
+}
+/*
+ * The pale backgrounds above are for content. Moodle's status badges (for example on the
+ * Participants page) put white or dark text on them, so give badges solid colours instead.
+ */
+.badge.bg-success {
+    background-color: gcweb-color(badge-success-bg) !important;
+}
+.badge.bg-warning {
+    background-color: gcweb-color(badge-warning-bg) !important;
+}
+
+/*
+ * Let in-place autocomplete lists (for example Roles on the Participants page) open over the
+ * content below a responsive table, instead of being cut off by the table's scroll area.
+ * The text in-place editor keeps position: relative for its instructions tooltip.
+ */
+.table-responsive .inplaceeditable-autocomplete.inplaceeditingon {
+    position: static;
+}
+
+/* Font size fix for activity types list displayed in course outline. */
+.course-content .section-summary .section-summary-activities .activity-count {
+    font-size: 0.8125rem;
+}
+
+/* Fix display for quiz "Review options". */
+#page-mod-quiz-mod #id_reviewoptionshdr .form-group {
+    width: 20%;
+    min-width: 285px;
+}
+#id_reviewoptionshdr label.fitem {
+    font-weight: 400;
+    font-size: 0.875rem;
+}
+#id_reviewoptionshdr i {
+    padding-top: 10px !important;
+}
+
+/* Limit course enrolment info box width. */
+#page-enrol-index .coursebox {
+    max-width: 620px;
+}
+
+/* Configure secondary buttons. Example: Exit Activity (embedded SCORM) */
+a.btn-secondary {
+    color: gcweb-color(on-dark);
+    background-color: gcweb-color(primary);
+    border: 1px outset gcweb-color(btn-secondary-border);
+}
+/* Update DOWNLOAD button on Notification page. */
+#page-admin-index .adminwarning a.btn-secondary {
+    color: gcweb-color(on-dark);
+}
+a.btn-secondary:hover,
+a.btn-secondary:not(:disabled):active,
+a.btn-secondary:not(:disabled):not(.disabled):active,
+a.btn-secondary:focus {
+    color: gcweb-color(on-dark);
+    background-color: gcweb-color(btn-secondary-focus-bg);
+    border-color: gcweb-color(btn-secondary-focus-border);
+}
+a.btn-secondary:focus {
+    -webkit-box-shadow: 0 0 0 0.125rem rgba(17, 119, 209, 0.5);
+    box-shadow: 0 0 0 0.125rem rgba(17, 119, 209, 0.5);
+}
+
+/* Fix line height on Quiz Edit screen. */
+#page-mod-quiz-edit ul.slots .activityinstance span.instancename {
+    height: auto;
+}
+
+/* Format new pre and post content region blocks. */
+#region-content-pre,
+#region-content-post {
+    display: block;
+    width: 100%;
+    margin-left: 15px;
+}
+#region-content-pre .block,
+#region-content-post .block {
+    border: none;
+}
+
+/* Tooltips: the same sizes as in Boost. */
+.tooltip {
+    --bs-tooltip-font-size: 14px;
+    --bs-tooltip-padding-x: 8px;
+    --bs-tooltip-padding-y: 4px;
+}

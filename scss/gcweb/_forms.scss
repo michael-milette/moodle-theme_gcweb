@@ -1,0 +1,154 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Dropdowns, alerts, tables and forms.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Space between icon and link. */
+.media-left,
+.media > .pull-left {
+    padding-right: 0;
+}
+
+/* Fix font size for dropdown lists: Bootstrap uses rem, which WET sets to 10px. Match the height of text fields. */
+.custom-select,
+.form-select {
+    font-size: inherit;
+}
+.form-select {
+    min-height: 37px;
+    padding-right: 32px;
+}
+
+/* Fix for alert boxes. */
+.alert-success,
+.alert-warning,
+.alert-info,
+.alert-danger {
+    color: gcweb-color(text-dark);
+}
+.alert-success {
+    border-left: 4px solid gcweb-color(alert-success-border);
+}
+.alert-warning {
+    border-left: 4px solid gcweb-color(alert-warning-border);
+}
+.alert-info {
+    border-left: 4px solid gcweb-color(alert-info-border);
+}
+.alert-danger {
+    border-left: 4px solid gcweb-color(alert-danger-border);
+}
+
+/* Fix for absolute positioning. */
+.pstn-lft-xs,
+.pstn-lft-sm,
+.pstn-lft-md,
+.pstn-lft-lg,
+.pstn-bttm-xs,
+.pstn-bttm-sm,
+.pstn-bttm-md,
+.pstn-bttm-lg,
+.pstn-rght-xs,
+.pstn-rght-sm,
+.pstn-rght-md,
+.pstn-rght-lg,
+.pstn-tp-xs,
+.pstn-tp-sm,
+.pstn-tp-md,
+.pstn-tp-lg {
+    position: absolute;
+}
+/* Fixes for tables. */
+caption {
+    color: gcweb-color(body-color);
+}
+.table-striped tbody tr:nth-of-type(odd),
+table.collection tbody tr:nth-of-type(odd),
+table#explaincaps tbody tr:nth-of-type(odd),
+table#defineroletable tbody tr:nth-of-type(odd),
+table.grading-report tbody tr:nth-of-type(odd),
+table#listdirectories tbody tr:nth-of-type(odd),
+table.rolecaps tbody tr:nth-of-type(odd),
+table.userenrolment tbody tr:nth-of-type(odd),
+form#movecourses table tbody tr:nth-of-type(odd),
+#page-admin-course-index .editcourse tbody tr:nth-of-type(odd),
+.forumheaderlist tbody tr:nth-of-type(odd),
+table.flexible tbody tr:nth-of-type(odd),
+.generaltable tbody tr:nth-of-type(odd) {
+    background-color: gcweb-color(table-stripe-bg);
+}
+.table-hover tbody tr:hover,
+table.grading-report tbody tr:hover,
+.forumheaderlist tbody tr:hover,
+.generaltable tbody tr:hover,
+table.flexible tbody tr:hover,
+.category_subcategories tbody tr:hover,
+table#modules tbody tr:hover,
+table#permissions tbody tr:hover {
+    background-color: gcweb-color(table-hover-bg);
+}
+
+/* Fixes for forms. */
+
+@media (min-width: 768px) {
+    .form-horizontal .control-label {
+        padding-top: 5px;
+    }
+}
+.input-group-lg > .form-control,
+.input-group-lg > .input-group-addon,
+.input-group-lg > .input-group-btn > .btn,
+.input-lg {
+    height: 46px;
+    padding: 10px 16px;
+    font-size: 18px;
+    line-height: 1.3333333;
+    border-radius: 6px;
+}
+.input-group-sm > .form-control,
+.input-group-sm > .input-group-addon,
+.input-group-sm > .input-group-btn > .btn,
+.input-sm {
+    height: 33px;
+    padding: 5px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 3px;
+}
+legend {
+    padding-bottom: 6px;
+    font-size: 24px;
+}
+/* This makes form-control fields 100% wide (WET behaviour). */
+form.wetboew .form-control {
+    width: 100%;
+}
+/* Fix for input group (example: field followed by search button). */
+.wetboew .input-group {
+    display: table;
+}
+.wetboew .input-group > .form-control,
+.wetboew .input-group > .form-control-plaintext,
+.wetboew .input-group > .custom-select,
+.wetboew .input-group > .custom-file {
+    width: 100%;
+}
+.wetboew .form-control {
+    min-height: 37px;
+}
