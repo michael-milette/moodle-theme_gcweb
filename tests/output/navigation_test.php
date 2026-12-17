@@ -112,6 +112,20 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
+     * Custom menu dividers become a line on the next item, never a list item of their own.
+     */
+    public function test_custom_menu_dividers_mark_next_item(): void {
+        $this->resetAfterTest();
+        set_config('custommenuitems', "Tools\n-###\n-One|/one.php\n-###\n-###\n-Two|/two.php\n-###");
+
+        $html = $this->setup_page(null, 'standard')->custom_menu();
+        $this->assertStringNotContainsString('dropdown-divider', $html);
+        $this->assertSame(1, substr_count($html, 'gcweb-divider-before'));
+        $this->assertMatchesRegularExpression('~<li role="presentation" class="gcweb-divider-before"><a[^>]*>Two</a>~', $html);
+        $this->assertSame(3, substr_count($html, '<li'));
+    }
+
+    /**
      * The Register button only shows when visitors can create an account.
      */
     public function test_register_button_needs_self_registration(): void {

@@ -18,6 +18,9 @@
     @template gcweb/custom_menu_item
 
     Generates custom menu items for WET theme.
+
+    Dividers are not rendered as list items, because WET would turn them into blank mobile menu items.
+    The renderer removes them and sets "dividerbefore" on the item that follows instead.
 }}
 {{^divider}}
 {{#haschildren}}
@@ -28,10 +31,7 @@
     <ul class="sm list-unstyled" role="menu">
         {{#children}}
             {{^divider}}
-                <li role="presentation"><a role="menuitem" href="{{{url}}}" {{#title}}title="{{{title}}}"{{/title}}{{#isactive}} aria-current="page"{{/isactive}}>{{{text}}}</a></li>
-            {{/divider}}
-            {{#divider}}
-                <li role="presentation"><div class="dropdown-divider" role="presentation"></div></li>
+                <li role="presentation"{{#dividerbefore}} class="gcweb-divider-before"{{/dividerbefore}}><a role="menuitem" href="{{{url}}}" {{#title}}title="{{{title}}}"{{/title}}{{#isactive}} aria-current="page"{{/isactive}}>{{{text}}}</a></li>
             {{/divider}}
         {{/children}}
     </ul>

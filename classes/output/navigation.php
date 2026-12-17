@@ -86,14 +86,37 @@ class navigation {
         $hidden = $this->hidden_primary_keys();
         $items = array_values(array_filter($items, fn(array $item): bool => !in_array($item['key'] ?? '', $hidden, true)));
 
-        // Drop dividers left at the start or end of the list after filtering.
-        while ($items && !empty(reset($items)['divider'])) {
-            array_shift($items);
+        return self::mark_dividers($items);
+    }
+
+    /**
+     * Replaces menu dividers ("###" items) with a "dividerbefore" flag on the next item, at every level.
+     *
+     * WET builds the mobile menu from the desktop menu's list items and turns every item without a link
+     * into an empty sub-menu. A flag on the next item keeps the line in both menus without blank items.
+     * Dividers at the start or end of a list, or next to another divider, are dropped.
+     *
+     * @param array $items Items in the format used by the core/custom_menu_item template (arrays or objects).
+     * @return array The items without dividers.
+     */
+    public static function mark_dividers(array $items): array {
+        $result = [];
+        $dividerbefore = false;
+        foreach ($items as $item) {
+            $isobject = is_object($item);
+            $item = (array) $item;
+            if (!empty($item['divider'])) {
+                $dividerbefore = !empty($result);
+                continue;
+            }
+            if (!empty($item['children'])) {
+                $item['children'] = self::mark_dividers($item['children']);
+            }
+            $item['dividerbefore'] = $dividerbefore;
+            $dividerbefore = false;
+            $result[] = $isobject ? (object) $item : $item;
         }
-        while ($items && !empty(end($items)['divider'])) {
-            array_pop($items);
-        }
-        return $items;
+        return $result;
     }
 
     /**

@@ -692,6 +692,23 @@ class core_renderer extends \theme_boost\output\core_renderer {
         return $this->render_custom_menu($custommenu);
     }
 
+    /**
+     * Renders the custom menu items for the WET menu, with dividers marked on the next item.
+     *
+     * The language menu is not added here: the theme shows its own language link in the header.
+     *
+     * @param custom_menu $menu
+     * @return string HTML list items.
+     */
+    protected function render_custom_menu(custom_menu $menu) {
+        $items = array_map(fn(custom_menu_item $item) => $item->export_for_template($this), $menu->get_children());
+        $content = '';
+        foreach (navigation::mark_dividers($items) as $context) {
+            $content .= $this->render_from_template('core/custom_menu_item', $context);
+        }
+        return $content;
+    }
+
     public function standard_top_of_body_html() {
         global $CFG;
         $additionalhtmltopofbody = $CFG->additionalhtmltopofbody;
