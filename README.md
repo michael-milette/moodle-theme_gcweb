@@ -189,6 +189,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
   right end of the page title row.
 * The Government of Canada signature in the header is now the same size as on
   Canada.ca application pages, and it shrinks on narrower screens the same way.
+  On small screens, the language link shows the language code (for example
+  "FR") beside the signature, as on Canada.ca.
+* The header and main menu now display correctly at every window width when
+  the browser is zoomed or the screen is scaled (for example 150%). Before, at
+  a few widths, parts of the header or the main menu could disappear.
 * Course cards on the Home page, course category pages, the Dashboard and My
   courses (Course overview, Card view) now keep a steady size of about 300 to
   390 pixels wide, whatever space the list has (for example with or without
