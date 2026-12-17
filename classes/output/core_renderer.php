@@ -95,8 +95,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         foreach ($langs as $lang => $language) {
             if ($lang != $currlang) {
                 $url = new moodle_url($this->page->url, ['lang' => $lang ]);
-                $lang = str_replace('_', '-', $lang);
-                $s .= '<li><a lang="' . $lang . '" href="' . $url . '">' . $language . '</a></li>' . PHP_EOL;
+                // Small screens show the language code (for example "FR") like GCWeb, larger screens the full name.
+                $code = strtok($lang, '_');
+                $link = html_writer::span($language, 'hidden-xs')
+                    . html_writer::tag('abbr', $code, ['title' => $language, 'class' => 'visible-xs text-uppercase']);
+                $s .= html_writer::tag('li', html_writer::link($url, $link, ['lang' => str_replace('_', '-', $lang)])) . PHP_EOL;
             }
         }
 

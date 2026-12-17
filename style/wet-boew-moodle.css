@@ -850,6 +850,32 @@ header .brand img {
     }
 }
 
+/*
+ * Language link: like the Canada.ca application templates (CDTS). Below 768px it shows the
+ * language code in bold on the same row as the signature, on the right. From 768px it shows the
+ * full language name on its own row above the signature.
+ */
+#wb-lng {
+    order: 1;
+    flex: 0 0 auto;
+    width: 25%;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+#wb-lng abbr {
+    margin-top: 5px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+@media screen and (min-width: 768px) {
+    #wb-lng {
+        order: 0;
+        width: 100%;
+        padding-right: calc(var(--bs-gutter-x, 1.5rem) * .5);
+    }
+}
+
 
 /* Usermenu */
 .usermenu .icon {

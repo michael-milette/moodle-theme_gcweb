@@ -29,15 +29,15 @@
     </ul>
     <header id="page-header" class="clearfix gc-app">
         <div id="wb-bnr" class="container">
-            {{#langmenu}}
-            <section id="wb-lng" class="text-right">
-                <h2 class="wb-inv">{{# str }} languageselection, theme_gcweb {{/ str }}</h2>
-                <ul class="list-inline margin-bottom-none">
-                    {{{ langmenu }}}
-                </ul>
-            </section>
-            {{/langmenu}}
             <div class="row">
+                {{#langmenu}}
+                <section id="wb-lng" class="col-xs-3 col-sm-12 text-right">
+                    <h2 class="wb-inv">{{# str }} languageselection, theme_gcweb {{/ str }}</h2>
+                    <ul class="list-inline margin-bottom-none">
+                        {{{ langmenu }}}
+                    </ul>
+                </section>
+                {{/langmenu}}
                 <div class="brand col-md-4 col-xs-5">
                     <img src="{{{ wetboew }}}/assets/sig-blk-{{{ lang }}}.svg" alt="">
                     <span class="wb-inv">{{# str }} governmentofcanada, theme_gcweb {{/ str }}</span>
