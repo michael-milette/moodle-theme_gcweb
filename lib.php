@@ -213,7 +213,8 @@ function theme_gcweb_pluginfile($course, $cm, $context, $filearea, $args, $force
 /**
  * Returns the main SCSS content.
  *
- * Boost's main SCSS (its default preset: Bootstrap and Moodle's styles), followed by the GCWeb styles
+ * The GCWeb variables that Bootstrap needs (scss/gcweb/_pre.scss), Boost's main SCSS (its default preset:
+ * Bootstrap and Moodle's styles), then the GCWeb styles
  * in scss/gcweb.scss.
  *
  * @param theme_config $theme The theme config object.
@@ -222,5 +223,5 @@ function theme_gcweb_pluginfile($course, $cm, $context, $filearea, $args, $force
 function theme_gcweb_get_main_scss_content($theme) {
     require_once(core_component::get_component_directory('theme_boost') . '/lib.php');
 
-    return theme_boost_get_main_scss_content($theme) . "\n@import \"gcweb\";\n";
+    return "@import \"gcweb/pre\";\n" . theme_boost_get_main_scss_content($theme) . "\n@import \"gcweb\";\n";
 }

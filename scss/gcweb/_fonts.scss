@@ -1,0 +1,59 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//// Web fonts served by the site instead of a font CDN.
+//
+// Noto Sans comes with Boost (theme/boost/fonts/noto-sans), which this theme already includes.
+// Lato and Noto Sans Canadian Aboriginal are in this theme's fonts/ folder (SIL Open Font License 1.1).
+// See thirdpartylibs.xml.
+// Moodle replaces [[font:theme|...]] with a theme/font.php address.
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+$gcweb-unicode-range-latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+$gcweb-unicode-range-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+$gcweb-unicode-range-canadian-aboriginal: U+02C7, U+02D8-02D9, U+02DB, U+0307, U+1400-167F, U+18B0-18F5, U+25CC,
+    U+11AB0-11ABF;
+
+// Lato: regular and bold, normal and italic, Latin and Latin Extended.
+@each $subset, $range in (latin: $gcweb-unicode-range-latin, latin-ext: $gcweb-unicode-range-latin-ext) {
+    @each $weight in (400, 700) {
+        @each $style in (normal, italic) {
+            @font-face {
+                font-family: Lato;
+                font-style: $style;
+                font-weight: $weight;
+                font-display: swap;
+                src: url("[[font:theme|lato/lato-#{$subset}-#{$weight}-#{$style}.woff2]]") format("woff2");
+                unicode-range: $range;
+            }
+        }
+    }
+}
+
+// Noto Sans Canadian Aboriginal: regular and bold, syllabics only (Noto Sans covers Latin text).
+@each $weight in (400, 700) {
+    @font-face {
+        font-family: "Noto Sans Canadian Aboriginal";
+        font-style: normal;
+        font-weight: $weight;
+        font-display: swap;
+        src: url("[[font:theme|noto-sans-canadian-aboriginal/noto-sans-canadian-aboriginal-#{$weight}-normal.woff2]]") format("woff2");
+        unicode-range: $gcweb-unicode-range-canadian-aboriginal;
+    }
+}

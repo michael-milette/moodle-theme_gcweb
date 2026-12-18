@@ -40,7 +40,7 @@ main {
 }
 
 body {
-    font-family: 'Noto Sans', sans-serif;
+    font-family: $gcweb-font-family-base;
     font-size: 1rem;
     line-height: 1.4375;
     color: gcweb-color(body-color);

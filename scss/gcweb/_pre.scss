@@ -1,0 +1,29 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//// Variables that must be set before Bootstrap and Moodle's styles compile.
+// They are !default, so an administrator can override them in "Raw initial SCSS".
+//
+// @package   theme_gcweb
+// @copyright 2016-2026 TNG Consulting Inc.
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+// GCWeb font stacks. Noto Sans Canadian Aboriginal shows Indigenous syllabics (for example Inuktitut and Cree).
+// All fonts are served by the site (see _fonts.scss), so pages look the same offline and behind firewalls.
+$gcweb-font-family-base: "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif !default;
+$gcweb-font-family-headings: Lato, "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif !default;
+
+// Bootstrap uses these for body text, form fields, buttons, tooltips and popovers, and for headings.
+$font-family-sans-serif: $gcweb-font-family-base !default;
+$headings-font-family: $gcweb-font-family-headings !default;

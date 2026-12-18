@@ -34,8 +34,6 @@ Left menu variables
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
  */
 /*! normalize.css v3.0.3 | MIT License | github.com/necolas/normalize.css */
-@import url("https://fonts.googleapis.com/css?family=Noto+Sans:400,700,400italic,700italic&subset=latin,latin-ext");
-@import url("https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic&subset=latin,latin-ext");
 html {
   font-family: sans-serif;
   -ms-text-size-adjust: 100%;
@@ -1091,7 +1089,7 @@ html {
   -webkit-tap-highlight-color: transparent; }
 
 body {
-  font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif;
   font-size: 16px;
   line-height: 1.4375;
   color: #333333;
@@ -5195,7 +5193,7 @@ button.close {
   position: absolute;
   z-index: 1070;
   display: block;
-  font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.4375;
@@ -5300,7 +5298,7 @@ button.close {
   display: none;
   max-width: 276px;
   padding: 1px;
-  font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.4375;
@@ -10275,7 +10273,7 @@ h1,
 .h4, h5,
 .h5, h6,
 .h6, .home .home-most-requested li {
-  font-family: Lato, sans-serif; }
+  font-family: Lato, "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif; }
 
 h1 {
   border-bottom: 1px solid #af3c43;
@@ -10779,7 +10777,7 @@ main .btn-primary {
   border-color: #335075; }
 
 .btn {
-  font-family: Lato, sans-serif; }
+  font-family: Lato, "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif; }
 
 /* Call-to-action button style - new with GCWeb v5 */
 .btn-call-to-action {

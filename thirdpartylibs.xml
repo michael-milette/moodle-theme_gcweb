@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>fonts/lato</location>
+    <name>Lato</name>
+    <description>Lato font used for GCWeb headings (regular and bold, normal and italic, Latin and Latin Extended). Files from Fontsource (@fontsource/lato 5.3.1).</description>
+    <version>Google Fonts v25</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/fontsource/font-files/tree/main/fonts/google/lato</repository>
+    <copyrights>
+      <copyright>2010-2011 tyPoland Lukasz Dziedzic</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>fonts/noto-sans-canadian-aboriginal</location>
+    <name>Noto Sans Canadian Aboriginal</name>
+    <description>Noto Sans Canadian Aboriginal font for Unified Canadian Aboriginal Syllabics (regular and bold). Files from Fontsource (@fontsource/noto-sans-canadian-aboriginal 5.3.1).</description>
+    <version>Google Fonts v28</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/notofonts/canadian-aboriginal</repository>
+    <copyrights>
+      <copyright>2022 The Noto Project Authors</copyright>
+    </copyrights>
+  </library>
+</libraries>

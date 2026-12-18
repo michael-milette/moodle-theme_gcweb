@@ -285,6 +285,16 @@ By using this theme, departments and agencies in the Government of Canada can fo
   link keeps the visitor on the address they asked for (Apache passes it to
   the error page). Sites that still point it at the old
   `/theme/gcweb/layout/404.php` get the same page.
+* The fonts now come from the site instead of Google Fonts, so pages look the
+  same offline and behind firewalls that block font services. Body text uses
+  "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif and headings use
+  Lato, "Noto Sans", "Noto Sans Canadian Aboriginal", sans-serif. Noto Sans
+  Canadian Aboriginal shows Indigenous syllabics (for example Inuktitut and
+  Cree). Lato and Noto Sans Canadian Aboriginal are in the theme's `fonts`
+  folder; Noto Sans comes with the Boost theme. All are under the SIL Open
+  Font License 1.1 (see `thirdpartylibs.xml`). To use different fonts, set
+  `$gcweb-font-family-base` or `$gcweb-font-family-headings` in "Raw initial
+  SCSS".
 * We have completed initial development and specification design.
 * The theme is now compatible with Moodle LMS 3.9, 3.10 and 3.11.
 * The theme now supports H5P activity content types and the H5P Content Bank.
@@ -355,6 +365,24 @@ It is also made possible thanks to the efforts of hundreds of contributors to re
 If you would like to contribute your time, effort or contribute financially to this project in order to accelerate its development, please contact @michaelmilette.
 
 The working examples demo site and the space on GitHub for the GCWeb project software is sponsored and maintained by TNG Consulting Inc.
+
+## FAQ
+
+### How do I add text in Inuktitut, Cree or another language written in syllabics?
+
+The theme includes the Noto Sans Canadian Aboriginal font, so text written in Canadian Aboriginal Syllabics (for example ᐃᓄᒃᑎᑐᑦ, Inuktitut) displays correctly on every device, even offline. Browsers only download the font when a page contains syllabics.
+
+Moodle does not provide a way to type syllabics. Use one of these:
+
+* **A keyboard layout on your computer or phone.** Windows, macOS, Android and iOS can add an Inuktitut (syllabics) keyboard in their language settings. Keyboards for Cree, Ojibwe and other languages are available from community sources.
+* **Copy and paste** the text into the editor, for example from a translator's document.
+
+Then **mark the language** of the text so screen readers pronounce it correctly. WCAG 2.2 success criterion 3.1.2 (Language of Parts) requires this. Either:
+
+* In the editor's **Source code** view, wrap the text in a tag with a `lang` attribute, for example `<span lang="iu">ᐃᓄᒃᑎᑐᑦ</span>`. Use `iu` for Inuktitut, `cr` for Cree and `oj` for Ojibwe. Use `<p lang="iu">` for a whole paragraph.
+* Or, if the [FilterCodes](https://moodle.org/plugins/filter_filtercodes) filter is installed and enabled, type `{langx iu}ᐃᓄᒃᑎᑐᑦ{/langx}`. It becomes `<span lang="iu">ᐃᓄᒃᑎᑐᑦ</span>` when the page is displayed. It is for text inside a paragraph, not for whole paragraphs.
+
+To use Moodle's own interface in one of these languages, see [Language packs](https://docs.moodle.org/en/Language_packs) in the Moodle documentation to find out which packs are available and how complete they are.
 
 ## Limitations
 
