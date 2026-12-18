@@ -232,6 +232,18 @@ a.dimmed_text:visited,
 .badge.bg-warning {
     background-color: gcweb-color(badge-warning-bg) !important;
 }
+/*
+ * Dark tables (for example the cache statistics in the performance information) use white text,
+ * which can't be read on the pale backgrounds above. Use dark text in those cells.
+ */
+.table-dark {
+    .bg-success,
+    .bg-info,
+    .bg-warning,
+    .bg-danger {
+        color: gcweb-color(text-dark) !important;
+    }
+}
 
 /*
  * Let in-place autocomplete lists (for example Roles on the Participants page) open over the

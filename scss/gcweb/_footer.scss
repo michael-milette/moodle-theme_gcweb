@@ -28,11 +28,13 @@
 /* Footer box links */
 #wb-info .footertext,
 #wb-info .helplink,
+#wb-info .footer-support-link,
 #wb-info .homelink,
 #wb-info .logininfo,
 #wb-info .tool_dataprivacy,
 #wb-info .purgecaches,
-#wb-info .tool_usertours-resettourcontainer {
+#wb-info .tool_usertours-resettourcontainer,
+#wb-info .poweredby {
     color: gcweb-color(on-dark);
 }
 
@@ -40,6 +42,7 @@
 #wb-info .footertext a:focus,
 #wb-info .footertext a:focus,
 #wb-info .helplink a:focus,
+#wb-info .footer-support-link a:focus,
 #wb-info .homelink a:focus,
 #wb-info .logininfo a:focus,
 #wb-info .tool_dataprivacy a:focus,
@@ -52,6 +55,10 @@
 /* Moodle footer info */
 #wb-info a {
     font-size: 1em;
+}
+/* A link inside a sentence needs more than colour to stand out from the text around it (WCAG 1.4.1). */
+#wb-info .poweredby a {
+    text-decoration: underline;
 }
 #wb-info {
     margin-top: 1.25rem;
@@ -75,10 +82,16 @@ body.hasstickyfooter #page-wrapper {
 }
 .performanceinfo li {
     text-align: left;
-    line-height: 0.625rem;
 }
 .cachesused li {
     width: 290px;
+}
+/* Core shrinks the cache tables to their content (w-auto). Line them up with the text above instead. */
+.footer-content-debugging .performanceinfo .table-responsive > .table.w-auto {
+    width: 100% !important;
+}
+.footer-content-debugging .performanceinfo .table-responsive + .table-responsive {
+    margin-top: 1.5rem;
 }
 .validators ul li {
     display: inline-block;

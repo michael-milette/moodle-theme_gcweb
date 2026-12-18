@@ -295,6 +295,13 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Font License 1.1 (see `thirdpartylibs.xml`). To use different fonts, set
   `$gcweb-font-family-base` or `$gcweb-font-family-headings` in "Raw initial
   SCSS".
+* The page footer now shows Moodle's "Services and support" (site
+  administrators only), "Contact site support" (follows the "Support
+  availability" setting) and "Powered by Moodle". It never shows the Moodle
+  version; site administrators can find it in Site administration >
+  Notifications. When they are turned on in Site
+  administration > Development > Debugging, the performance info, page info
+  and validator links show in a dark band at the bottom of the page.
 * We have completed initial development and specification design.
 * The theme is now compatible with Moodle LMS 3.9, 3.10 and 3.11.
 * The theme now supports H5P activity content types and the H5P Content Bank.
