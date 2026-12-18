@@ -72,6 +72,11 @@ $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
 // Show Moodle's "Edit mode" switch in the application bar instead of "Turn editing on" and "Customise this page" buttons.
 $THEME->haseditswitch = true;
 
+// The page heading (H1) is already the activity name, so the activity header doesn't repeat it (as in Boost).
+$THEME->activityheaderconfig = [
+    'notitle' => true,
+];
+
 // This is the function that returns the SCSS source for the main file in our theme.
 $THEME->scss = function($theme) {
     return theme_gcweb_get_main_scss_content($theme);

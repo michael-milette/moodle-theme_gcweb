@@ -298,8 +298,31 @@ final class core_renderer_test extends \advanced_testcase {
         };
 
         $this->assertSame('Dashboard', $render('Dashboard'));
-        $this->assertSame('Dashboard | Other', $render('Dashboard | Other', false));
+        $this->assertSame('Dashboard', $render('Dashboard | Other', false));
+        $this->assertSame('Dashboard', $render('GCSHORT: Dashboard', false));
         $CFG->sitenameintitle = 'fullname';
         $this->assertSame('Dashboard', $render('Dashboard'));
+    }
+
+    /**
+     * A level 2 heading that only repeats the H1 is left out once; other headings are kept.
+     */
+    public function test_heading_leaves_out_copy_of_page_heading(): void {
+        global $OUTPUT, $PAGE;
+        $this->resetAfterTest();
+
+        $PAGE = new \moodle_page();
+        $PAGE->set_url('/my/');
+        $PAGE->set_context(\core\context\system::instance());
+        $PAGE->set_pagelayout('mydashboard');
+        $PAGE->set_title('Debugging');
+        $PAGE->force_theme('gcweb');
+        $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+
+        $this->assertSame('Debugging', $OUTPUT->pageheading($PAGE->title));
+        $this->assertStringContainsString('Debugging', $OUTPUT->heading('Debugging', 3));
+        $this->assertStringContainsString('Other', $OUTPUT->heading('Other'));
+        $this->assertSame('', $OUTPUT->heading(' debugging '));
+        $this->assertStringContainsString('Debugging', $OUTPUT->heading('Debugging'));
     }
 }

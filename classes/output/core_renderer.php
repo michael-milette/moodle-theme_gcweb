@@ -63,6 +63,60 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /** @var array Name suffixes from user_name_suffix(), by user ID, so each user is read at most once. */
     protected array $usernamesuffixes = [];
 
+    /** @var string|null Plain text of the page's H1, until a level 2 heading repeats it (see heading()). */
+    protected ?string $pageh1 = null;
+
+    /**
+     * A heading, unless it is a level 2 heading that only repeats the page's H1.
+     *
+     * Core pages often print their own name as an H2 just after the page heading. GCWeb's H1 is already the
+     * page name, so the first copy is left out to avoid two headings that say the same thing (WCAG 2.4.6).
+     *
+     * @param string $text The text of the heading.
+     * @param int $level The level of importance of the heading. Defaulting to 2.
+     * @param string|null $classes A space-separated list of CSS classes. Defaulting to null.
+     * @param string|null $id An optional ID.
+     * @return string the HTML to output.
+     */
+    public function heading($text, $level = 2, $classes = null, $id = null) {
+        if ((int) $level === 2 && $this->pageh1 !== null && $this->plain_heading_text($text) === $this->pageh1) {
+            $this->pageh1 = null;
+            return '';
+        }
+        return parent::heading($text, $level, $classes, $id);
+    }
+
+    /**
+     * Render a template, leaving out a title that only repeats the page's H1 (see heading()).
+     *
+     * The core_admin/settings template prints its "title" as an H2 on every admin settings page.
+     *
+     * @param string $templatename The template to render.
+     * @param array|stdClass $context Context containing data for the template.
+     * @return string
+     */
+    public function render_from_template($templatename, $context) {
+        if ($templatename === 'core_admin/settings' && $this->pageh1 !== null) {
+            $context = (array) $context;
+            if (!empty($context['title']) && $this->plain_heading_text($context['title']) === $this->pageh1) {
+                $context['title'] = null;
+                $this->pageh1 = null;
+            }
+        }
+        return parent::render_from_template($templatename, $context);
+    }
+
+    /**
+     * Heading text without markup or extra spaces, for comparing headings.
+     *
+     * @param string $text Heading HTML.
+     * @return string
+     */
+    protected function plain_heading_text(string $text): string {
+        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return \core_text::strtolower(trim(preg_replace('/\s+/u', ' ', $text)));
+    }
+
     /**
      * Returns '' which removes the default Moodle behaviour. We will deal with the language menu in a different way.
      * @return string empty string
@@ -349,6 +403,34 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The page's own name: the most specific part of its title, without the site or course name.
+     *
+     * Since Moodle 4.2, page titles list the most specific part first, joined by " | ". Older-style titles
+     * start with "Site name: " or "Course name: " instead; that start is removed too.
+     *
+     * @param string $title The page title, without the site name at the end.
+     * @return string
+     */
+    protected function page_name(string $title): string {
+        $name = explode(\moodle_page::TITLE_SEPARATOR, $title)[0];
+        $site = get_site();
+        $prefixes = [$site->fullname, $site->shortname];
+        if ($this->page->course->id != SITEID) {
+            $prefixes[] = $this->page->course->fullname;
+            $prefixes[] = $this->page->course->shortname;
+        }
+        foreach ($prefixes as $prefix) {
+            foreach (array_unique([$prefix, format_string($prefix)]) as $text) {
+                $text = trim((string) $text) . ': ';
+                if ($text !== ': ' && str_starts_with($name, $text) && strlen($name) > strlen($text)) {
+                    return substr($name, strlen($text));
+                }
+            }
+        }
+        return trim($name) === '' ? $title : $name;
+    }
+
+    /**
      * " (First Last)" for the user that a profile-related page is about.
      *
      * The logged-in user's own pages use the record Moodle has already loaded. Other users are read once per request.
@@ -373,13 +455,16 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /**
      * @brief Better page headings.
      *
-     * @param [string] $title Default title if not found in list of links.
+     * By default the H1 is the page's own name (see page_name()). The cases below cover pages where that isn't
+     * the best heading.
+     *
+     * @param [string] $title The page title.
      * @return Returns an alternate page heading (h1) depending on the page layout,type and mode.
      */
     public function pageheading($title) {
-        global $COURSE, $USER;
+        global $USER;
 
-        $title = $this->title_without_site_name((string) $title);
+        $title = $this->page_name($this->title_without_site_name((string) $title));
         $mode = optional_param('mode', '', PARAM_ALPHA);
         if (!isguestuser() && isloggedin()) {
             $profilefullname = ' (' . $USER->firstname . ' ' . $USER->lastname . ')';
@@ -389,13 +474,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $userid = 0;
         }
         switch ($this->page->pagelayout) {
-            case $this->page->pagetype == 'mod-page-view' && $this->page->course->id == SITEID:
-                $course = $this->page->course;
-                $coursecontext = context_course::instance($course->id);
-                if (!empty($this->page->cm->name)) {
-                    $title = format_string($this->page->cm->name, false, ['context' => $coursecontext]);
-                }
-                break;
             case $this->page->pagetype == 'mod-forum-user': // Forum posts.
                 $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                 switch ($mode) {
@@ -407,15 +485,10 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         break;
                 }
                 break;
-            case substr($this->page->pagetype, 0, 4) == 'mod-': // If a module.
-                if ($COURSE->format == 'singleactivity') {
-                    // Single activity course.
-                    $title = format_string($COURSE->fullname, false);
-                } else if (isset($this->page->cm->sectionnum)) {
-                    // Viewing the page, not editing the page.
-                    $title  = get_section_name($COURSE, $this->page->cm->sectionnum);
+            case substr($this->page->pagetype, 0, 4) == 'mod-': // An activity: its name.
+                if (!empty($this->page->cm->name)) {
+                    $title = format_string($this->page->cm->name, false, ['context' => $this->page->context]);
                 }
-                // Otherwise just keep page title as is.
                 break;
             case 'incourse':
                 switch ($this->page->pagetype) {
@@ -424,7 +497,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         $title = get_string('notes', 'notes') . $profilefullname;
                         break;
                     case 'backup-import': // Course > Import.
-                        $title = $COURSE->shortname . ' : ' . get_string('importdata');
+                        $title = get_string('importdata');
                         break;
                 }
                 break;
@@ -462,12 +535,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         $title = get_string('calendar', 'calendar');
                 }
                 break;
-            case 'course':    // Any type of courses page.
-            case $this->page->pagetype == 'filter-manage':
-            case $this->page->pagetype == 'course-edit':
-            case $this->page->pagetype == 'course-completion':
-            case substr($this->page->pagetype, 0, 6) == 'grade-':
-            case substr($this->page->pagetype, 0, 6) == 'enrol-':
+            case 'course': // The course page: the course name.
                 $course = $this->page->course;
                 $coursecontext = context_course::instance($course->id);
                 $title = format_string($course->fullname, false, ['context' => $coursecontext]);
@@ -598,8 +666,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
                     case 'admin-setting-themesettinggcweb': // This Theme's settings.
                         $title = get_string('themesettingsname', 'admin', get_string('pluginname', 'theme_gcweb'));
                         break;
-                    case 'admin-user': // Browser list of users.
-                        $title = get_string('userlist', 'admin');
+                    case 'admin-search': // Site administration.
+                        $title = get_string('administrationsite');
                         break;
                     case 'admin-user-editadvanced': // Add a new user.
                         $title = get_string('addnewuser');
@@ -607,29 +675,20 @@ class core_renderer extends \theme_boost\output\core_renderer {
                     case 'backup-restorefile': // Restore a course.
                         $title = get_string('restorecourse', 'backup');
                         break;
+                    case 'backup-backup': // Course backup. Its title is only the course name.
+                        $title = get_string('backup');
+                        break;
+                    case 'course-completion': // Course completion settings. Its title is only the course name.
+                        $title = get_string('coursecompletion', 'completion');
+                        break;
                     case 'course-bulkcompletion': // Course completion.
                         $title = get_string('coursecompletion', 'completion') . " ($title)";
                         break;
-                    case 'admin-roles-usersroles': // Role Assignments.
-                    case 'admin-roles-permissions': // Permissions.
-                    case 'admin-roles-check': // Role Check.
-                    case 'backup-backup': // Course backup.
-                    case 'admin-tool-lp-editplan': // Add/Edit Learning plan.
-                    case 'report-participation-index': // Course Participation report.
-                    case 'question-edit': // Edit Questions.
-                    case 'question-category': // Edit categories.
-                    case 'question-import': // Import questions from file.
-                    case 'question-export': // Export questions to file.
-                    case 'course-reset': // Reset course.
-                        // These are fine as they are.
-                        break;
-                    default: // All others are site admin pages and will have the name of the site for now.
-                        global $SITE;
-                        $title = format_string($SITE->fullname, false);
                 }
                 break;
         }
 
+        $this->pageh1 = $this->plain_heading_text($title);
         return $title;
     }
 

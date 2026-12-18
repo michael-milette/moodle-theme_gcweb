@@ -267,6 +267,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * The home page heading now uses the Home page title setting, as the page
   title already did. Page headings, the course list and the date modified line
   also read less from the database.
+* Every page now has its own heading (H1). Site administration pages,
+  course pages such as the grader report, completion and backup, and
+  activities show the page or activity name instead of the site name, the
+  course name or the section name. A heading just below it that repeated the
+  same words is no longer shown, so screen reader users don't hear it twice.
 * The login page no longer has a hidden "Skip to create new account" link.
   The "Register" button is a Tab press or two after "Sign in".
 * The site favicon now shows on every page, including the maintenance page.
