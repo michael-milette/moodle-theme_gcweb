@@ -272,6 +272,12 @@ By using this theme, departments and agencies in the Government of Canada can fo
   activities show the page or activity name instead of the site name, the
   course name or the section name. A heading just below it that repeated the
   same words is no longer shown, so screen reader users don't hear it twice.
+* The icon on alerts shown inside a table (for example "No fields have been
+  defined" on the User profile fields page) now sits inside the alert instead
+  of on its border.
+* The icon on alerts that can be dismissed (for example "Changes saved" after
+  saving a settings page) now sits at the start of the message instead of on
+  the close button.
 * The login page no longer has a hidden "Skip to create new account" link.
   The "Register" button is a Tab press or two after "Sign in".
 * The site favicon now shows on every page, including the maintenance page.

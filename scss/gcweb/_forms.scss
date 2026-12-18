@@ -55,6 +55,48 @@
     border-left: 4px solid gcweb-color(alert-danger-border);
 }
 
+// WET makes room for the alert icon with a margin on the alert's first child. When the alert is a table row
+// (for example "No fields have been defined" in Site administration > Users > User profile fields), that child
+// is a cell, which can't have a margin, and the row can't have padding. Pad the cell instead.
+tr.alert > :first-child {
+    padding: $alert-padding-y $alert-padding-x $alert-padding-y calc(#{$alert-padding-x} + 1.2em);
+}
+
+// In a dismissible alert, the message is often plain text, so the close button is the first child and WET's icon
+// followed it to the right (for example "Changes saved" in Site administration). Draw the icon on the alert itself.
+.alert-dismissible {
+    padding-inline-start: calc(#{$alert-padding-x} + 1.2em);
+    > :first-child {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    > :first-child::before {
+        content: none;
+    }
+    &::before {
+        position: absolute;
+        top: $alert-padding-y;
+        inset-inline-start: $alert-padding-x;
+        font-family: "Glyphicons Halflings";
+    }
+    &.alert-success::before {
+        color: gcweb-color(alert-success-border);
+        content: "\e084";
+    }
+    &.alert-info::before {
+        color: gcweb-color(alert-info-border);
+        content: "\e086";
+    }
+    &.alert-warning::before {
+        color: gcweb-color(alert-warning-border);
+        content: "\e107";
+    }
+    &.alert-danger::before {
+        color: gcweb-color(alert-danger-border);
+        content: "\e101";
+    }
+}
+
 /* Fix for absolute positioning. */
 .pstn-lft-xs,
 .pstn-lft-sm,
