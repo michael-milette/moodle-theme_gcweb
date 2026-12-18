@@ -233,6 +233,17 @@ a.dimmed_text:visited,
     background-color: gcweb-color(badge-warning-bg) !important;
 }
 /*
+ * When a link's #hash points to a tab panel, course section or activity, WET makes it focusable
+ * (tabindex="-1") and moves the focus there. These containers aren't something people use with the
+ * keyboard, so don't draw a focus ring around the whole block.
+ */
+.tab-pane[tabindex="-1"]:focus,
+.course-section[tabindex="-1"]:focus,
+.activity[tabindex="-1"]:focus {
+    outline: 0;
+    box-shadow: none;
+}
+/*
  * Dark tables (for example the cache statistics in the performance information) use white text,
  * which can't be read on the pale backgrounds above. Use dark text in those cells.
  */

@@ -261,6 +261,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
   long item names wrap onto a second line, and the Canada flag stays visible.
 * Keyboard users now see a clear focus ring on dropdown menu links, such as
   the "⋮" edit menus. Mouse users see no change.
+* Opening a tab, course section or activity from a link (for example the
+  General tab in Site administration) no longer draws a focus ring around
+  it. The focus still moves there for keyboard and screen reader users.
 * The login page no longer has a hidden "Skip to create new account" link.
   The "Register" button is a Tab press or two after "Sign in".
 * The site favicon now shows on every page, including the maintenance page.
