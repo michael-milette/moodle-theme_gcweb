@@ -264,6 +264,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * Opening a tab, course section or activity from a link (for example the
   General tab in Site administration) no longer draws a focus ring around
   it. The focus still moves there for keyboard and screen reader users.
+* The home page heading now uses the Home page title setting, as the page
+  title already did. Page headings, the course list and the date modified line
+  also read less from the database.
 * The login page no longer has a hidden "Skip to create new account" link.
   The "Register" button is a Tab press or two after "Sign in".
 * The site favicon now shows on every page, including the maintenance page.

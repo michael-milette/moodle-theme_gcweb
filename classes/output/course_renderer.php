@@ -219,7 +219,7 @@ class course_renderer extends \core_course_renderer {
             return '';
         }
 
-        global $USER;
+        global $DB, $USER;
 
         // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
         // scss/gcweb/_cards.scss, scss/gcweb/_course-list-legacy.scss and classes/output/course_renderer.php.
@@ -275,8 +275,10 @@ class course_renderer extends \core_course_renderer {
         }
 
         $acourseids = array_keys($courses);
+        // Read all the full course records in one query rather than one per course.
+        $courserecords = $DB->get_records_list('course', 'id', $acourseids);
         foreach ($acourseids as $courseids) {
-            $course = get_course($courseids);
+            $course = $courserecords[$courseids] ?? get_course($courseids);
 
             $context = context_course::instance($course->id);
 

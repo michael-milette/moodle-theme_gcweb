@@ -408,7 +408,7 @@ class page_context {
      * @return string
      */
     protected function last_modified(): string {
-        global $CFG, $DB;
+        global $CFG;
 
         $course = $this->page->course;
         if (!empty($course->startdate)) {
@@ -417,7 +417,8 @@ class page_context {
         $cm = $this->page->cm;
         if ($cm) {
             if ($cm->modname == 'page') {
-                $timemodified = $DB->get_field('page', 'timemodified', ['id' => $cm->instance]);
+                // The page's view.php has already loaded the page record.
+                $timemodified = $this->page->activityrecord->timemodified ?? 0;
                 if ($timemodified) {
                     return date('Y-m-d', $timemodified);
                 }

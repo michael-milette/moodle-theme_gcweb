@@ -60,6 +60,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /** @var string|null Button content to use for the user menu while it is rendered. */
     protected ?string $usermenutrigger = null;
 
+    /** @var array Name suffixes from user_name_suffix(), by user ID, so each user is read at most once. */
+    protected array $usernamesuffixes = [];
+
     /**
      * Returns '' which removes the default Moodle behaviour. We will deal with the language menu in a different way.
      * @return string empty string
@@ -297,7 +300,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return Returns an alternate page title depending on the page.
      */
     public function pagetitle() {
-        global $DB;
         $title = '';
         if ($this->page->pagetype == 'site-index') { // Front page.
             if (empty($hometitle = get_config('theme_gcweb', 'hometitle'))) {
@@ -308,7 +310,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
         } else if ($this->page->pagelayout == 'coursecategory') {
             $id = optional_param('categoryid', 0, PARAM_INT);
             if ($id) { // Category specific.
-                $title = $DB->get_field('course_categories', 'name', array('id' => $id), MUST_EXIST);
+                $title = \core_course_category::get($id, MUST_EXIST, true)->name;
                 $title = get_string('coursecategory') . ' : ' . format_string($title, false);
             } else { // All courses / Categories.
                 $title = get_string('fulllistofcourses');
@@ -347,13 +349,35 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * " (First Last)" for the user that a profile-related page is about.
+     *
+     * The logged-in user's own pages use the record Moodle has already loaded. Other users are read once per request.
+     *
+     * @param int $userid The user's ID.
+     * @return string|null The suffix, or null if there is no such user.
+     */
+    protected function user_name_suffix(int $userid): ?string {
+        global $USER;
+
+        if (empty($userid)) {
+            return null;
+        }
+        if (!array_key_exists($userid, $this->usernamesuffixes)) {
+            $user = ($userid == $USER->id) ? $USER : \core_user::get_user($userid);
+            $this->usernamesuffixes[$userid] = ($user && empty($user->deleted))
+                ? ' (' . $user->firstname . ' ' . $user->lastname . ')' : null;
+        }
+        return $this->usernamesuffixes[$userid];
+    }
+
+    /**
      * @brief Better page headings.
      *
      * @param [string] $title Default title if not found in list of links.
      * @return Returns an alternate page heading (h1) depending on the page layout,type and mode.
      */
     public function pageheading($title) {
-        global $DB, $COURSE, $USER;
+        global $COURSE, $USER;
 
         $title = $this->title_without_site_name((string) $title);
         $mode = optional_param('mode', '', PARAM_ALPHA);
@@ -373,9 +397,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 }
                 break;
             case $this->page->pagetype == 'mod-forum-user': // Forum posts.
-                if ($user = $DB->get_record('user', array('id' => $userid, 'deleted' => 0))) {
-                    $profilefullname = ' (' . $user->firstname . ' ' . $user->lastname . ')';
-                }
+                $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                 switch ($mode) {
                     case 'discussions':
                         $title = get_string('myprofileotherdis', 'mod_forum') . $profilefullname;
@@ -398,9 +420,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
             case 'incourse':
                 switch ($this->page->pagetype) {
                     case 'notes-index': // Notes.
-                        if ($user = $DB->get_record('user', array('id' => $userid, 'deleted' => 0))) {
-                            $profilefullname = ' (' . $user->firstname . ' ' . $user->lastname . ')';
-                        }
+                        $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                         $title = get_string('notes', 'notes') . $profilefullname;
                         break;
                     case 'backup-import': // Course > Import.
@@ -409,9 +429,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 }
                 break;
             case 'standard':
-                if ($user = $DB->get_record('user', array('id' => $userid, 'deleted' => 0))) {
-                    $profilefullname = ' (' . $user->firstname . ' ' . $user->lastname . ')';
-                }
+                $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                 switch ($this->page->pagetype) {
                     case 'grade-report-overview-index': // Grades overview.
                         $title = get_string('gradesoverview', 'gradereport_overview') . $profilefullname;
@@ -457,14 +475,14 @@ class core_renderer extends \theme_boost\output\core_renderer {
             case 'coursecategory':
                 $id = optional_param('categoryid', 0, PARAM_INT);
                 if ($id) { // Category specific.
-                    $title = $DB->get_field('course_categories', 'name', array('id' => $id), MUST_EXIST);
+                    $title = \core_course_category::get($id, MUST_EXIST, true)->name;
                     $title = format_string($title, false);
                 } else { // All courses.
                     $title = get_string('fulllistofcourses');
                 }
                 break;
             case 'frontpage': // Home page.
-                if (empty($title = get_config('gcweb', 'hometitle'))) {
+                if (empty($title = get_config('theme_gcweb', 'hometitle'))) {
                     $title = get_string('home');
                 } else {
                     $title = format_string($title, false);
@@ -494,18 +512,14 @@ class core_renderer extends \theme_boost\output\core_renderer {
             case 'mypublic':
                 switch ($this->page->pagetype) {
                     case 'user-profile': // Account settings (Profile).
-                        if ($user = $DB->get_record('user', array('id' => $userid, 'deleted' => 0))) {
-                            $profilefullname = ' (' . $user->firstname . ' ' . $user->lastname . ')';
-                        }
+                        $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                         $title = get_string('publicprofile') . $profilefullname;
                         break;
 
                 }
                 break;
             case 'report':
-                if ($user = $DB->get_record('user', array('id' => $userid, 'deleted' => 0))) {
-                    $profilefullname = ' (' . $user->firstname . ' ' . $user->lastname . ')';
-                }
+                $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                 switch ($this->page->pagetype) {
                     case 'report-log-user': // Log Report.
                         switch ($mode) {
@@ -536,8 +550,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
             case 'admin':
                 if ($this->page->pagetype == 'login-change_password') {
                     $userid = $USER->id;
-                } else if ($user = $DB->get_record('user', array('id' => $userid, 'deleted' => 0))) {
-                    $profilefullname = ' (' . $user->firstname . ' ' . $user->lastname . ')';
+                } else {
+                    $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                 }
 
                 switch ($this->page->pagetype) {
