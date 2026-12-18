@@ -125,13 +125,6 @@
         width: calc(100cqw / max(1, min(round(up, 100cqw / var(--gcweb-card-max), 1), round(down, 100cqw / var(--gcweb-card-min), 1))));
     }
 }
-/* WET's Bootstrap 3 clearfix on .row would otherwise take up the first and last grid cells. */
-.gcweb-course-grid::before,
-.gcweb-course-grid::after,
-.card-grid[data-region="card-deck"]:not(.flex-nowrap)::before,
-.card-grid[data-region="card-deck"]:not(.flex-nowrap)::after {
-    content: none;
-}
 /* Course names on cards: one step above the summary text so the cards stay compact. */
 .gcweb-course-grid h3,
 .courses .card-columns h3 {

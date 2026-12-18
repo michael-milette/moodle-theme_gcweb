@@ -123,10 +123,6 @@ ul.app-list-account {
         /* CDTS widens this row by 30px for Bootstrap 3 gutters. Moodle's Bootstrap 5 gutters are smaller, so it would overflow. */
         width: auto;
     }
-    .app-bar .container > .row::before,
-    .app-bar .container > .row::after {
-        content: none;
-    }
     .app-bar .container > .row > section {
         flex: 1 1 auto;
         width: auto;

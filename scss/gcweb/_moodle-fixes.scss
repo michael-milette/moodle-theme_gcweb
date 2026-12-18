@@ -19,6 +19,14 @@
 // @copyright 2016-2026 TNG Consulting Inc.
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
+/* WET adds Bootstrap 3's clearfix (an empty table cell before and after) to every .row. Moodle's Bootstrap 5 rows are
+   flex boxes, which don't need it: the two empty cells become extra flex items that push columns out of place, for
+   example in rows that use justify-content-between, and take up grid cells. */
+.row::before,
+.row::after {
+    content: none;
+}
+
 /* Adjust position of move activity icon when editing a course. */
 body.editing li.activity > div,
 body.editing .path-course-view li-.activity > div {

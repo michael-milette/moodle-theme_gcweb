@@ -278,6 +278,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * The icon on alerts that can be dismissed (for example "Changes saved" after
   saving a settings page) now sits at the start of the message instead of on
   the close button.
+* Content laid out in rows of columns now lines up as in Boost. For example,
+  the category heading on the User profile fields page was pushed to the right.
 * The login page no longer has a hidden "Skip to create new account" link.
   The "Register" button is a Tab press or two after "Sign in".
 * The site favicon now shows on every page, including the maintenance page.
