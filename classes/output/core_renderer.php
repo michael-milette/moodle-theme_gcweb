@@ -356,6 +356,33 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The "Services and support" link, for site administrators only, as in core.
+     *
+     * The address comes from the theme's "Services and support link" setting instead of Moodle's.
+     * An empty setting removes the link.
+     *
+     * @return string
+     */
+    public function services_support_link(): string {
+        global $CFG;
+
+        $url = trim((string) get_config('theme_gcweb', 'servicesandsupporturl'));
+        if (
+            $url === '' ||
+            during_initial_install() ||
+            (isset($CFG->showservicesandsupportcontent) && $CFG->showservicesandsupportcontent == false) ||
+            !is_siteadmin()
+        ) {
+            return '';
+        }
+
+        $content = $this->pix_icon('t/life-ring', '', 'moodle', ['class' => 'fa fa-life-ring']) .
+            get_string('moodleservicesandsupport') .
+            $this->pix_icon('i/externallink', get_string('opensinnewwindow'), 'moodle', ['class' => 'ms-1']);
+        return html_writer::link(new moodle_url($url), $content, ['target' => '_blank']);
+    }
+
+    /**
      * @brief Better page titles.
      *
      * @return Returns an alternate page title depending on the page.

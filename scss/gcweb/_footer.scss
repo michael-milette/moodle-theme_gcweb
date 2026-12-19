@@ -56,9 +56,15 @@
 #wb-info a {
     font-size: 1em;
 }
-/* A link inside a sentence needs more than colour to stand out from the text around it (WCAG 1.4.1). */
-#wb-info .poweredby a {
+/* A link inside a sentence needs more than colour to stand out from the text around it (WCAG 1.4.1),
+   for example "Log out" in "You are logged in as ... (Log out)". */
+#wb-info .poweredby a,
+#wb-info .logininfo a {
     text-decoration: underline;
+}
+/* Leave out the dark band when the footer settings leave nothing in it. Browsers without :has() still show it. */
+#wb-info .landscape:not(:has(nav > :not(:empty))) {
+    display: none;
 }
 #wb-info {
     margin-top: 1.25rem;

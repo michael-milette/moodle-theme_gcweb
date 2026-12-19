@@ -347,6 +347,21 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Notifications. When they are turned on in Site
   administration > Development > Debugging, the performance info, page info
   and validator links show in a dark band at the bottom of the page.
+* New Footer tab settings for these links:
+  * "Services and support link": the address of the "Services and support"
+    link. Leave it empty to remove the link. **On upgrade, it is set to the
+    theme maintainer's contact page, https://www.tngconsulting.ca/contact.**
+    Change it to your own support page if you have one. It replaces Moodle's
+    own "Services and support link" setting.
+  * "Contact site support link": turn it off to remove the link.
+  * The "Moodle Logo" setting is now called "Moodle branding". It also shows
+    or hides "Powered by Moodle" on every page, not just the Moodle logo on
+    the site home page. The "Home link" setting no longer affects the site
+    home page.
+* The "Log out" link in "You are logged in as ... (Log out)" in the footer is
+  underlined, so it stands out from the text around it.
+* When the footer settings leave nothing to show, the dark blue band at the
+  top of the footer is left out.
 * New settings: "Alternate logo (English)" and "Alternate logo (French)"
   (Header tab) replace the Government of Canada signature at the top left of
   the page. English pages use the English logo. French pages use the French

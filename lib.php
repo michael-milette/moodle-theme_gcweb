@@ -172,11 +172,6 @@ function theme_gcweb_get_extra_scss($theme) {
         $customcss .= '#guestlogin,';
     }
 
-    // Show or hide the Moodle logo on the Font Page.
-    if (empty($theme->settings->footershowmoodlelogo)) {
-        $customcss .= '#page-site-index .sitelink,';
-    }
-
     // If there is something to hide, hide it.
     if (!empty($customcss)) {
         $customcss .= ' displaynone {display: none;}';

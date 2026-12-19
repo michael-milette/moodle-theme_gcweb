@@ -476,4 +476,23 @@ final class core_renderer_test extends \advanced_testcase {
         $this->assertSame('', $OUTPUT->heading(' debugging '));
         $this->assertStringContainsString('Debugging', $OUTPUT->heading('Debugging'));
     }
+
+    /**
+     * The "Services and support" link uses the theme setting, is removed when it is empty and is for site admins only.
+     */
+    public function test_services_support_link(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $output = $this->breadcrumb_page('/my/', [], 'my-index');
+
+        set_config('servicesandsupporturl', 'https://example.com/help', 'theme_gcweb');
+        $this->assertStringContainsString('href="https://example.com/help"', $output->services_support_link());
+
+        set_config('servicesandsupporturl', '', 'theme_gcweb');
+        $this->assertSame('', $output->services_support_link());
+
+        set_config('servicesandsupporturl', 'https://example.com/help', 'theme_gcweb');
+        $this->setUser($this->getDataGenerator()->create_user());
+        $this->assertSame('', $output->services_support_link());
+    }
 }

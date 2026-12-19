@@ -37,18 +37,20 @@
                     {{# output.services_support_link }}
                         <div class="footer-support-link">{{{ output.services_support_link }}}</div>
                     {{/ output.services_support_link }}
-                    {{# output.supportemail }}
-                        <div class="footer-support-link">{{{ output.supportemail }}}</div>
-                    {{/ output.supportemail }}
-                    {{# showhomelink }}
-                        {{{ output.home_link }}}
-                    {{/ showhomelink }}
+                    {{# showsupportlink }}
+                        {{# output.supportemail }}
+                            <div class="footer-support-link">{{{ output.supportemail }}}</div>
+                        {{/ output.supportemail }}
+                    {{/ showsupportlink }}
+                    {{{ homelink }}}
                     {{# showlogininfo }}
                         {{{ output.login_info }}}
                     {{/ showlogininfo }}
                     {{{ output.standard_footer_html }}}
                     <div class="tool_usertours-resettourcontainer"></div>
-                    <div class="poweredby">{{# str }} poweredbymoodle, core {{/ str }}</div>
+                    {{# showmoodlebranding }}
+                        <div class="poweredby">{{# str }} poweredbymoodle, core {{/ str }}</div>
+                    {{/ showmoodlebranding }}
                 </nav>
             </div>
             <div class="brand">

@@ -163,7 +163,9 @@ class page_context {
             'problembuttonurl' => $this->problem_button_url(),
             'showsharebutton' => !empty($this->config->showshare),
             'showmoodledocs' => !empty($this->config->footershowmoodledocs),
-            'showhomelink' => !empty($this->config->footershowhomelink),
+            'homelink' => $this->home_link(),
+            'showsupportlink' => !empty($this->config->footershowsupportlink),
+            'showmoodlebranding' => !empty($this->config->footershowmoodlelogo),
             'showlogininfo' => !empty($this->config->footershowlogininfo),
             'footnote' => format_text($this->config->footnote ?? '', FORMAT_HTML, ['noclean' => true, 'context' => $context]),
             'footertext' => format_text($this->config->footertext ?? '', FORMAT_HTML, ['noclean' => true, 'context' => $context]),
@@ -528,6 +530,17 @@ class page_context {
     protected function problem_button_url(): string {
         $url = format_string($this->config->problembuttonurl ?? '');
         return $url === '' ? '' : (new moodle_url($url))->out(false);
+    }
+
+    /**
+     * Link at the bottom of the footer: the Moodle logo on the site home page (Moodle branding setting),
+     * or a link to the site home page or the course elsewhere (Home link setting).
+     *
+     * @return string HTML, or an empty string.
+     */
+    protected function home_link(): string {
+        $setting = $this->page->pagetype === 'site-index' ? 'footershowmoodlelogo' : 'footershowhomelink';
+        return empty($this->config->$setting) ? '' : $this->output->home_link();
     }
 
     /**

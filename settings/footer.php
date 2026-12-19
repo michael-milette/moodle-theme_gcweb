@@ -65,7 +65,7 @@ $page->add($setting);
 // $setting->set_updatedcallback('theme_reset_all_caches');
 // $page->add($setting);
 
-// Show Moodle Logo.
+// Show Moodle branding: "Powered by Moodle" and the Moodle logo on the site home page.
 $name = $themename . '/footershowmoodlelogo';
 $title = get_string('footershowmoodlelogo', $themename);
 $description = get_string('footershowmoodlelogo_desc', $themename);
@@ -98,6 +98,24 @@ $title = get_string('footershowlogininfo', $themename);
 $description = get_string('footershowlogininfo_desc', $themename);
 $default = 1;
 $setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
+// Show the "Contact site support" link.
+$name = $themename . '/footershowsupportlink';
+$title = get_string('footershowsupportlink', $themename);
+$description = get_string('footershowsupportlink_desc', $themename);
+$default = 1;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
+// Address of the "Services and support" link. Empty removes the link.
+$name = $themename . '/servicesandsupporturl';
+$title = get_string('servicesandsupporturl', $themename);
+$description = get_string('servicesandsupporturl_desc', $themename);
+$default = 'https://www.tngconsulting.ca/contact';
+$setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_URL);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
