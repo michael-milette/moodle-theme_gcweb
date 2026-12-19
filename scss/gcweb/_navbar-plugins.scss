@@ -83,7 +83,7 @@
     white-space: nowrap;
 }
 /* Below 1200px, the Edit mode switch and the account buttons show only their icons to leave room for the site name.
-   Their text stays available to screen readers, and the buttons have a tooltip. Boost does the same for the switch. */
+   Their text stays available to screen readers, and they show a tooltip on mouse hover. */
 @media (max-width: 1199.98px) {
     .app-bar .gcweb-editswitch .mds-switch-label,
     .app-bar .app-list-account .gcweb-btn-text {

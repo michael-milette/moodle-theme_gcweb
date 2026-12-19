@@ -79,7 +79,7 @@
                         <ul class="YAK app-list-account list-unstyled">
                             {{! Plugin icons show on all screen sizes. The other items have copies in the mobile bar below. }}
                             {{#output.edit_switch}}
-                            <li class="nav-item gcweb-editswitch">{{{ . }}}</li>
+                            <li class="nav-item gcweb-editswitch" title="{{#str}} editmode, core {{/str}}">{{{ . }}}</li>
                             {{/output.edit_switch}}
                             <li class="nav-item navbar-plugin-output">{{{ output.navbar_plugin_output }}}</li>
                             {{#showaccountsettings}}{{! usermenu }}

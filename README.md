@@ -136,7 +136,7 @@ By using this theme, departments and agencies in the Government of Canada can fo
   screens (below 1200 pixels wide) the user menu shows only the user's picture,
   and the "Edit mode" switch and the "Account settings" and "Sign out" buttons
   show only their icons, to leave room for the site name. Screen readers still
-  announce their names, and the buttons show a tooltip.
+  announce their names, and they show a tooltip on mouse hover.
 * Application bar plugin icons are white and appear side by side.
 * Application bar plugin icons (notifications, messages and others) now also
   appear on phones.
