@@ -427,6 +427,17 @@ Then **mark the language** of the text so screen readers pronounce it correctly.
 
 To use Moodle's own interface in one of these languages, see [Language packs](https://docs.moodle.org/en/Language_packs) in the Moodle documentation to find out which packs are available and how complete they are.
 
+### How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?
+
+That panel is Moodle's **reactive debug panel**, a tool for developers. Moodle adds it to the page footer, next to the "Purge all caches" link, when both of these are true:
+
+* **Debug messages** is set to **DEVELOPER** (or the user's ID is listed in `$CFG->debugusers` in Moodle's `config.php` file), and
+* the user is a site administrator.
+
+Other users never see it. **Display debug messages** does not affect it.
+
+To remove it, go to **Site administration > Development > Debugging** and set **Debug messages** to **NONE** (recommended on production sites) or **NORMAL**. If the setting can't be changed, it is set in Moodle's `config.php` file (`$CFG->debug`). Ask the server administrator to remove or change it, and to remove `$CFG->debugusers` if it is there.
+
 ## Limitations
 
 * The theme has limited support for WET-BOEW widgets. To see the current state of WET-BOEW widget compatibility, download and install the [WET-BOEW-GCWeb widgets](https://github.com/michael-milette/wet-boew-moodle-widgets) course in your instance of Moodle LMS configured with a GCWeb theme.
