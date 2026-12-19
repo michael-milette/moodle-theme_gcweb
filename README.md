@@ -460,6 +460,14 @@ Other users never see it. **Display debug messages** does not affect it.
 
 To remove it, go to **Site administration > Development > Debugging** and set **Debug messages** to **NONE** (recommended on production sites) or **NORMAL**. If the setting can't be changed, it is set in Moodle's `config.php` file (`$CFG->debug`). Ask the server administrator to remove or change it, and to remove `$CFG->debugusers` if it is there.
 
+### How do I remove the "Data retention summary" link from the footer?
+
+Moodle adds this link, not the theme. Go to **Site administration > Users > Privacy and policies > Privacy settings** and turn off **Show data retention summary**. This also removes the link from user profiles. Turn it off only if your organisation publishes its data retention information somewhere else, for example in its privacy notice.
+
+### How do I remove the "Get the mobile app" link from the footer?
+
+Moodle adds this link, not the theme. It appears when the site allows the Moodle app. Go to **Site administration > Mobile app > Mobile appearance** and empty the **App download page** field, then save. The link also disappears from user profiles. To point it to your own instructions page instead, enter that page's address. Moodle also hides the link when **Enable web services for mobile devices** (**Site administration > General > Advanced features**) is off, but that stops the Moodle app from working with the site.
+
 ## Limitations
 
 * The theme has limited support for WET-BOEW widgets. To see the current state of WET-BOEW widget compatibility, download and install the [WET-BOEW-GCWeb widgets](https://github.com/michael-milette/wet-boew-moodle-widgets) course in your instance of Moodle LMS configured with a GCWeb theme.
