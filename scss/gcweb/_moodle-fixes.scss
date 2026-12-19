@@ -27,6 +27,18 @@
     content: none;
 }
 
+/* GCWeb gives headings a top margin (32px on h3); Bootstrap 5 doesn't. Moodle centres its collapse/expand chevron
+   with the heading next to it (form sections, course sections, collapsible sections), so the margin pushed the
+   heading text below the chevron. */
+.icons-collapse-expand + h2,
+.icons-collapse-expand + h3,
+.icons-collapse-expand + h4,
+.icons-collapse-expand + h5,
+.icons-collapse-expand + h6,
+.ftoggler > h3 {
+    margin-top: 0;
+}
+
 /* Adjust position of move activity icon when editing a course. */
 body.editing li.activity > div,
 body.editing .path-course-view li-.activity > div {

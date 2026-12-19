@@ -280,6 +280,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   the close button.
 * Content laid out in rows of columns now lines up as in Boost. For example,
   the category heading on the User profile fields page was pushed to the right.
+* Headings of sections that can be collapsed (for example on the Edit profile
+  page and the course page) now line up with their expand/collapse button.
 * The "Experimental" site type indicator is now a yellow top border
   (#FFE601) instead of a black one.
 * The login page no longer has a hidden "Skip to create new account" link.
