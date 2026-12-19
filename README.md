@@ -248,6 +248,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   colours instead of Boost's: GCWeb blue for primary, and the WET success,
   info, warning and danger colours. Administrators can still change them in
   "Raw initial SCSS", for example `$primary: #26374a;`.
+* Links are now the WET and Canada.ca link blue (`#284162`) instead of the
+  dark grey-green (`#284142`) the theme used before.
+* Text and media areas (labels) no longer show their text in bold. WET's
+  "label" badge style was being applied to them.
 * Participants and other pages with first name / last name letter filters: the
   rows of letters no longer have a large gap between them.
 * Browsers now load the theme's latest styles after an upgrade or a cache purge,
@@ -261,7 +265,7 @@ By using this theme, departments and agencies in the Government of Canada can fo
   * The GCWeb colours and sizes are SCSS variables named `$gcweb-...` (see
     `scss/gcweb/_variables.scss`). To change one, set it in the "Raw initial
     SCSS" setting on the Advanced tab. For example:
-    `$gcweb-link-color: #284162;`
+    `$gcweb-link-color: #1d4f7a;`
   * CSS in the "Raw SCSS" setting now comes after the theme's own styles, so
     it can override them without `!important`.
   * Moodle now flips the theme's styles for right-to-left languages, and the
