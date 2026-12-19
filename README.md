@@ -252,6 +252,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   dark grey-green (`#284142`) the theme used before.
 * Text and media areas (labels) no longer show their text in bold. WET's
   "label" badge style was being applied to them.
+* "Expand all" and "Collapse all" on course pages work again. The course
+  index was placed where Moodle looks for the course sections, so Moodle
+  opened and closed the course index sections instead.
+* The focus outline on light buttons uses the same blue as links (`#284162`).
 * Participants and other pages with first name / last name letter filters: the
   rows of letters no longer have a large gap between them.
 * Browsers now load the theme's latest styles after an upgrade or a cache purge,
