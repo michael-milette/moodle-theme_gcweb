@@ -251,7 +251,7 @@
 }
 
 @media (min-width: 992px) {
-    #page:not(.show-drawer-left) #gcweb-courseindex {
+    #gcweb-courseindex:has(+ #page:not(.show-drawer-left)) {
         display: none;
     }
     /* Always in place on large screens: override Boost's slide-in and hide behaviour. Same width as Boost's drawer. */

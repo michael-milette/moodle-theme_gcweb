@@ -27,6 +27,29 @@
 
     <div id="page-wrapper">
         <main role="main" property="mainContentOfPage" class="container">
+            {{! The course index must be outside #page: course formats look for sections anywhere inside #page,
+                and the course index has its own copy of each section. It is fixed to the window, so it takes no room here. }}
+            {{#courseindex}}
+            <div id="gcweb-courseindex" class="d-print-none">
+                {{< theme_boost/drawer }}
+                    {{$id}}theme_boost-drawers-courseindex{{/id}}
+                    {{$drawerheading}}{{> theme_boost/courseindexdrawerheading }}{{/drawerheading}}
+                    {{$drawercontrols}}{{> theme_boost/courseindexdrawercontrols }}{{/drawercontrols}}
+                    {{$drawerclasses}}drawer drawer-left{{#courseindexopen}} show{{/courseindexopen}}{{/drawerclasses}}
+                    {{$drawercontent}}
+                        {{{ courseindex }}}
+                    {{/drawercontent}}
+                    {{$drawerpreferencename}}drawer-open-index{{/drawerpreferencename}}
+                    {{$drawerstate}}show-drawer-left{{/drawerstate}}
+                    {{$tooltipplacement}}right{{/tooltipplacement}}
+                    {{$closebuttontext}}{{#str}}closecourseindex, core{{/str}}{{/closebuttontext}}
+                    {{$closebuttonicon}}
+                        <span class="dir-rtl-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
+                        <span class="dir-ltr-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
+                    {{/closebuttonicon}}
+                {{/ theme_boost/drawer }}
+            </div>
+            {{/courseindex}}
 
             <div id="page" class="container-fluid{{#courseindexopen}} show-drawer-left{{/courseindexopen}}{{#blockdraweropen}} show-drawer-right{{/blockdraweropen}}">
                 {{! Extra buttons }}
@@ -73,27 +96,6 @@
                         {{{ contentpreblocks }}}
                     </div>
                     {{/contentpreblocks}}
-                    {{#courseindex}}
-                    <div id="gcweb-courseindex" class="d-print-none">
-                        {{< theme_boost/drawer }}
-                            {{$id}}theme_boost-drawers-courseindex{{/id}}
-                            {{$drawerheading}}{{> theme_boost/courseindexdrawerheading }}{{/drawerheading}}
-                            {{$drawercontrols}}{{> theme_boost/courseindexdrawercontrols }}{{/drawercontrols}}
-                            {{$drawerclasses}}drawer drawer-left{{#courseindexopen}} show{{/courseindexopen}}{{/drawerclasses}}
-                            {{$drawercontent}}
-                                {{{ courseindex }}}
-                            {{/drawercontent}}
-                            {{$drawerpreferencename}}drawer-open-index{{/drawerpreferencename}}
-                            {{$drawerstate}}show-drawer-left{{/drawerstate}}
-                            {{$tooltipplacement}}right{{/tooltipplacement}}
-                            {{$closebuttontext}}{{#str}}closecourseindex, core{{/str}}{{/closebuttontext}}
-                            {{$closebuttonicon}}
-                                <span class="dir-rtl-hide">{{#pix}} e/sidebar_left, core {{/pix}}</span>
-                                <span class="dir-ltr-hide">{{#pix}} e/sidebar_right, core {{/pix}}</span>
-                            {{/closebuttonicon}}
-                        {{/ theme_boost/drawer }}
-                    </div>
-                    {{/courseindex}}
                     <div id="region-main-box" class="col">
                         {{#hasregionmainsettingsmenu}}
                         <div id="region-main-settings-menu" class="d-print-none">
