@@ -27,3 +27,23 @@ $gcweb-font-family-headings: Lato, "Noto Sans", "Noto Sans Canadian Aboriginal",
 // Bootstrap uses these for body text, form fields, buttons, tooltips and popovers, and for headings.
 $font-family-sans-serif: $gcweb-font-family-base !default;
 $headings-font-family: $gcweb-font-family-headings !default;
+
+// GCWeb colours (scss/gcweb/_variables.scss). Imported here so Bootstrap and Moodle's styles can use them.
+@import "variables";
+
+// Bootstrap's theme colours, so core Moodle components (form controls, pagination, progress bars, nav pills,
+// active list items, validation messages and so on) use GCWeb colours. Each one is !default, so it can be
+// overridden in "Raw initial SCSS" like the $gcweb-* variables it uses.
+// Text in these colours on a white background has at least 4.5:1 contrast, except warning, which Bootstrap only
+// uses as a background with dark text. $secondary keeps Boost's grey: WET's pale button grey would make
+// .text-secondary unreadable.
+$primary: $gcweb-primary !default;
+$success: $gcweb-alert-success-border !default;
+$info: $gcweb-info-color !default;
+$warning: $gcweb-alert-warning-border !default;
+$danger: $gcweb-alert-danger-border !default;
+
+// Links, as in WET. The page text and background stay Boost's ($body-color, $body-bg): Moodle uses $body-bg for
+// the light grey panels behind the course navigation and the content, which WET's white page shows around.
+$link-color: $gcweb-link-color !default;
+$link-hover-color: $gcweb-link-hover-color !default;

@@ -242,6 +242,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
   security checks) and red "danger" badges (for example "Locked" in forums and
   "Error" in the security checks) now have solid colours, so their white text
   is readable at WCAG AA contrast.
+* Moodle's own components (form controls, pagination, progress bars, nav pills,
+  selected list items, validation messages, links and so on) now use the GCWeb
+  colours instead of Boost's: GCWeb blue for primary, and the WET success,
+  info, warning and danger colours. Administrators can still change them in
+  "Raw initial SCSS", for example `$primary: #26374a;`.
 * Participants and other pages with first name / last name letter filters: the
   rows of letters no longer have a large gap between them.
 * Browsers now load the theme's latest styles after an upgrade or a cache purge,

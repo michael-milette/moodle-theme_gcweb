@@ -23,7 +23,7 @@
 // @copyright 2016-2026 TNG Consulting Inc.
 // @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
-@import "gcweb/variables";
+// The colour variables (gcweb/variables) are imported by gcweb/pre, before Bootstrap.
 @import "gcweb/functions";
 @import "gcweb/custom-properties";
 @import "gcweb/fonts";
