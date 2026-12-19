@@ -101,6 +101,21 @@ fieldset {
     font-size: 0.9375rem;
 }
 
+/*
+ * Initials bar (first and last name letters on Participants and reports): WET's 23px pagination margins put a
+ * wide gap above and below each row of letters. Keep the rows together and space the bars instead.
+ */
+.initialbargroups .pagination {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.initialbargroups .page-link {
+    margin-bottom: 0;
+}
+.initialbar {
+    margin-bottom: 0.75rem;
+}
+
 /* Fix for forum topics list. */
 .media-body {
     width: 100%;

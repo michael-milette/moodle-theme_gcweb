@@ -228,6 +228,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   participant. The "Active" status is now dark green (#357A32) with white text
   and the "Suspended" status is amber (#F0AD4E) with dark text, both readable
   at WCAG AA contrast.
+* Participants and other pages with first name / last name letter filters: the
+  rows of letters no longer have a large gap between them.
 * Browsers now load the theme's latest styles after an upgrade or a cache purge,
   instead of keeping an old copy.
 * The theme's styles are now SCSS files (in the `scss` folder) that Moodle
