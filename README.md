@@ -27,7 +27,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * Supports Multi-language sites.
 * Highly configurable theme settings (over 85 theme settings).
 * Configurable course listings (thousands of potential variations).
-* Hide local login (useful for sites integrated with OAuth2 or SAML SSO).
+* Show a hidden manual login form with `?local=1` (useful for sites
+  integrated with OAuth2 or SAML SSO).
 * Display only the desired user profile fields and hide the rest.
 * Configurable page header and footer.
 * Display alert/notification messages site-wide in 4 different styles.
@@ -103,11 +104,12 @@ By using this theme, departments and agencies in the Government of Canada can fo
   main content area added a second one inside the page's main element.
   Developers: in the GCWeb layout, the main content area is
   `[data-region="gcweb-main-content"]`, not `[role="main"]`.
-* The theme's "Hide local login" setting works again. It hides the username
-  and password form, the same way as Moodle's "Display manual login form"
-  setting.
-* If the login form is hidden by "Hide local login" or "Display manual login
-  form", add `?local=1` to the login page address to show it, for example
+* The theme's "Hide local login" setting was removed. Use Moodle's own
+  "Display manual login form" setting instead (Site administration > Login >
+  Login settings). On upgrade, sites that had "Hide local login" on get
+  "Display manual login form" turned off, so the login page looks the same as
+  before.
+* If the login form is hidden by "Display manual login form", add `?local=1` to the login page address to show it, for example
   `https://example.com/login/index.php?local=1`. This lets administrators
   with manual accounts log in even without command line access. It lasts until
   the browser session ends; `?local=0` hides the form again. Hiding the form
@@ -168,8 +170,7 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Course lists, Profile, Header, Alerts, Footer, Sign in, Style guide and
   About. The new Frontpage tab holds the Home page settings (title, heading,
   links to pages, hidden activities and Home page navigation). The new Sign in
-  tab holds "Hide local login", "Confirm sign out" and "Alternate sign-out
-  URL".
+  tab holds "Confirm sign out" and "Alternate sign-out URL".
   "Add site name to title" moved to the Header tab. Saved values are kept.
 * New "Unneeded blocks" setting (General tab), like in Moodle's Boost theme.
   Blocks listed there can't be added to pages. Default: navigation, settings

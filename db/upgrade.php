@@ -72,5 +72,16 @@ function xmldb_theme_gcweb_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121700, 'theme', 'gcweb');
     }
 
+    if ($oldversion < 2026121902) {
+        // Hide local login: Moodle's own "Display manual login form" setting does the same thing. Turn that off
+        // when the theme setting was on, so the login page doesn't change.
+        if (!empty(get_config('theme_gcweb', 'hidelocallogin'))) {
+            set_config('showloginform', 0);
+        }
+        unset_config('hidelocallogin', 'theme_gcweb');
+
+        upgrade_plugin_savepoint(true, 2026121902, 'theme', 'gcweb');
+    }
+
     return true;
 }

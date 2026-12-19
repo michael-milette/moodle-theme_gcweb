@@ -353,25 +353,12 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
-     * The theme's "Hide local login" setting hides the username and password form.
-     */
-    public function test_login_form_hidden_by_hidelocallogin(): void {
-        $this->resetAfterTest();
-        set_config('hidelocallogin', 1, 'theme_gcweb');
-
-        $html = $this->render_login_form();
-
-        $this->assertStringNotContainsString('id="directlogin"', $html);
-        $this->assertStringNotContainsString('forgot_password.php', $html);
-    }
-
-    /**
      * ?local=1 shows the hidden login form, and keeps showing it in the session until ?local=0.
      */
     public function test_login_form_shown_by_local_param(): void {
         $this->resetAfterTest();
-        set_config('hidelocallogin', 1, 'theme_gcweb');
         set_config('showloginform', 0);
+        $this->assertStringNotContainsString('id="directlogin"', $this->render_login_form());
 
         $_GET['local'] = '1';
         $this->assertStringContainsString('id="directlogin"', $this->render_login_form());

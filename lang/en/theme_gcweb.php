@@ -284,8 +284,6 @@ $string['footertextdesc'] = 'Add optional content into the footer section of you
 // Login tab.
 //
 $string['tablogin'] = 'Sign in';
-$string['hidelocallogin'] = 'Hide local login';
-$string['hidelocallogin_desc'] = 'Hide the local login on the sign-in page. NOTE: Only enable this if all users are using an external authentication service such as Oauth2 or SAML or you have an alternate method of logging in. To show the form anyway, add ?local=1 to the login page address.';
 $string['confirmlogout'] = 'Confirm sign out';
 $string['confirmlogout_desc'] = 'Ask users to confirm before they sign out.';
 $string['alternatelogouturl'] = 'Alternate sign-out URL';

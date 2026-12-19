@@ -43,7 +43,7 @@ final class settings_test extends \advanced_testcase {
         $this->setAdminUser();
 
         set_config('showprofileemaildisplay', 0, 'theme_gcweb');
-        set_config('hidelocallogin', 1, 'theme_gcweb');
+        set_config('confirmlogout', 1, 'theme_gcweb');
         set_config('alert1type', 'danger', 'theme_gcweb');
         set_config('scss', '.legacy { color: red; }', 'theme_gcweb');
         unset_config('showprofilecity', 'theme_gcweb');
@@ -53,7 +53,7 @@ final class settings_test extends \advanced_testcase {
         \admin_get_root(true, true);
 
         $this->assertEquals(0, get_config('theme_gcweb', 'showprofileemaildisplay'));
-        $this->assertEquals(1, get_config('theme_gcweb', 'hidelocallogin'));
+        $this->assertEquals(1, get_config('theme_gcweb', 'confirmlogout'));
         $this->assertSame('danger', get_config('theme_gcweb', 'alert1type'));
         $this->assertSame('.legacy { color: red; }', get_config('theme_gcweb', 'scss'));
         $this->assertSame('1', get_config('theme_gcweb', 'showprofilecity'));

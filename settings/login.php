@@ -29,19 +29,9 @@ $page = new admin_settingpage($themename . '_login', get_string('tablogin', $the
 
 // Initialize missing settings with defaults, or reset all settings when requested.
 if (empty(get_config($themename, 'init')) || $resettheme) {
-    $setdefault('hidelocallogin', 0); // No.
     $setdefault('confirmlogout', 0); // No.
     $setdefault('alternatelogouturl', ''); // None.
 }
-
-// Hide local login form on login page.
-$name = $themename . '/hidelocallogin';
-$title = get_string('hidelocallogin', $themename);
-$description = get_string('hidelocallogin_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
 
 // Enable logout confirmation screen.
 $name = $themename . '/confirmlogout';
