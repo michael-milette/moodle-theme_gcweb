@@ -266,6 +266,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   breadcrumb" (site name, "Home" or nothing) and "Current page in
   breadcrumbs". To keep the Moodle 3.x look, choose "Home" and turn on
   "Current page in breadcrumbs".
+* Breadcrumbs use the chevron separator and slightly smaller text of the GC
+  Design System, and wrap onto more lines on small screens instead of being
+  cut off. The chevron follows the text colour and stays visible in Windows
+  high contrast mode.
 * Page headings no longer end with " | " and the site name. Moodle adds the
   site name to every page title, and some pages use their title as the
   heading (for example Dashboard, My courses and Messages).

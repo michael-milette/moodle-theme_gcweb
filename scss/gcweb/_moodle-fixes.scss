@@ -384,35 +384,58 @@ a[rel~='external']:after {
 
 /* Line up the text of the first main menu item and the first breadcrumb with the page content.
    The menu subtracts the first item's 16px padding and 1px border.
-   The breadcrumbs subtract the row's -7.5px gutter, the list's 15px padding and the link's 2px margin. */
+   The breadcrumbs subtract the row's -7.5px gutter, the list's 15px padding, the item's 2px padding
+   and the link's 2px margin. */
 .wb-menu .menu {
     margin-left: calc(var(--gcweb-page-inset) - 17px);
 }
 ol.breadcrumb {
-    margin-left: calc(var(--gcweb-page-inset) - 9.5px);
+    margin-left: calc(var(--gcweb-page-inset) - 11.5px);
 }
-.breadcrumb {
+/* Breadcrumbs look like the GC Design System: a chevron between items, which wrap onto more lines on small screens.
+   Boost keeps them on one line and shrinks them, which cut the text off. */
+#wb-bc .breadcrumb {
+    flex-wrap: wrap;
     padding: 8px 15px 0 15px;
+    font-size: 15px;
 }
-/* Even out spacing around separators. */
-.breadcrumb-item + .breadcrumb-item {
+#wb-bc .breadcrumb > li {
+    display: inline-block;
+    padding: 7px 2px;
+}
+/* The chevron sits on the text baseline and is as tall as a capital letter. It takes the text colour.
+   It replaces WET's small, raised Glyphicons character. */
+#wb-bc .breadcrumb > li + li:before {
+    content: "";
+    display: inline-block;
+    float: none;
+    position: static;
+    width: .43em;
+    height: .75em;
+    margin: 0 6px 0 0;
     padding: 0;
+    font-size: inherit;
+    vertical-align: baseline;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1 1l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+[dir=rtl] #wb-bc .breadcrumb > li + li:before {
+    margin: 0 0 0 6px;
+    transform: scaleX(-1);
+}
+/* High contrast mode removes background colours, which would hide the chevron. */
+@media (forced-colors: active) {
+    #wb-bc .breadcrumb > li + li:before {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
 }
 #wb-bc a {
-    padding: 0;
+    padding: 5px 0;
 }
-.breadcrumb > li + li:before {
-    padding: 0 0.9375rem !important;
-}
-.breadcrumb > li + li:last-child:before {
-    padding-right: 0.75rem !important;
-}
-/* Fix focus outline. Also for items from the "Pre-breadcrumbs" setting, which have no class. */
-.breadcrumb > li a {
+/* Room for the focus outline. Also for items from the "Pre-breadcrumbs" setting, which have no class. */
+#wb-bc .breadcrumb > li a {
     margin: 0 2px;
-}
-.breadcrumb > li {
-    line-height: 1.625rem;
 }
 
 /* Fix subtitles and captions section of Insert Media dialogue. */
