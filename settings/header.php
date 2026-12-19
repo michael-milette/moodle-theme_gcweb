@@ -184,5 +184,26 @@ $setting = new admin_setting_configtext($name, $title, $description, $default, P
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
+// First breadcrumb: hide it, "Home" or the site name.
+$name = $themename . '/breadcrumbhome';
+$title = get_string('breadcrumbhome', $themename);
+$description = get_string('breadcrumbhome_desc', $themename);
+$choices = [
+    \theme_gcweb\output\breadcrumbs::HOME_HIDE => get_string('breadcrumbhomehide', $themename),
+    \theme_gcweb\output\breadcrumbs::HOME_SHOW => get_string('breadcrumbhomehome', $themename),
+    \theme_gcweb\output\breadcrumbs::HOME_SITENAME => get_string('breadcrumbhomesitename', $themename),
+];
+$default = \theme_gcweb\output\breadcrumbs::HOME_SITENAME;
+$setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
+$page->add($setting);
+
+// Show the current page at the end of the breadcrumbs.
+$name = $themename . '/breadcrumbcurrentpage';
+$title = get_string('breadcrumbcurrentpage', $themename);
+$description = get_string('breadcrumbcurrentpage_desc', $themename);
+$default = 0;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$page->add($setting);
+
 // Add the page after definiting all the settings!
 $settings->add($page);

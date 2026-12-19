@@ -260,6 +260,12 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * The "Pre-breadcrumbs" setting (Header tab) now works. Its links appear
   before "Home", for example a link to your department's website. It never
   worked in the Moodle 3.x versions of the theme.
+* Breadcrumbs now follow Canada.ca by default: the first item is the site
+  name and the current page is left out, because the page heading already
+  shows it. Two new settings on the Header tab change this: "First
+  breadcrumb" (site name, "Home" or nothing) and "Current page in
+  breadcrumbs". To keep the Moodle 3.x look, choose "Home" and turn on
+  "Current page in breadcrumbs".
 * Page headings no longer end with " | " and the site name. Moodle adds the
   site name to every page title, and some pages use their title as the
   heading (for example Dashboard, My courses and Messages).

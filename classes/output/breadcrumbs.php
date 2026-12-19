@@ -42,6 +42,15 @@ use moodle_page;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class breadcrumbs {
+    /** @var int "First breadcrumb" setting: leave out "Home". */
+    public const HOME_HIDE = 0;
+
+    /** @var int "First breadcrumb" setting: show Moodle's "Home" item. */
+    public const HOME_SHOW = 1;
+
+    /** @var int "First breadcrumb" setting: show the site name instead of "Home". */
+    public const HOME_SITENAME = 2;
+
     /**
      * Constructor.
      *
@@ -54,24 +63,75 @@ class breadcrumbs {
     }
 
     /**
-     * The breadcrumb items, from the first ("Home") to the current page.
+     * The breadcrumb items to show, from the first ("Home") to the current page.
+     *
+     * The "First breadcrumb" and "Current page in breadcrumbs" settings decide whether the
+     * first and last items are shown. Like on Canada.ca, the current page is left out by default.
      *
      * @return breadcrumb_navigation_node[]
      */
     public function get_items(): array {
+        $items = $this->get_trail();
+        $config = get_config('theme_gcweb');
+        $home = (int) ($config->breadcrumbhome ?? self::HOME_SITENAME);
+        $showcurrent = !empty($config->breadcrumbcurrentpage);
+
+        // A trail of one item, such as "Home" on the site home page, is kept.
+        if (!$showcurrent && count($items) > 1) {
+            array_pop($items);
+        }
+        if ($items && $this->is_home($items[0]) && $home !== self::HOME_SHOW) {
+            if ($home === self::HOME_HIDE) {
+                array_shift($items);
+            } else {
+                $items[0] = $this->site_name_item($items[0]);
+            }
+        }
+
+        foreach ($items as $item) {
+            $item->set_last(false);
+        }
+        if ($items && $showcurrent) {
+            end($items)->set_last(true);
+        }
+        return $items;
+    }
+
+    /**
+     * The full trail, from "Home" to the current page, before the theme settings are applied.
+     *
+     * @return breadcrumb_navigation_node[]
+     */
+    public function get_trail(): array {
         $items = $this->page->navbar->get_items();
         $steps = $this->admin_steps() ?: $this->page_steps();
         if ($steps) {
             $items = $this->add_missing_steps($items, $steps);
         }
-        $items = $this->remove_repeats($items);
-        foreach ($items as $item) {
-            $item->set_last(false);
-        }
-        if ($items) {
-            end($items)->set_last(true);
-        }
-        return $items;
+        return $this->remove_repeats($items);
+    }
+
+    /**
+     * Whether a breadcrumb item is Moodle's first item ("Home" or "Dashboard").
+     *
+     * @param navigation_node $item
+     * @return bool
+     */
+    protected function is_home(navigation_node $item): bool {
+        return $item->text === $this->page->navigation->text;
+    }
+
+    /**
+     * A copy of the "Home" item that shows the site name instead.
+     *
+     * @param navigation_node $home
+     * @return breadcrumb_navigation_node
+     */
+    protected function site_name_item(navigation_node $home): breadcrumb_navigation_node {
+        global $SITE;
+
+        $name = format_string($SITE->fullname, true, ['context' => \core\context\system::instance()]);
+        return new breadcrumb_navigation_node(['text' => $name, 'key' => $home->key, 'action' => $home->action]);
     }
 
     /**

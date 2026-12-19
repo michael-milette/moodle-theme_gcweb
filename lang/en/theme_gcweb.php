@@ -228,6 +228,13 @@ $string['showhomebreadcrumbs'] = 'Breadcrumbs on Front Page';
 $string['showhomebreadcrumbs_desc'] = 'Enable breadcrumbs on the Front Page.';
 $string['prebreadcrumbs'] = 'Pre-breadcrumbs';
 $string['prebreadcrumbs_desc'] = 'Add optional breadcrumbs before the site breadcrumbs. Useful if this is a sub-section of a website.<br>Example: &lt;li&gt;&lt;a href="https://example.com/"&gt;Example&lt;/a&gt;&lt;/li&gt;';
+$string['breadcrumbcurrentpage'] = 'Current page in breadcrumbs';
+$string['breadcrumbcurrentpage_desc'] = 'Show the current page as the last item of the breadcrumbs. Canada.ca breadcrumbs leave it out, because the page heading already shows it.';
+$string['breadcrumbhome'] = 'First breadcrumb';
+$string['breadcrumbhome_desc'] = 'What the first item of the breadcrumbs shows. The site name and "Home" both link to the site home page.';
+$string['breadcrumbhomehide'] = 'Nothing (leave it out)';
+$string['breadcrumbhomehome'] = '"Home"';
+$string['breadcrumbhomesitename'] = 'Site name';
 
 //
 // Alerts tab.

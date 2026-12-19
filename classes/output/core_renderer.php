@@ -328,8 +328,12 @@ class core_renderer extends \theme_boost\output\core_renderer {
      */
     public function navbar(): string {
         $items = (new breadcrumbs($this->page))->get_items();
+        $prebreadcrumbs = $this->prebreadcrumbs();
+        if (!$items && $prebreadcrumbs === '') {
+            return '';
+        }
         return $this->render_from_template('core/navbar', [
-            'prebreadcrumbs' => $this->prebreadcrumbs(),
+            'prebreadcrumbs' => $prebreadcrumbs,
             'get_items' => $items,
         ]);
     }

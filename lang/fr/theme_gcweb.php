@@ -228,6 +228,13 @@ $string['showhomebreadcrumbs'] = 'Fil d\'ariane sur la page principale';
 // $string['showhomebreadcrumbs_desc'] = '';
 $string['prebreadcrumbs'] = 'Débût du fil d\'ariane';
 // $string['prebreadcrumbs_desc'] = '';
+$string['breadcrumbcurrentpage'] = 'Page actuelle dans le fil d\'Ariane';
+$string['breadcrumbcurrentpage_desc'] = 'Afficher la page actuelle comme dernier élément du fil d\'Ariane. Le fil d\'Ariane de Canada.ca ne l\'affiche pas, car le titre de la page l\'indique déjà.';
+$string['breadcrumbhome'] = 'Premier élément du fil d\'Ariane';
+$string['breadcrumbhome_desc'] = 'Ce que montre le premier élément du fil d\'Ariane. Le nom du site et « Accueil » mènent tous deux à la page d\'accueil du site.';
+$string['breadcrumbhomehide'] = 'Rien (ne pas l\'afficher)';
+$string['breadcrumbhomehome'] = '« Accueil »';
+$string['breadcrumbhomesitename'] = 'Nom du site';
 
 //
 // Alerts tab.

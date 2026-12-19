@@ -97,6 +97,7 @@ final class core_renderer_test extends \advanced_testcase {
         $this->setAdminUser();
         $course = $this->getDataGenerator()->create_course(['shortname' => 'GCWEBBC']);
         $page = $this->getDataGenerator()->create_module('page', ['course' => $course->id, 'name' => 'Breadcrumb page']);
+        set_config('breadcrumbcurrentpage', 1, 'theme_gcweb');
 
         $PAGE = new \moodle_page();
         $PAGE->set_cm(get_coursemodule_from_id('page', $page->cmid), $course);
@@ -128,6 +129,10 @@ final class core_renderer_test extends \advanced_testcase {
         ?\stdClass $course = null
     ): core_renderer {
         global $OUTPUT, $PAGE;
+
+        // Show the whole trail unless a test changes these settings.
+        set_config('breadcrumbhome', breadcrumbs::HOME_SHOW, 'theme_gcweb');
+        set_config('breadcrumbcurrentpage', 1, 'theme_gcweb');
 
         $PAGE = new \moodle_page();
         if ($course) {
@@ -221,6 +226,27 @@ final class core_renderer_test extends \advanced_testcase {
         $output = $this->breadcrumb_page('/user/index.php', ['id' => $course->id], 'course-view-participants', $course);
         $texts = $this->breadcrumb_texts($output->navbar());
         $this->assertSame(['GCWEBBC', get_string('participants')], array_slice($texts, -2));
+    }
+
+    /**
+     * By default the first item shows the site name and the current page is left out, as on Canada.ca.
+     */
+    public function test_navbar_default_settings(): void {
+        global $SITE;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $output = $this->breadcrumb_page('/user/edit.php', [], 'user-edit');
+        unset_config('breadcrumbhome', 'theme_gcweb');
+        unset_config('breadcrumbcurrentpage', 'theme_gcweb');
+
+        $html = $output->navbar();
+
+        $this->assertSame([$SITE->fullname, get_string('profile')], $this->breadcrumb_texts($html));
+        $this->assertStringNotContainsString('aria-current', $html);
+
+        set_config('breadcrumbhome', breadcrumbs::HOME_HIDE, 'theme_gcweb');
+        $this->assertSame([get_string('profile')], $this->breadcrumb_texts($output->navbar()));
     }
 
     /**
