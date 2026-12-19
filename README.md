@@ -280,6 +280,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   the close button.
 * Content laid out in rows of columns now lines up as in Boost. For example,
   the category heading on the User profile fields page was pushed to the right.
+* The "Experimental" site type indicator is now a yellow top border
+  (#FFE601) instead of a black one.
 * The login page no longer has a hidden "Skip to create new account" link.
   The "Register" button is a Tab press or two after "Sign in".
 * The site favicon now shows on every page, including the maintenance page.
