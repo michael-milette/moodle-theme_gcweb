@@ -276,7 +276,7 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * If the "Raw initial SCSS" or "Raw SCSS" setting no longer compiles with
   Moodle 5.3 (for example, old Bootstrap 4 code), the upgrade turns it off by
   commenting out every line, with a note at the top. Nothing is deleted:
-  review and fix the code on the Advanced tab, then remove the `// ` at the
+  review and fix the code on the Advanced tab, then remove the `//` at the
   start of each line. SCSS saved after the upgrade isn't checked: if it
   doesn't compile, Moodle shows plain Boost styles instead of GCWeb, so test
   changes on a test site first.
@@ -393,7 +393,7 @@ By using this theme, departments and agencies in the Government of Canada can fo
 * New Footer tab settings for these links:
   * "Services and support link": the address of the "Services and support"
     link. Leave it empty to remove the link. **On upgrade, it is set to the
-    theme maintainer's contact page, https://www.tngconsulting.ca/contact.**
+    theme maintainer's contact page, <https://www.tngconsulting.ca/contact>.**
     Change it to your own support page if you have one. It replaces Moodle's
     own "Services and support link" setting.
   * "Contact site support link": turn it off to remove the link.
@@ -439,6 +439,7 @@ Let us know by [dropping us a note](https://github.com/michael-milette/moodle-th
 We are looking for volunteers and financial support to continue development, functional testing, language testing, accessibility testing and RTL testing.
 
 We would especially love to hear from you if you are:
+
 * Currently or planning on using Moodle LMS within the Government of Canada or in the private sector;
 * A developer with Moodle LMS (or extensive PHP) experience who might like to contribute to this project.
 
@@ -454,7 +455,7 @@ If you are part of Government, education or other large corporations, you can sa
 
 ## System Requirements
 
-For accessibility reasons, GCWeb is only compatible with [Moodle LMS 3.9 LTS](https://docs.moodle.org/dev/Moodle_3.9_release_notes#Server_requirements), [3.10](https://docs.moodle.org/dev/Moodle_3.10_release_notes#Server_requirements) and [3.11](https://docs.moodle.org/dev/Moodle_3.11_release_notes#Server_requirements). An upcoming release will be available for Moodle LMS 5.3 LTS. It has the same Web server, database and web browser requirements which can be found on Moodle.org. Support for other newer versions of Moodle LMS may be added at a later date depending on the level of interest.
+For accessibility reasons, GCWeb for Moodle LMS is only compatible with [Moodle LMS 3.9 LTS](https://docs.moodle.org/dev/Moodle_3.9_release_notes#Server_requirements), [3.10](https://docs.moodle.org/dev/Moodle_3.10_release_notes#Server_requirements) and [3.11](https://docs.moodle.org/dev/Moodle_3.11_release_notes#Server_requirements). An upcoming release will be available for Moodle LMS 5.3 LTS. It has the same Web server, database and web browser requirements which can be found on Moodle.org. Support for other newer versions of Moodle LMS may be added at a later date depending on the level of interest.
 
 Note: The GCWeb theme includes web based mobile support on iOS and Android devices.
 
@@ -463,6 +464,7 @@ These specifications and requirements may change as development progresses.
 ## Documentation
 
 Any provided documentation will eventually be available in [the project's Wiki](https://github.com/michael-milette/moodle-theme_gcweb/wiki). This will include:
+
 * Changelog
 * Installation
 * Theme configuration
@@ -476,12 +478,14 @@ To propose ideas, report a bug or request support, please [create individual](ht
 ## Acknowledgements
 
 This project is made possible through the combined efforts of many people including:
+
 * Project Author/Lead Developer, @michaelmilette with support of [TNG Consulting Inc.](https://www.tngconsulting.ca/)
 * Government of Canada - the Department of Innovation, Science and Economic Development Canada
 * Government of Canada - the Department of Indigenous Services Canada
 * Other [project contributors](https://github.com/michael-milette/moodle-theme_gcweb/graphs/contributors)
 
 It is also made possible thanks to the efforts of hundreds of contributors to related open source projects including:
+
 * [WET-BOEW framework project](https://github.com/wet-boew/wet-boew/)
 * [Moodle](https://www.moodle.org/)
 
@@ -536,12 +540,16 @@ Moodle adds this link, not the theme. It appears when the site allows the Moodle
 
 ## License
 
-Unless otherwise noted, the overall GCWeb project, wiki content, documentation and source code is Copyright © 2016 onwards by [TNG Consulting Inc.](http://www.tngconsulting.ca/) Inc. with parts which may be contributed/copyrighted by others. GCWeb is provided freely as open source software, can be redistributed and/or modified it under the terms of the [GNU General Public License version 3.0 or later](https://github.com/michael-milette/moodle-theme_gcweb/blob/master/LICENSE.txt).
+Unless otherwise noted, the overall GCWeb project, wiki content, documentation and source code is Copyright © 2016 onwards by [TNG Consulting Inc.](http://www.tngconsulting.ca/) Inc. with parts which may be contributed/copyrighted by others.
+
+Portions of the source code is © His Majesty the King in Right of Canada, as represented by the Minister of Innovation, Science and Economic Development Canada, 2026.
+
+GCWeb for Moodle LMS is provided freely as open source software, can be redistributed and/or modified it under the terms of the [GNU General Public License version 3.0 or later](https://github.com/michael-milette/moodle-theme_gcweb/blob/master/LICENSE.txt).
 
 It is distributed in the hope that it will be useful. However, **there is no warranty**, implied or otherwise, of merchantability or fitness for any purpose. See the GNU General Public License for details.
 
 If for any reason a copy of the GNU General Public License was not included with this project, you can view it online by going to:
-https://www.gnu.org/licenses/gpl-3.0.en.html
+<https://www.gnu.org/licenses/gpl-3.0.en.html>
 
 ## Further information
 

@@ -1,12 +1,12 @@
 <?php
 // This file is part of the GCWeb theme for Moodle - https://moodle.org/
 //
-// GCWeb is free software: you can redistribute it and/or modify
+// GCWeb for Moodle LMS is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// GCWeb is distributed in the hope that it will be useful,
+// GCWeb for Moodle LMS is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
@@ -18,7 +18,8 @@
  * Theme upgrade step tests.
  *
  * @package   theme_gcweb
- * @copyright 2026 TNG Consulting Inc.
+ * @copyright 2026 His Majesty the King in Right of Canada
+ * @author    Michael Milette
  * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,9 +28,10 @@ namespace theme_gcweb;
 /**
  * Tests for the steps in db/upgrade.php.
  *
- * @package theme_gcweb
- * @copyright 2026 TNG Consulting Inc.
- * @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package   theme_gcweb
+ * @copyright 2026 His Majesty the King in Right of Canada
+ * @author    Michael Milette
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversFunction('xmldb_theme_gcweb_upgrade')]
 final class upgrade_test extends \advanced_testcase {

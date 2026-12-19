@@ -30,7 +30,8 @@ use theme_gcweb\output\page_not_found;
  * outside the route\controller namespace so that the router doesn't register a second /error route.
  *
  * @package    theme_gcweb
- * @copyright  2026 TNG Consulting Inc. - www.tngconsulting.ca
+ * @copyright  2026 His Majesty the King in Right of Canada
+ * @author     Michael Milette
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class page_not_found_controller extends \core\route\controller\page_not_found_controller {

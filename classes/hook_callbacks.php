@@ -20,7 +20,8 @@ namespace theme_gcweb;
  * Hook callbacks for the GCWeb theme.
  *
  * @package    theme_gcweb
- * @copyright  2026 TNG Consulting Inc. - www.tngconsulting.ca
+ * @copyright  2026 His Majesty the King in Right of Canada
+ * @author     Michael Milette
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class hook_callbacks {

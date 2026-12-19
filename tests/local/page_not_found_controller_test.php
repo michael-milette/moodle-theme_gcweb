@@ -22,7 +22,8 @@ use GuzzleHttp\Psr7\ServerRequest;
  * Tests for the GCWeb "Page not found" page.
  *
  * @package    theme_gcweb
- * @copyright  2026 TNG Consulting Inc. - www.tngconsulting.ca
+ * @copyright  2026 His Majesty the King in Right of Canada
+ * @author     Michael Milette
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(page_not_found_controller::class)]
