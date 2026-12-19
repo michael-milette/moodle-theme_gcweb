@@ -22,30 +22,14 @@
 /*
  * Block drawer: the blocks column, which users can hide and show again with a button at the end of the page title row.
  * From 992px wide, it is a column in the page, as in earlier versions of GCWeb, and the main content widens when it is hidden.
- * On smaller screens, it slides in over the page, as in theme_boost. Without JavaScript, the blocks always show in the page.
+ * The same button, in the right margin, then both opens and closes it, and stays in view while the page scrolls.
+ * On smaller screens, it slides in over the page, as in theme_boost, with its own close button.
+ * Without JavaScript, the blocks always show in the page.
  */
 .no-js .gcweb-blocks-toggle,
 .no-js #theme_boost-drawers-blocks .drawerheader,
-#page.show-drawer-right .gcweb-blocks-toggle {
+.gcweb-blocks-toggle .gcweb-toggle-close {
     display: none;
-}
-.gcweb-blocks-toggle {
-    flex: 0 0 auto;
-    padding: 6px 8px;
-    /* Stays in the title row: Boost moves drawer open buttons sideways when the page scrolls sideways. */
-    transform: none !important;
-}
-.gcweb-blocks-toggle .icon {
-    min-width: 0;
-    margin: 0;
-}
-/* Same title row spacing as for the other buttons beside the page title. */
-.gcweb-page-title:has(> .gcweb-blocks-toggle) {
-    margin-top: 23px;
-    margin-bottom: 11.5px;
-}
-.gcweb-page-title:has(> .gcweb-blocks-toggle) > h1 {
-    margin: 0;
 }
 /* The header holds only the close button. It sits at the right end, where the open button is. Boost reverses this row. */
 #theme_boost-drawers-blocks .drawerheadertop {
@@ -104,8 +88,25 @@
     #side-blocks .drawer.scrolled .drawerheader {
         box-shadow: none;
     }
+    /* The open button closes the drawer too, so the drawer's own close button isn't needed. */
+    html:not(.no-js) #theme_boost-drawers-blocks .drawerheader,
+    #page.show-drawer-right .gcweb-blocks-toggle .gcweb-toggle-open {
+        display: none;
+    }
+    #page.show-drawer-right .gcweb-blocks-toggle .gcweb-toggle-close {
+        display: inline;
+    }
+    /* On pages narrower than 1200px, keep room for the button beside the open drawer, as when it is closed. */
+    @container gcweb-page (max-width: 1199.98px) {
+        html:not(.no-js) #page.show-drawer-right:has(.gcweb-blocks-toggle) {
+            --gcweb-drawer-room-right: 48px;
+        }
+    }
 }
 @media (max-width: 991.98px) {
+    #page.show-drawer-right .gcweb-blocks-toggle {
+        display: none;
+    }
     /* The drawer is fixed to the window, so the column takes no space. */
     html:not(.no-js) #side-blocks {
         flex: 0 0 0;

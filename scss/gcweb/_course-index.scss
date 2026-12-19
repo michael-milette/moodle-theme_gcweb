@@ -68,12 +68,65 @@
 #page.show-drawer-left .gcweb-courseindex-toggle {
     display: none;
 }
-/* The page title. On course pages, the course index button is to its left, as an icon. */
+/*
+ * Drawer open buttons: the course index button is to the left of the page title, and the block drawer button is at the
+ * right end of the title row. They are in a bar with no height just above the title row.
+ * From 768px wide, the bar sticks to the top of the window, so the buttons stay in view while the page scrolls.
+ * When the page is 1200px wide or more, the buttons sit in the middle of the empty page margins, outside the content.
+ * On narrower pages, the margins are too small, so the title row and the page content leave room beside them instead.
+ * Either way, a button never covers content (WCAG 2.4.11).
+ */
+@container gcweb-page (max-width: 1199.98px) {
+    html:not(.no-js) #page:not(.show-drawer-left):has(.gcweb-courseindex-toggle) {
+        --gcweb-drawer-room-left: 48px;
+    }
+    html:not(.no-js) #page:not(.show-drawer-right):has(.gcweb-blocks-toggle) {
+        --gcweb-drawer-room-right: 48px;
+    }
+}
+.gcweb-drawer-toggles {
+    position: relative;
+    height: 0;
+    margin-left: var(--gcweb-page-inset);
+    z-index: 1020;
+}
+.gcweb-drawer-toggles .btn {
+    position: absolute;
+    top: 23px;
+    margin: 0;
+    padding: 6px 8px;
+    /* Boost moves drawer open buttons sideways with an inline transform when the page scrolls sideways. */
+    transform: none !important;
+}
+.gcweb-drawer-toggles .btn .icon {
+    min-width: 0;
+    margin: 0;
+}
+.gcweb-courseindex-toggle {
+    left: 0;
+}
+.gcweb-blocks-toggle {
+    right: 0;
+}
+@container gcweb-page (min-width: 1200px) {
+    /* The bar starts at the page inset, and ends at the content edge. */
+    .gcweb-courseindex-toggle {
+        left: calc(-1 * (var(--gcweb-page-inset) + var(--gcweb-page-margin) / 2));
+        translate: -50% 0;
+    }
+    .gcweb-blocks-toggle {
+        right: calc(-1 * var(--gcweb-page-margin) / 2);
+        translate: 50% 0;
+    }
+}
+/* The page title. */
 .gcweb-page-title {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     margin-left: var(--gcweb-page-inset);
+    padding-left: var(--gcweb-drawer-room-left, 0);
+    padding-right: var(--gcweb-drawer-room-right, 0);
 }
 #page-content {
     padding-left: var(--gcweb-page-inset);
@@ -83,11 +136,13 @@
     min-width: 0;
 }
 /* Move the title's spacing from the heading to the row, so the buttons line up with the heading. */
-.gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) {
+.gcweb-drawer-toggles:has(> .btn) + .gcweb-page-title,
+.gcweb-page-title:has(> .header-actions-container .header-action) {
     margin-top: 23px;
     margin-bottom: 11.5px;
 }
-.gcweb-page-title:has(> .gcweb-courseindex-toggle, > .header-actions-container .header-action) > h1 {
+.gcweb-drawer-toggles:has(> .btn) + .gcweb-page-title > h1,
+.gcweb-page-title:has(> .header-actions-container .header-action) > h1 {
     margin: 0;
 }
 /* Page actions, such as "Bulk edit" in a course, sit at the right end of the title row. */
@@ -96,13 +151,19 @@
     flex: 0 0 auto;
     align-self: center;
 }
-.gcweb-courseindex-toggle {
-    flex: 0 0 auto;
-    padding: 6px 8px;
-}
-.gcweb-courseindex-toggle .icon {
-    min-width: 0;
-    margin: 0;
+@media (min-width: 768px) {
+    .gcweb-drawer-toggles {
+        position: sticky;
+        top: 0;
+    }
+    #page > .secondary-navigation {
+        margin-left: var(--gcweb-drawer-room-left, 0);
+        margin-right: var(--gcweb-drawer-room-right, 0);
+    }
+    #page-content {
+        padding-left: calc(var(--gcweb-page-inset) + var(--gcweb-drawer-room-left, 0px));
+        padding-right: var(--gcweb-drawer-room-right, 0);
+    }
 }
 
 /* Course index colours and sizes. */
@@ -207,7 +268,7 @@
     /* Same width rule as when the course index is closed, so the gap beside it stays small on wide screens. */
     body:has(#page.show-drawer-left) .container {
         width: 100%;
-        max-width: 95%;
+        max-width: calc(100% * var(--gcweb-container-share));
     }
 }
 @media print {

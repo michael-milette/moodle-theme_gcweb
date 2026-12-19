@@ -27,7 +27,7 @@
 }
 @media (min-width: 768px) {
     .container {
-        max-width: 95%;
+        max-width: calc(100% * var(--gcweb-container-share));
     }
 }
 

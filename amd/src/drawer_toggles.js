@@ -17,19 +17,29 @@
  * Keeps the page where it is when the course index or the block drawer is closed with the mouse.
  *
  * When a drawer closes, theme_boost moves the focus to the button that opens it. In Boost, that button
- * is fixed to the window, so the page doesn't move. In GCWeb, the open buttons are in the page title
- * row, so the browser scrolls back to the top of the page to show the button.
+ * is fixed to the window, so the page doesn't move. In GCWeb, the open buttons stay in view while the page
+ * scrolls only from 768px wide. On narrower screens they stay beside the page title, so the browser scrolls
+ * back to the top of the page to show the button.
  *
  * After a mouse click or a tap, this module stops that scroll. The focus still moves to the open button,
  * as in Boost. After the keyboard (Enter or Space), the page still scrolls, so that keyboard users can
  * see where the focus is.
+ *
+ * From 992px wide, the block drawer button also closes the drawer. Its hidden label changes with CSS, and
+ * this module changes its tooltip to match.
  *
  * @module     theme_gcweb/drawer_toggles
  * @copyright  2026 TNG Consulting Inc.
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Drawers from 'theme_boost/drawers';
+import {Tooltip} from 'bootstrap';
+
+const BLOCKDRAWERID = 'theme_boost-drawers-blocks';
+
 const SELECTORS = {
+    BLOCKSBUTTON: '.gcweb-blocks-toggle',
     CLOSEBUTTON: '[data-toggler="drawers"][data-action="closedrawer"]',
     OPENBUTTON: '.gcweb-courseindex-toggle, .gcweb-blocks-toggle',
 };
@@ -41,9 +51,40 @@ const KEEPSTILL = 1000;
 let closedwithpointerat = -KEEPSTILL;
 
 /**
- * Set up the open buttons in the page title row.
+ * Make the block drawer button's tooltip say what the button will do now.
+ *
+ * @param {boolean} open Whether the block drawer is open.
+ */
+const updateBlocksTooltip = (open) => {
+    const button = document.querySelector(SELECTORS.BLOCKSBUTTON);
+    if (!button) {
+        return;
+    }
+    const text = button.querySelector(open ? '.gcweb-toggle-close' : '.gcweb-toggle-open').textContent;
+    // Bootstrap moves the title to data-bs-original-title once the tooltip is set up.
+    button.setAttribute(button.hasAttribute('data-bs-original-title') ? 'data-bs-original-title' : 'title', text);
+    Tooltip.getInstance(button)?.setContent({'.tooltip-inner': text});
+};
+
+/**
+ * Set up the drawer open buttons.
  */
 export const init = () => {
+    document.addEventListener(Drawers.eventTypes.drawerShown, (e) => {
+        if (e.target.id === BLOCKDRAWERID) {
+            updateBlocksTooltip(true);
+        }
+    });
+    document.addEventListener(Drawers.eventTypes.drawerHidden, (e) => {
+        if (e.target.id === BLOCKDRAWERID) {
+            updateBlocksTooltip(false);
+        }
+    });
+    // The block drawer may already have opened before this module loaded.
+    if (document.getElementById(BLOCKDRAWERID)?.classList.contains('show')) {
+        updateBlocksTooltip(true);
+    }
+
     // A click from the keyboard has a detail (click count) of 0.
     document.addEventListener('click', (e) => {
         if (e.target.closest(SELECTORS.CLOSEBUTTON)) {

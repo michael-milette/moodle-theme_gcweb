@@ -23,6 +23,18 @@
    inside edge of the page container, so they line up. */
 :root {
     --gcweb-page-inset: 6px;
+    /* From 768px wide, the page container takes this share of the page width. */
+    --gcweb-container-share: 0.95;
+}
+
+/*
+ * The page wrapper is a size container, so parts of the page can adapt to the width that is left for the page (for
+ * example, beside the open course index). --gcweb-page-margin is the empty space between the edge of that width and
+ * the content.
+ */
+#page-wrapper {
+    container: gcweb-page / inline-size;
+    --gcweb-page-margin: calc(100cqw * (1 - var(--gcweb-container-share)) / 2 + var(--bs-gutter-x, 1.5rem) * .5);
 }
 
 /*

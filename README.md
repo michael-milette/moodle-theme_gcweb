@@ -157,6 +157,14 @@ By using this theme, departments and agencies in the Government of Canada can fo
   shown until the user hides them. On screens 992 pixels wide or more, the
   blocks stay in a column beside the content, and the content widens when they
   are hidden. On smaller screens, they open in a panel over the page.
+* The buttons that open the course index and the blocks start beside the page
+  title. On screens 768 pixels wide or more, they stay in view in the page
+  margins while you scroll, so you can open the course index or the blocks
+  from anywhere on a long page. When the page is 1200 pixels wide or more,
+  they sit in the empty margins outside the content. On narrower pages, the
+  content leaves room for them. Either way, they never cover it. On screens
+  992 pixels wide or more, the blocks button also closes the blocks, so you
+  can hide them without scrolling back to the top.
 * Moodle's "Edit mode" switch is now in the application bar, to the left of
   the plugin icons. It replaces the "Turn editing on/off" button and the
   three-dots course menu on course pages, and the "Customise this page" button
