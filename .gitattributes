@@ -1,2 +1,22 @@
+# Line endings: store and check out text files with LF (Moodle standard).
+* text=auto eol=lf
+
+# Binary files: never convert.
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.otf binary
+*.zip binary
+
+# Vendored WET-BOEW, GCWeb and CDTS files: keep exactly as supplied.
+framework/** -text
+
+# GitHub language statistics: count only the theme's own PHP.
 * linguist-vendored
 *.php linguist-vendored=false
