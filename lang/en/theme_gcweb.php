@@ -210,10 +210,10 @@ $string['titlesitename'] = 'Add site name to title';
 $string['titlesitename_desc'] = 'Add site name to title tag on each page.';
 $string['showumprofilelink'] = 'Show Profile link';
 $string['showumprofilelink_desc'] = 'Show or hide the Profile link in the User Menu';
-$string['showumlogoutlink'] = 'Show Log Out link';
-$string['showumlogoutlink_desc'] = 'Show or hide the Log Out link in the User Menu';
+$string['showumlogoutlink'] = 'Show <em>Sign out</em> link';
+$string['showumlogoutlink_desc'] = 'Show or hide the Sign out link in the user menu.';
 $string['showsignon'] = 'Show <em>Sign in</em> button';
-$string['showsignon_desc'] = 'Show or hide the Sign In button in the header.';
+$string['showsignon_desc'] = 'Show or hide the Sign in button in the header.';
 $string['showregister'] = 'Show <em>Register</em> button';
 $string['showregister_desc'] = 'Show or hide the Register button in the header. The button only appears when visitors can create an account, that is, when <strong>Self registration</strong> is enabled in the site\'s authentication settings. Hiding the button does not stop people from creating accounts. To stop that, set <strong>Self registration</strong> to <em>Disable</em>.';
 $string['showaccountsettings'] = 'Show <em>Account Settings</em> button';
@@ -269,8 +269,8 @@ $string['footershowmoodledocs'] = 'Moodle Docs link';
 $string['footershowmoodledocs_desc'] = 'Show the Moodle Docs link in the footer. Does not apply to students.';
 $string['footershowhomelink'] = 'Home link';
 $string['footershowhomelink_desc'] = 'Show the Home link in the footer .';
-$string['footershowlogininfo'] = 'Login info link';
-$string['footershowlogininfo_desc'] = 'Show the Login/Logout link in the footer .';
+$string['footershowlogininfo'] = 'Sign-in information link';
+$string['footershowlogininfo_desc'] = 'Show the Sign in or Sign out link in the footer.';
 $string['footnote'] = 'Footnote';
 $string['footnote_desc'] = 'Displayed at the bottom of every page. Example: copyright, privacy policy, terms of use, phone number. Example: &lt;li&gt;&lt;a href="https://example.com/page?id="4"&gt;Terms and Conditions&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Copyright 2001.&lt;/li&gt;.';
 $string['footertext'] = 'Page footer';
@@ -279,13 +279,13 @@ $string['footertextdesc'] = 'Add optional content into the footer section of you
 //
 // Login tab.
 //
-$string['tablogin'] = 'Login';
+$string['tablogin'] = 'Sign in';
 $string['hidelocallogin'] = 'Hide local login';
 $string['hidelocallogin_desc'] = 'Hide the local login on the sign-in page. NOTE: Only enable this if all users are using an external authentication service such as Oauth2 or SAML or you have an alternate method of logging in. To show the form anyway, add ?local=1 to the login page address.';
-$string['confirmlogout'] = 'Confirm logout';
-$string['confirmlogout_desc'] = 'Enable if you want users to be prompted when they attempt to logout.';
-$string['alternatelogouturl'] = 'Alternate Logout URL';
-$string['alternatelogouturl_desc'] = 'Alternate Logout URL will only be used for users logged-in using non-Manual or email-based self-registration accounts.<br>Example: https://www.example.com/logout';
+$string['confirmlogout'] = 'Confirm sign out';
+$string['confirmlogout_desc'] = 'Ask users to confirm before they sign out.';
+$string['alternatelogouturl'] = 'Alternate sign-out URL';
+$string['alternatelogouturl_desc'] = 'Only used for users who signed in with an account that is not a manual or email-based self-registration account.<br>Example: https://www.example.com/logout';
 
 //
 // About tab.
@@ -320,7 +320,7 @@ $string['close'] = 'Close';
 $string['accountmenu'] = 'Account menu';
 // Account buttons.
 $string['register'] = 'Register';
-$string['signoninfo'] = 'Sign-on information';
+$string['signoninfo'] = 'Sign-in information';
 $string['signedinas'] = 'Signed in as';
 $string['accountsettings'] = 'Account settings';
 $string['signon'] = 'Sign in';
@@ -333,8 +333,8 @@ $string['providemoredetail'] = "Provide more details (optional):";
 $string['spellinggrammarmistakes'] = "The page has spelling or grammar mistakes";
 $string['informationwrong'] = "The information is wrong";
 $string['informationoutdated'] = "The information is outdated";
-$string['notwhatlookingfor'] = "I can’t find what I’m looking for";
-$string['describewhatlookingfor'] = "Describe what you’re looking for (optional):";
+$string['notwhatlookingfor'] = 'I can\'t find what I\'m looking for';
+$string['describewhatlookingfor'] = 'Describe what you\'re looking for (optional):';
 $string['other'] = "Other";
 $string['submit'] = "Submit";
 $string['thankyou'] = "Thank you for your help!";

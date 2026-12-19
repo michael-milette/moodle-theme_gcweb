@@ -37,8 +37,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
 
 * Existing theme settings are preserved if the initialization flag is missing.
   An explicit reset requires a site administrator and a valid session key.
-* The "Show Profile link" and "Show Log Out link" settings now remove those
+* The "Show Profile link" and "Show Sign out link" settings now remove those
   links from the user menu, instead of hiding them with CSS.
+* The theme's settings and buttons say "Sign in", "Sign out" and "Register"
+  ("Se connecter", "Se déconnecter" and "S'inscrire" in French), as on
+  Canada.ca. Moodle's own pages keep Moodle's wording.
 * Dates on pages that use this theme keep the leading zero on the day (for
   example 2022-10-05), as before. To turn this off, add
   `$CFG->nofixday = false;` to Moodle's `config.php` file.
@@ -162,10 +165,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
   (Moodle's default), only site admins and managers, only when Edit mode is on
   (the default, so visitors see the page content first), or never.
 * The theme settings tabs were reorganised: General, Advanced, Frontpage,
-  Course lists, Profile, Header, Alerts, Footer, Login, Style guide and
+  Course lists, Profile, Header, Alerts, Footer, Sign in, Style guide and
   About. The new Frontpage tab holds the Home page settings (title, heading,
-  links to pages, hidden activities and Home page navigation). The new Login
-  tab holds "Hide local login", "Confirm logout" and "Alternate logout URL".
+  links to pages, hidden activities and Home page navigation). The new Sign in
+  tab holds "Hide local login", "Confirm sign out" and "Alternate sign-out
+  URL".
   "Add site name to title" moved to the Header tab. Saved values are kept.
 * New "Unneeded blocks" setting (General tab), like in Moodle's Boost theme.
   Blocks listed there can't be added to pages. Default: navigation, settings

@@ -113,7 +113,7 @@ $string['courselistlayout0'] = 'Moodle par défaut (amélioré)';
 $string['courselistlayout1'] = 'Cartes';
 $string['courselistlayout2'] = 'Superposition (en haut)';
 $string['courselistlayout3'] = 'Superposition (en bas)';
-$string['courselistlayout4'] = 'Minimal avec la flèche au-dessus de l’image';
+$string['courselistlayout4'] = 'Minimal avec la flèche au-dessus de l\'image';
 $string['courselistlayout5'] = 'Minimal avec flèche à gauche du nom de cours';
 $string['cardheader'] = 'Image de cours';
 // $string['cardheader_desc'] = '';
@@ -210,10 +210,10 @@ $string['titlesitename'] = 'Ajouter le nom du site titre';
 $string['titlesitename_desc'] = 'Ajouter le nom du site au balise HTML <em lang="en">title</em> de chaque page.';
 $string['showumprofilelink'] = 'Afficher le lien de profil ';
 $string['showumprofilelink_desc'] = 'Afficher ou masquer le lien de profil dans le menu utilisateur ';
-$string['showumlogoutlink'] = 'Afficher le lien de déconnexion';
-// $string['showumlogoutlink_desc'] = '';
+$string['showumlogoutlink'] = 'Afficher le lien <em>Se déconnecter</em>';
+$string['showumlogoutlink_desc'] = 'Afficher ou masquer le lien Se déconnecter dans le menu de l\'utilisateur.';
 $string['showsignon'] = 'Afficher le bouton <em>Se connecter</em>';
-// $string['showsignon_desc'] = '';
+$string['showsignon_desc'] = 'Afficher ou masquer le bouton Se connecter dans l\'en-tête.';
 $string['showregister'] = 'Afficher le bouton <em>S\'inscrire</em>';
 $string['showregister_desc'] = 'Afficher ou masquer le bouton S\'inscrire dans l\'en-tête. Le bouton n\'apparaît que si les visiteurs peuvent créer un compte, c\'est-à-dire lorsque l\'<strong>auto-inscription</strong> est activée dans les paramètres d\'authentification du site. Masquer le bouton n\'empêche pas la création de comptes. Pour l\'empêcher, réglez l\'<strong>auto-inscription</strong> à <em>Désactiver</em>.';
 // $string['showaccountsettings'] = '';
@@ -267,10 +267,10 @@ $string['footer'] = 'Bas de page';
 // $string['footershowmoodlelogo_desc'] = '';
 // $string['footershowmoodledocs'] = '';
 // $string['footershowmoodledocs_desc'] = '';
-$string['footershowhomelink'] = 'Lien d’accueil';
+$string['footershowhomelink'] = 'Lien d\'accueil';
 // $string['footershowhomelink_desc'] = '';
-// $string['footershowlogininfo'] = '';
-// $string['footershowlogininfo_desc'] = '';
+$string['footershowlogininfo'] = 'Lien d\'information de connexion';
+$string['footershowlogininfo_desc'] = 'Afficher le lien Se connecter ou Se déconnecter dans le pied de page.';
 $string['footnote'] = 'Note de bas de page';
 // $string['footnote_desc'] = '';
 $string['footertext'] = 'Pied de page';
@@ -282,10 +282,10 @@ $string['footertextdesc'] = 'Ajoutez du contenu optionnel dans la section pied d
 $string['tablogin'] = 'Connexion';
 $string['hidelocallogin'] = 'Masquer la connexion locale';
 $string['hidelocallogin_desc'] = 'Masquer la connexion locale sur la page de connexion. REMARQUE : N\'activez cette option que si tous les utilisateurs utilisent un service d\'authentification externe comme OAuth2 ou SAML, ou si vous avez un autre moyen de vous connecter. Pour afficher quand même le formulaire, ajoutez ?local=1 à l\'adresse de la page de connexion.';
-$string['confirmlogout'] = 'Confirmer fin de session';
-// $string['confirmlogout_desc'] = '';
+$string['confirmlogout'] = 'Confirmer la déconnexion';
+$string['confirmlogout_desc'] = 'Demander aux utilisateurs de confirmer avant de se déconnecter.';
 $string['alternatelogouturl'] = 'URL de déconnexion alternative';
-// $string['alternatelogouturl_desc'] = '';
+$string['alternatelogouturl_desc'] = 'Utilisée seulement pour les utilisateurs qui se sont connectés avec un compte qui n\'est pas un compte manuel ni un compte d\'auto-inscription par courriel.<br>Exemple : https://www.example.com/logout';
 
 //
 // About tab.
@@ -319,20 +319,20 @@ $string['close'] = 'Fermer';
 // User menu.
 $string['accountmenu'] = 'Menu des paramètres du compte';
 // Account buttons.
-$string['register'] = 'Inscription';
+$string['register'] = 'S\'inscrire';
 $string['signoninfo'] = 'Information de connexion';
-$string['signedinas'] = 'Connectez en tant que';
+$string['signedinas'] = 'Connecté en tant que';
 $string['accountsettings'] = 'Paramètres du compte';
-$string['signon'] = 'Ouvrir une session';
-$string['signout'] = 'Fermer la session';
+$string['signon'] = 'Se connecter';
+$string['signout'] = 'Se déconnecter';
 // Report a problem on the page.
 $string['reportaproblem'] = 'Signaler un problème sur cette page';
 $string['selectallthatapply'] = 'Veuillez cocher toutes les réponses pertinentes :';
 $string['somethingisbroken'] = 'Quelque chose ne fonctionne pas';
 $string['providemoredetail'] = 'Fournir plus de détails (facultatif)&nbsp;:';
-$string['spellinggrammarmistakes'] = 'Il y a des erreurs d’orthographe ou de grammaire';
+$string['spellinggrammarmistakes'] = 'Il y a des erreurs d\'orthographe ou de grammaire';
 $string['informationwrong'] = 'L\'information est erronée';
-$string['informationoutdated'] = 'L\'information n’est plus à jour';
+$string['informationoutdated'] = 'L\'information n\'est plus à jour';
 $string['notwhatlookingfor'] = 'Je ne trouve pas ce que je cherche';
 $string['describewhatlookingfor'] = 'Décrivez ce que vous recherchez (facultatif)&nbsp;:';
 $string['other'] = 'Autre';
