@@ -140,9 +140,15 @@ th.col-xl-auto {
     }
 }
 
-/* Fix font size in h3 admin settings. */
-#adminsettings h3 {
-    font-size: inherit;
+/*
+ * Admin settings: Moodle styles every h3 in the settings form like a form legend (theme_boost forms.scss),
+ * which suits setting section headings and admin search page titles. Headings in setting descriptions,
+ * such as the Style guide and About tabs, are page content, so they keep the normal h3 look (_typography.scss).
+ */
+#adminsettings .formsettingheading h3 {
+    font-size: 1.659rem;
+    line-height: 1.25;
+    border-bottom: 0;
 }
 
 /* Greyed-out text */

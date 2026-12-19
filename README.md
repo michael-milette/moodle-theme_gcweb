@@ -299,6 +299,11 @@ By using this theme, departments and agencies in the Government of Canada can fo
   activities show the page or activity name instead of the site name, the
   course name or the section name. A heading just below it that repeated the
   same words is no longer shown, so screen reader users don't hear it twice.
+* Section headings on Site administration settings pages (for example
+  "Common settings") and the page titles in admin search results are larger
+  again, as in Moodle's Boost theme. Before, they were no bigger than the
+  text around them. Headings on the theme's Style guide and About tabs now look
+  like headings on any other page.
 * The icon on alerts shown inside a table (for example "No fields have been
   defined" on the User profile fields page) now sits inside the alert instead
   of on its border.
