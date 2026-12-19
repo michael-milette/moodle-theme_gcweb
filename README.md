@@ -308,6 +308,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
   (#FFE601) instead of a black one.
 * The login page no longer has a hidden "Skip to create new account" link.
   The "Register" button is a Tab press or two after "Sign in".
+* Removed 134 old Moodle 3.x icon images that the theme carried but never
+  showed: Moodle displays those icons with Font Awesome. The remaining icon
+  images in `pix_core/` are the ones Moodle can still show as images.
 * The site favicon now shows on every page, including the maintenance page.
   Site administrators can replace it in Site administration > Appearance >
   Logos (Favicon). Without one, the theme uses the Canada.ca favicon.
