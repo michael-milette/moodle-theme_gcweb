@@ -84,6 +84,10 @@ ul.app-list-account {
 .wb-menu .sm {
     margin-left: 0;
 }
+/* WET puts the chevron of an open menu behind the item, where its grey background hides it. Keep it visible. */
+.wb-menu .sm-open .expicon {
+    z-index: auto;
+}
 /* Main menu "More" (amd/src/main_menu_more.js). Items stay on one line so the module can tell when they don't fit. */
 #wb-sm.gcweb-moremenu-enabled .menu > li > a {
     white-space: nowrap;
