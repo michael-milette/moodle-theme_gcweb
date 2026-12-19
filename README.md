@@ -201,7 +201,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   course index now starts open until each user closes it, and Moodle remembers
   that choice. Its saved value is deleted when the theme is upgraded.
 * Page actions such as "Bulk actions" in an editing course now appear at the
-  right end of the page title row.
+  right end of the page title row. The bulk actions bar at the bottom of the
+  window shows its actions in one row, like in the Boost theme.
 * The Government of Canada signature in the header is now the same size as on
   Canada.ca application pages, and it shrinks on narrower screens the same way.
   On small screens, the language link shows the language code (for example

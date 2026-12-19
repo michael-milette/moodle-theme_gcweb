@@ -457,6 +457,20 @@ ol.breadcrumb {
 .nav {
     display: block;
 }
+/* Course bulk editing bar: keep Boost's single row of borderless action buttons and its normal-weight label. */
+#sticky-footer .bulkactions ul.actions.nav {
+    display: flex;
+    margin-left: 0;
+}
+#sticky-footer .bulkactions [data-for="bulkaction"],
+#sticky-footer .bulkactions [data-for="bulkcancel"] {
+    border-color: transparent;
+    margin-left: 0;
+}
+#sticky-footer .bulkactions .form-check-label {
+    font-weight: normal;
+    margin-bottom: 0;
+}
 /* Moodle's navigation bars (secondary navigation) are flex rows. Moodle moves items that don't fit into "More". */
 .nav.more-nav {
     display: flex;
