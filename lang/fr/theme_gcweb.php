@@ -75,8 +75,8 @@ $string['region-content-post'] = 'Bas';
 // General tab (Unneeded blocks uses strings from the Boost theme).
 //
 $string['tabgeneral'] = 'Général';
-// $string['shownavdrawer'] = '';
-// $string['shownavdrawer_desc'] = '';
+$string['shownavdrawer'] = 'Afficher l\'index du cours aux étudiants';
+$string['shownavdrawer_desc'] = 'Afficher ou masquer l\'index du cours et son bouton pour les étudiants et les autres utilisateurs qui ne peuvent pas modifier le cours. Les utilisateurs qui peuvent modifier le cours le voient toujours.';
 
 //
 // Frontpage tab.

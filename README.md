@@ -187,7 +187,9 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Content bank is always in the course navigation for users allowed to use it.
   The saved values are deleted when the theme is upgraded.
 * The Nav Drawer tab was removed. "Show nav drawer to students" moved to the
-  General tab. The "Nav Drawer Default" setting was removed: like Moodle, the
+  General tab and is now called "Show course index to students". When it's
+  off, only users who can edit the course see the course index. The "Nav Drawer
+  Default" setting was removed: like Moodle, the
   course index now starts open until each user closes it, and Moodle remembers
   that choice. Its saved value is deleted when the theme is upgraded.
 * Page actions such as "Bulk actions" in an editing course now appear at the

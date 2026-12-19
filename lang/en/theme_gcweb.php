@@ -75,8 +75,8 @@ $string['region-content-post'] = 'Bottom';
 // General tab (Unneeded blocks uses strings from the Boost theme).
 //
 $string['tabgeneral'] = 'General';
-$string['shownavdrawer'] = 'Show nav drawer to students';
-$string['shownavdrawer_desc'] = 'Show or hide the Moodle navigation drawer button and drawer to students. Non-editing teacher roles and above will always see it.';
+$string['shownavdrawer'] = 'Show course index to students';
+$string['shownavdrawer_desc'] = 'Show or hide the course index and its button to students and other users who cannot edit the course. Users who can edit the course always see it.';
 
 //
 // Frontpage tab.
