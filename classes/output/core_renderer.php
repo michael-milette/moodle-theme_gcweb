@@ -320,32 +320,35 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * The full breadcrumb trail ("You are here"), as in Moodle 3.x.
      *
      * Boost shortens the trail because it shows the same links in its secondary navigation.
-     * GCWeb pages need the full trail in the WET breadcrumb bar. Repeated items with the same
-     * text and link are removed, as Boost does. For example, on the site home page Moodle's
-     * trail would otherwise be "Home > Home".
+     * GCWeb pages need the full trail in the WET breadcrumb bar. The {@see breadcrumbs} class
+     * fills in steps that Moodle leaves out. The "Pre-breadcrumbs" setting adds the
+     * administrator's own items before the trail.
      *
      * @return string
      */
     public function navbar(): string {
-        $items = [];
-        $seen = [];
-        // Walk backwards so that the last copy of a repeated item is the one kept.
-        foreach (array_reverse($this->page->navbar->get_items()) as $item) {
-            $url = $item->action instanceof action_link ? $item->action->url : $item->action;
-            if ($url !== null && $url !== '') {
-                $key = $item->get_content() . '|' . ($url instanceof moodle_url ? $url->out(false) : (string) $url);
-                if (isset($seen[$key])) {
-                    continue;
-                }
-                $seen[$key] = true;
-            }
-            $items[] = $item;
+        $items = (new breadcrumbs($this->page))->get_items();
+        return $this->render_from_template('core/navbar', [
+            'prebreadcrumbs' => $this->prebreadcrumbs(),
+            'get_items' => $items,
+        ]);
+    }
+
+    /**
+     * The breadcrumb items from the "Pre-breadcrumbs" setting, for example a link to the
+     * department's website.
+     *
+     * The setting holds list items (`<li>`) entered by an administrator, so HTML is allowed.
+     * It is not cleaned because HTML Purifier would drop list items that are outside a list.
+     *
+     * @return string
+     */
+    protected function prebreadcrumbs(): string {
+        $html = trim((string) get_config('theme_gcweb', 'prebreadcrumbs'));
+        if ($html === '') {
+            return '';
         }
-        $items = array_reverse($items);
-        if ($items) {
-            end($items)->set_last(true);
-        }
-        return $this->render_from_template('core/navbar', ['get_items' => $items]);
+        return format_text($html, FORMAT_HTML, ['noclean' => true, 'context' => \core\context\system::instance()]);
     }
 
     /**

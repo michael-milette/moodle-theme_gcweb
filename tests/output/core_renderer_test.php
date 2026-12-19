@@ -113,6 +113,131 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
+     * Set up a page for the breadcrumb tests and return the renderer.
+     *
+     * @param string $url Page address.
+     * @param array $params Page address parameters.
+     * @param string $pagetype Page type.
+     * @param \stdClass|null $course Course of the page, or null for the site.
+     * @return core_renderer
+     */
+    protected function breadcrumb_page(
+        string $url,
+        array $params,
+        string $pagetype,
+        ?\stdClass $course = null
+    ): core_renderer {
+        global $OUTPUT, $PAGE;
+
+        $PAGE = new \moodle_page();
+        if ($course) {
+            $PAGE->set_course($course);
+        } else {
+            $PAGE->set_context(\core\context\system::instance());
+        }
+        $PAGE->set_url($url, $params);
+        $PAGE->set_pagetype($pagetype);
+        $PAGE->set_pagelayout('admin');
+        $PAGE->force_theme('gcweb');
+        $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        return $OUTPUT;
+    }
+
+    /**
+     * The text of the first breadcrumb item ("Home" or "Dashboard", depending on the site's home page).
+     *
+     * @return string
+     */
+    protected function home_text(): string {
+        global $PAGE;
+        return $PAGE->navigation->text;
+    }
+
+    /**
+     * The text of each breadcrumb item, in order.
+     *
+     * @param string $html Breadcrumb HTML.
+     * @return string[]
+     */
+    protected function breadcrumb_texts(string $html): array {
+        $dom = new \DOMDocument();
+        $dom->loadHTML('<?xml encoding="utf-8"?>' . $html, LIBXML_NOERROR);
+        $texts = [];
+        foreach ($dom->getElementsByTagName('li') as $li) {
+            $texts[] = trim($li->textContent);
+        }
+        return $texts;
+    }
+
+    /**
+     * Site administration pages get their trail from the admin tree, found by section name.
+     */
+    public function test_navbar_admin_pages(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $admin = get_string('administrationsite');
+
+        $output = $this->breadcrumb_page('/admin/category.php', ['category' => 'appearance'], 'admin-setting-appearance');
+        $home = $this->home_text();
+        $this->assertSame([$home, $admin, get_string('appearance', 'admin')], $this->breadcrumb_texts($output->navbar()));
+    }
+
+    /**
+     * Site administration pages outside admin/ are found in the admin tree by their address.
+     */
+    public function test_navbar_admin_page_found_by_address(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $output = $this->breadcrumb_page('/cohort/index.php', [], 'admin-cohort-index');
+        $this->assertSame(
+            [
+                $this->home_text(),
+                get_string('administrationsite'),
+                get_string('users', 'admin'),
+                get_string('accounts', 'admin'),
+                get_string('cohorts', 'cohort'),
+            ],
+            $this->breadcrumb_texts($output->navbar())
+        );
+    }
+
+    /**
+     * Pages that Moodle leaves without a trail get the steps that lead to them.
+     */
+    public function test_navbar_fixed_trails(): void {
+        global $USER;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course(['shortname' => 'GCWEBBC']);
+
+        $output = $this->breadcrumb_page('/user/edit.php', ['id' => $USER->id], 'user-edit');
+        $this->assertSame(
+            [$this->home_text(), get_string('profile'), get_string('editmyprofile')],
+            $this->breadcrumb_texts($output->navbar())
+        );
+
+        $output = $this->breadcrumb_page('/user/index.php', ['id' => $course->id], 'course-view-participants', $course);
+        $texts = $this->breadcrumb_texts($output->navbar());
+        $this->assertSame(['GCWEBBC', get_string('participants')], array_slice($texts, -2));
+    }
+
+    /**
+     * The "Pre-breadcrumbs" setting adds the administrator's items before "Home".
+     */
+    public function test_navbar_prebreadcrumbs(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('prebreadcrumbs', '<li><a href="https://example.com/">Example department</a></li>', 'theme_gcweb');
+
+        $output = $this->breadcrumb_page('/user/edit.php', [], 'user-edit');
+        $texts = $this->breadcrumb_texts($output->navbar());
+
+        $this->assertSame(['Example department', $this->home_text()], array_slice($texts, 0, 2));
+    }
+
+    /**
      * The main menu "More" item and its script are added unless the "mainmenumore" setting is off.
      */
     public function test_full_header_main_menu_more(): void {

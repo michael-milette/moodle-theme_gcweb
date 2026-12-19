@@ -407,11 +407,11 @@ ol.breadcrumb {
 .breadcrumb > li + li:last-child:before {
     padding-right: 0.75rem !important;
 }
-/* Fix focus outline. */
-.breadcrumb-item a {
+/* Fix focus outline. Also for items from the "Pre-breadcrumbs" setting, which have no class. */
+.breadcrumb > li a {
     margin: 0 2px;
 }
-.breadcrumb-item {
+.breadcrumb > li {
     line-height: 1.625rem;
 }
 

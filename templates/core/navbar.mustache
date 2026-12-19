@@ -19,8 +19,21 @@
 
     Navbar template.
 
+    Context variables required for this template:
+    * prebreadcrumbs - List items from the theme's "Pre-breadcrumbs" setting (HTML), shown first.
+    * get_items - Breadcrumb navigation nodes, from "Home" to the current page.
+
+    Example context (json):
+    {
+        "prebreadcrumbs": "<li><a href=\"https://example.com/\">Example</a></li>",
+        "get_items": [
+            {"has_action": true, "action": "https://example.com/moodle/", "get_content": "Home"},
+            {"has_action": false, "text": "Current page", "is_last": true}
+        ]
+    }
 }}
     <ol class="breadcrumb">
+        {{{prebreadcrumbs}}}
         {{#get_items}}
             {{#has_action}}
                 <li class="breadcrumb-item{{#is_hidden}} dimmed_text{{/is_hidden}}">

@@ -252,6 +252,14 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Moodle 3.x (for example Dashboard > Courses > Course > Section > Activity).
   Repeated items are removed, so the Home page shows "Home" instead of
   "Home > Home".
+* Pages that had no breadcrumbs, or only part of the path, now have them:
+  site administration pages (the path comes from the Site administration
+  menu), Edit profile, Participants, Calendar and course pages that left out
+  the course (for example Course administration). Repeated neighbours such
+  as "Notes > Notes" are shown once.
+* The "Pre-breadcrumbs" setting (Header tab) now works. Its links appear
+  before "Home", for example a link to your department's website. It never
+  worked in the Moodle 3.x versions of the theme.
 * Page headings no longer end with " | " and the site name. Moodle adds the
   site name to every page title, and some pages use their title as the
   heading (for example Dashboard, My courses and Messages).
