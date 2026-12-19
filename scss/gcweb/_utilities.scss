@@ -231,12 +231,19 @@ a.dimmed_text:visited,
 /*
  * The pale backgrounds above are for content. Moodle's status badges (for example on the
  * Participants page) put white or dark text on them, so give badges solid colours instead.
+ * Info and danger badges have white text, with at least 5.4:1 contrast.
  */
 .badge.bg-success {
     background-color: gcweb-color(badge-success-bg) !important;
 }
 .badge.bg-warning {
     background-color: gcweb-color(badge-warning-bg) !important;
+}
+.badge.bg-info {
+    background-color: gcweb-color(badge-info-bg) !important;
+}
+.badge.bg-danger {
+    background-color: gcweb-color(badge-danger-bg) !important;
 }
 /*
  * When a link's #hash points to a tab panel, course section or activity, WET makes it focusable
@@ -254,10 +261,10 @@ a.dimmed_text:visited,
  * which can't be read on the pale backgrounds above. Use dark text in those cells.
  */
 .table-dark {
-    .bg-success,
-    .bg-info,
-    .bg-warning,
-    .bg-danger {
+    .bg-success:not(.badge),
+    .bg-info:not(.badge),
+    .bg-warning:not(.badge),
+    .bg-danger:not(.badge) {
         color: gcweb-color(text-dark) !important;
     }
 }

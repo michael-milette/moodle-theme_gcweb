@@ -117,6 +117,8 @@ $gcweb-danger-color: #a94442 !default; // .text-danger.
 $gcweb-danger-bg: #f2dede !default; // .bg-danger.
 $gcweb-badge-success-bg: #357a32 !default; // Success badges.
 $gcweb-badge-warning-bg: #f0ad4e !default; // Warning badges.
+$gcweb-badge-info-bg: #31708f !default; // Info badges.
+$gcweb-badge-danger-bg: #d3080c !default; // Danger badges.
 $gcweb-alert-success-border: #278400 !default; // Success alert border.
 $gcweb-alert-warning-border: #f90 !default; // Warning alert border.
 $gcweb-alert-info-border: #269abc !default; // Info alert border.
@@ -210,6 +212,8 @@ $gcweb-colors: (
     "danger-bg": $gcweb-danger-bg,
     "badge-success-bg": $gcweb-badge-success-bg,
     "badge-warning-bg": $gcweb-badge-warning-bg,
+    "badge-info-bg": $gcweb-badge-info-bg,
+    "badge-danger-bg": $gcweb-badge-danger-bg,
     "alert-success-border": $gcweb-alert-success-border,
     "alert-warning-border": $gcweb-alert-warning-border,
     "alert-info-border": $gcweb-alert-info-border,
