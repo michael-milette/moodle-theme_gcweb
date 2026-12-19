@@ -195,8 +195,7 @@ class course_renderer extends \core_course_renderer {
             }
         }
         if (empty($imgurl)) {
-            global $OUTPUT;
-            $imgurl = $OUTPUT->get_generated_image_for_id($course->id);
+            $imgurl = $this->output->get_generated_image_for_id($course->id);
         }
         return $imgurl;
     }
@@ -502,6 +501,30 @@ class course_renderer extends \core_course_renderer {
         return true;
     }
 
+    /**
+     * Removes courses whose forced language is not the current language.
+     *
+     * Course lists from the course category API don't include the course language, so it is read for all the
+     * listed courses in one query. Only the first two letters are compared, so "fr_ca" matches "fr".
+     *
+     * @param array $courses Course records or core_course_list_element objects.
+     * @return array The courses that have no forced language or are in the current language.
+     */
+    protected function filter_by_language(array $courses): array {
+        global $DB;
+
+        if (empty($courses)) {
+            return $courses;
+        }
+        $lang = strtolower(substr(current_language(), 0, 2));
+        $ids = array_map(fn($course) => $course->id, $courses);
+        $langs = $DB->get_records_list('course', 'id', $ids, '', 'id, lang');
+        return array_filter($courses, function ($course) use ($lang, $langs): bool {
+            $courselang = strtolower(substr($langs[$course->id]->lang ?? '', 0, 2));
+            return $course->id == SITEID || $courselang === '' || $courselang === $lang;
+        });
+    }
+
     // This makes it possible to pass parameters by reference instead of by value
     // so that search_courses() can access the filtered list of courses and totalcount.
     protected function coursecat_courses(coursecat_helper $chelper, $courses, $totalcount = null) {
@@ -532,16 +555,10 @@ class course_renderer extends \core_course_renderer {
 
         // Applicable to all course listings.
         if (!empty($this->page->theme->settings->filtercoursesbylang)) {
-            // Filter out courses if forced-language doesn't match the current language.
-            $lang = strtolower(substr(current_language(), 0, 2));
-            foreach($courses as $key => $course) {
-                if (isset($course->lang)) {
-                    $clang = strtolower(substr($course->lang, 0, 2));;
-                    if ($course->id != SITEID and !empty($clang) and $clang != $lang) {
-                        unset($courses[$key]);
-                        $recount = true;
-                    }
-                }
+            $filtered = $this->filter_by_language($courses);
+            if (count($filtered) != count($courses)) {
+                $courses = $filtered;
+                $recount = true;
             }
         }
 

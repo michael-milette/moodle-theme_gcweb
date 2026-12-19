@@ -219,6 +219,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Short summaries don't get a button.
 * The unused "Scroll" course list option was removed. It never had a setting
   on the admin page.
+* "Filter courses by language" (Course lists tab) works again on the Home
+  page, All courses, course category pages and course search results. Before,
+  those lists never checked the course language, so courses forced to the
+  other language were still listed.
 * Participants page: the role list that opens when you edit a user's roles is
   no longer cut off inside the table, even when the course has only one
   participant. The "Active" status is now dark green (#357A32) with white text
