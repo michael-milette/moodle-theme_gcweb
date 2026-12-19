@@ -46,8 +46,11 @@ ul.section li.activity {
     padding: 0.625rem;
     margin: 0 1.0625rem;
 }
+/* Moodle gives text and media areas the class "label", which WET styles as a small bold badge. */
 li.activity.label {
     border: initial;
+    padding: 0;
+    font-weight: inherit;
 }
 /* Completion icons. */
 .icon.iconsmall {
