@@ -182,6 +182,74 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
+     * The header shows the alternate logo for the page language, falls back to the English one,
+     * and shows the Government of Canada signature when there is no alternate logo.
+     * Saving a logo stores its size, so the header can make room for it.
+     */
+    public function test_alternate_logo(): void {
+        global $CFG, $SESSION;
+        require_once($CFG->dirroot . '/theme/gcweb/lib.php');
+
+        $this->resetAfterTest();
+        $fs = get_file_storage();
+        $syscontextid = \core\context\system::instance()->id;
+        // Upload and save a logo, as the admin setting does.
+        $addlogo = function (string $setting, string $filename, string $viewbox) use ($fs, $syscontextid): void {
+            $filerecord = ['contextid' => $syscontextid, 'component' => 'theme_gcweb', 'filearea' => $setting,
+                'itemid' => 0, 'filepath' => '/', 'filename' => $filename];
+            $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' . $viewbox . '"></svg>';
+            $fs->create_file_from_string($filerecord, $svg);
+            set_config($setting, '/' . $filename, 'theme_gcweb');
+            theme_gcweb_alternate_logo_updated('s_theme_gcweb_' . $setting);
+        };
+        $logo = function (string $lang): ?array {
+            global $SESSION;
+            $SESSION->forcelang = $lang;
+            return $this->setup_page(null, 'standard')->page_context()->header()['alternatelogo'];
+        };
+
+        // No alternate logo: the template shows the signature.
+        $this->assertNull($logo('en'));
+        $this->assertNull($logo('fr_ca'));
+
+        // Only a French logo: English pages keep the signature. A logo up to 40px high is shown at its own width.
+        $addlogo('alternatelogofr', 'fr.svg', '0 0 300 30');
+        $this->assertNull($logo('en'));
+        $fr = $logo('fr_ca');
+        $this->assertStringEndsWith('/theme_gcweb/alternatelogofr/' . theme_get_revision() . '/fr.svg', $fr['url']);
+        $this->assertSame([300, 30, 300], [$fr['width'], $fr['height'], $fr['displaywidth']]);
+
+        // Both logos: each language gets its own. A taller logo is shown 40px high, so it is narrower.
+        $addlogo('alternatelogoen', 'en.svg', '0 0 874 54');
+        $en = $logo('en');
+        $this->assertStringEndsWith('/alternatelogoen/' . theme_get_revision() . '/en.svg', $en['url']);
+        $this->assertSame([874, 54, 648], [$en['width'], $en['height'], $en['displaywidth']]);
+        $this->assertStringEndsWith('/alternatelogofr/' . theme_get_revision() . '/fr.svg', $logo('fr')['url']);
+
+        // Screen readers read the site name until the logo names are set.
+        $this->assertSame(format_string(get_site()->fullname), $en['name']);
+        set_config('alternatelogonameen', 'Science & Innovation Canada', 'theme_gcweb');
+        set_config('alternatelogonamefr', 'Sciences et Innovation Canada', 'theme_gcweb');
+        // The name in the page language comes first; the other is marked with its language.
+        $nameen = 'Science &amp; Innovation Canada';
+        $namefr = 'Sciences et Innovation Canada';
+        $this->assertSame($nameen . ' / <span lang="fr">' . $namefr . '</span>', $logo('en')['name']);
+        $this->assertSame($namefr . ' / <span lang="en">' . $nameen . '</span>', $logo('fr_ca')['name']);
+        // A name in only one language is marked with its language on pages in the other language.
+        set_config('alternatelogonameen', '', 'theme_gcweb');
+        $this->assertSame('<span lang="fr">Sciences et Innovation Canada</span>', $logo('en')['name']);
+
+        // Only an English logo: French pages use it too. Removing a logo removes its size.
+        $fs->delete_area_files($syscontextid, 'theme_gcweb', 'alternatelogofr');
+        set_config('alternatelogofr', '', 'theme_gcweb');
+        theme_gcweb_alternate_logo_updated('s_theme_gcweb_alternatelogofr');
+        $this->assertFalse(get_config('theme_gcweb', 'alternatelogofrwidth'));
+        $this->assertStringEndsWith('/alternatelogoen/' . theme_get_revision() . '/en.svg', $logo('fr_ca')['url']);
+
+        unset($SESSION->forcelang);
+    }
+
+    /**
      * When "shownavdrawer" is off, only users who can update the course see the course index.
      */
     public function test_course_index_visibility(): void {

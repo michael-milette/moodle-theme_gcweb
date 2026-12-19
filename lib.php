@@ -198,7 +198,8 @@ function theme_gcweb_get_extra_scss($theme) {
  * @return bool
  */
 function theme_gcweb_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = array()) {
-    if ($context->contextlevel == CONTEXT_SYSTEM && ($filearea === 'logo' || $filearea === 'backgroundimage')) {
+    $fileareas = ['logo', 'backgroundimage', 'alternatelogoen', 'alternatelogofr'];
+    if ($context->contextlevel == CONTEXT_SYSTEM && in_array($filearea, $fileareas, true)) {
         $theme = theme_config::load('gcweb');
         // By default, theme files must be cache-able by both browsers and proxies.
         if (!array_key_exists('cacheability', $options)) {
@@ -208,6 +209,31 @@ function theme_gcweb_pluginfile($course, $cm, $context, $filearea, $args, $force
     } else {
         send_file_not_found();
     }
+}
+
+/**
+ * Called when an alternate logo is saved. Stores the logo's size, so the header can make room for it, and resets the theme caches.
+ *
+ * The size is saved in the {setting}width and {setting}height settings, or removed when there is no logo.
+ *
+ * @param string $fullname Full name of the admin setting, such as s_theme_gcweb_alternatelogoen.
+ */
+function theme_gcweb_alternate_logo_updated(string $fullname): void {
+    $setting = preg_replace('/^s_theme_gcweb_/', '', $fullname);
+    if (in_array($setting, ['alternatelogoen', 'alternatelogofr'], true)) {
+        $contextid = context_system::instance()->id;
+        $files = get_file_storage()->get_area_files($contextid, 'theme_gcweb', $setting, 0, 'sortorder', false);
+        $file = reset($files);
+        $imageinfo = $file ? $file->get_imageinfo() : false;
+        if (!empty($imageinfo['width']) && !empty($imageinfo['height'])) {
+            set_config($setting . 'width', (int) $imageinfo['width'], 'theme_gcweb');
+            set_config($setting . 'height', (int) $imageinfo['height'], 'theme_gcweb');
+        } else {
+            unset_config($setting . 'width', 'theme_gcweb');
+            unset_config($setting . 'height', 'theme_gcweb');
+        }
+    }
+    theme_reset_all_caches();
 }
 
 /**

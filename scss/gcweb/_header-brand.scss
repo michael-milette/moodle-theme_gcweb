@@ -96,6 +96,28 @@ header .brand img {
         max-width: 360px;
     }
 }
+/* Alternate logos can have any shape: keep their proportions within the same space as the signature. */
+header .brand img.gcweb-alternatelogo {
+    width: auto;
+}
+/*
+ * When the size of the alternate logo is known, the column fits the logo instead of the signature, up to two thirds of
+ * the header, and the search box takes the rest. --gcweb-logo-width is the logo width at the maximum height (40px).
+ */
+@media screen and (min-width: 768px) {
+    header .brand.col-md-4.col-xs-5.gcweb-brand-sized {
+        width: calc(var(--gcweb-logo-width) + 15px);
+        max-width: 66.66666667%;
+    }
+    header .brand.gcweb-brand-sized img {
+        max-width: 100%;
+    }
+    /* The search box takes the rest of the row, or moves to its own row if it does not fit. */
+    header .brand.gcweb-brand-sized ~ #wb-srch {
+        flex: 1 1 auto;
+        width: auto;
+    }
+}
 
 /*
  * Language link: like the Canada.ca application templates (CDTS). Below 768px it shows the

@@ -18,6 +18,7 @@ namespace theme_gcweb\output;
 
 use core\context\course as context_course;
 use core\context\system as context_system;
+use core\output\html_writer;
 use core\url as moodle_url;
 use moodle_page;
 use stdClass;
@@ -91,6 +92,7 @@ class page_context {
             'wetboew' => $this->wetboew_url(),
             'lang' => $this->lang(),
             'langmenu' => $this->lang_menu(),
+            'alternatelogo' => $this->alternate_logo(),
             'sitename' => format_string($SITE->fullname, true,
                 ['context' => context_system::instance(), 'escape' => false]),
             'showsearch' => $this->show_search(),
@@ -199,6 +201,70 @@ class page_context {
      */
     protected function lang(): string {
         return strtolower(substr(current_language(), 0, 2));
+    }
+
+    /**
+     * The alternate logo for the page language, or null to show the Government of Canada signature.
+     *
+     * French pages use the French logo if there is one, then the English logo. Other pages use the English logo.
+     * The width and height are saved when the logo is uploaded. They are 0 if unknown.
+     *
+     * @return array|null URL, width and height, the width shown at the maximum header height (displaywidth),
+     *     and the name for screen readers (name, HTML).
+     */
+    protected function alternate_logo(): ?array {
+        // Matches the maximum logo height in scss/gcweb/_header-brand.scss.
+        $maxheight = 40;
+
+        $settings = $this->lang() === 'fr' ? ['alternatelogofr', 'alternatelogoen'] : ['alternatelogoen'];
+        foreach ($settings as $setting) {
+            $url = $this->page->theme->setting_file_url($setting, $setting);
+            if (!$url) {
+                continue;
+            }
+            $width = (int) ($this->config->{$setting . 'width'} ?? 0);
+            $height = (int) ($this->config->{$setting . 'height'} ?? 0);
+            if ($width <= 0 || $height <= 0) {
+                $width = $height = 0;
+            }
+            return [
+                'url' => $url,
+                'width' => $width,
+                'height' => $height,
+                'displaywidth' => $height > $maxheight ? (int) ceil($width * $maxheight / $height) : $width,
+                'name' => $this->alternate_logo_name(),
+            ];
+        }
+        return null;
+    }
+
+    /**
+     * The name in the alternate logo, for screen readers, like the Government of Canada signature.
+     *
+     * The logo is bilingual, so the name is given in the page language first, then in the other official
+     * language. Each part not in the page language is marked with its language, so screen readers
+     * pronounce it correctly. Without a name, the site name is used.
+     *
+     * @return string HTML.
+     */
+    protected function alternate_logo_name(): string {
+        global $SITE;
+
+        $pagelang = $this->lang();
+        $langs = $pagelang === 'fr' ? ['fr', 'en'] : ['en', 'fr'];
+        $parts = [];
+        foreach ($langs as $lang) {
+            $name = trim($this->config->{'alternatelogoname' . $lang} ?? '');
+            if ($name === '') {
+                continue;
+            }
+            $name = format_string($name, true, ['context' => context_system::instance()]);
+            $parts[] = $lang === $pagelang ? $name : html_writer::span($name, '', ['lang' => $lang]);
+        }
+        if (!$parts) {
+            return format_string($SITE->fullname, true, ['context' => context_system::instance()]);
+        }
+        return implode(' / ', $parts);
     }
 
     /**

@@ -325,6 +325,19 @@ By using this theme, departments and agencies in the Government of Canada can fo
   Notifications. When they are turned on in Site
   administration > Development > Debugging, the performance info, page info
   and validator links show in a dark band at the bottom of the page.
+* New settings: "Alternate logo (English)" and "Alternate logo (French)"
+  (Header tab) replace the Government of Canada signature at the top left of
+  the page. English pages use the English logo. French pages use the French
+  logo, or the English one if there is no French logo. Without a logo, the
+  page shows the Government of Canada signature. The logo is shown up to 40
+  pixels high, and the header makes room for its width (the size is read from
+  the file when it is saved). SVG is recommended. Screen readers read the
+  organization name set under each logo ("Name in the alternate logo"), in the
+  page language first, then in the other official language, or the site name if
+  none is set. Under the Federal Identity Program, sites open to the public must
+  show the Government of Canada signature; only internal sites (such as an
+  intranet) may use a departmental signature instead. The signature must be
+  bilingual, with the page language first.
 * We have completed initial development and specification design.
 * The theme is now compatible with Moodle LMS 3.9, 3.10 and 3.11.
 * The theme now supports H5P activity content types and the H5P Content Bank.

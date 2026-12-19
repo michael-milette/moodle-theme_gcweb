@@ -43,6 +43,15 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('prebreadcrumbs', ''); // None.
 }
 
+// Add site name to Page Titles (title).
+$name = $themename . '/titlesitename';
+$title = get_string('titlesitename', $themename);
+$description = get_string('titlesitename_desc', $themename);
+$default = 0;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
 // Site type indicator.
 $name = $themename . '/sitetype';
 $title = get_string('sitetype' , $themename);
@@ -58,14 +67,25 @@ $setting = new admin_setting_configselect($name, $title, $description, $default,
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
-// Add site name to Page Titles (title).
-$name = $themename . '/titlesitename';
-$title = get_string('titlesitename', $themename);
-$description = get_string('titlesitename_desc', $themename);
-$default = 0;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
+// Alternate logos that replace the Government of Canada signature, each followed by the name in it for screen readers.
+// The file area has the same name as the logo setting.
+require_once(__DIR__ . '/../lib.php');
+foreach (['en', 'fr'] as $lang) {
+    $logo = 'alternatelogo' . $lang;
+    $name = $themename . '/' . $logo;
+    $title = get_string($logo, $themename);
+    $description = get_string($logo . '_desc', $themename);
+    $options = ['maxfiles' => 1, 'accepted_types' => ['web_image']];
+    $setting = new admin_setting_configstoredfile($name, $title, $description, $logo, 0, $options);
+    $setting->set_updatedcallback('theme_gcweb_alternate_logo_updated');
+    $page->add($setting);
+
+    $logoname = 'alternatelogoname' . $lang;
+    $name = $themename . '/' . $logoname;
+    $title = get_string($logoname, $themename);
+    $description = get_string($logoname . '_desc', $themename);
+    $page->add(new admin_setting_configtext($name, $title, $description, '', PARAM_TEXT));
+}
 
 // User menu: Show Profile link.
 $name = $themename . '/showumprofilelink';

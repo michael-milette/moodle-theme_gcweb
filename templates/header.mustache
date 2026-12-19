@@ -38,10 +38,18 @@
                     </ul>
                 </section>
                 {{/langmenu}}
+                {{#alternatelogo}}
+                <div class="brand col-md-4 col-xs-5{{#displaywidth}} gcweb-brand-sized" style="--gcweb-logo-width: {{ displaywidth }}px;{{/displaywidth}}">
+                    <img class="gcweb-alternatelogo" src="{{ url }}" alt=""{{#width}} width="{{ width }}" height="{{ height }}"{{/width}}>
+                    <span class="wb-inv">{{{ name }}}</span>
+                </div>
+                {{/alternatelogo}}
+                {{^alternatelogo}}
                 <div class="brand col-md-4 col-xs-5">
                     <img src="{{{ wetboew }}}/assets/sig-blk-{{{ lang }}}.svg" alt="">
                     <span class="wb-inv">{{# str }} governmentofcanada, theme_gcweb {{/ str }}</span>
                 </div>
+                {{/alternatelogo}}
                 {{#showsearch}}
                     <section id="wb-srch" class="col-lg-8 text-right visible-md visible-lg">
                         <h2>{{# str }} search, theme_gcweb {{/ str }}</h2>
