@@ -322,7 +322,8 @@ By using this theme, departments and agencies in the Government of Canada can fo
   - **GC Design System colours**: a lighter look with the colours of the GC
     Design System: white site name and menu bands, a thick dark line above
     the menu with no lines between its items, drop-down menus shown as
-    floating cards with underlined links, dark blue buttons and a white
+    floating cards whose links are underlined only when you point to them,
+    dark blue buttons and a white
     course index. Pages keep the GCWeb layout and WET features, so
     course content doesn't need to change.
   - **Custom colours**: choose 4 colours, for example for an intranet: the
@@ -341,6 +342,19 @@ By using this theme, departments and agencies in the Government of Canada can fo
   modes" setting), pages that use GCWeb stay in light mode. GCWeb has no dark
   colours yet, and mixing Moodle's dark colours with GCWeb's light ones would
   make text hard to read.
+- Main menu dropdowns with many items, such as Site administration, are no
+  longer cut off. Scroll the page to reach the last items.
+- Course summaries in course lists are now cleaned like the rest of Moodle's
+  course lists: scripts and some unsafe markup that teachers enter are removed.
+  If a summary relied on such markup, edit it with the editor's HTML view.
+- The "Show profile section" settings for User picture, Additional names,
+  Interests and Optional now hide those sections of the Edit profile page. They
+  had no effect before. Sites that kept the defaults see no change.
+- Resetting the theme settings no longer makes Moodle ask to install the theme
+  again.
+- Names that a user enters are now shown as plain text in page headings, and
+  another user's name is only added to a page heading for someone who may see
+  that user's profile.
 - Links are now the WET and Canada.ca link blue (`#284162`) instead of the
   dark grey-green (`#284142`) the theme used before.
 - Text and media areas (labels) no longer show their text in bold. WET's
