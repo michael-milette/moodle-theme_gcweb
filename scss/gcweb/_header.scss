@@ -87,6 +87,10 @@ ul.app-list-account {
 .wb-menu .sm {
     margin-left: 0;
 }
+/* WET cuts open menus off at 1000px. Let a long menu show all its items; the page scrolls to reach the end. */
+#wb-sm .sm.open {
+    max-height: none;
+}
 /* WET puts the chevron of an open menu behind the item, where its grey background hides it. Keep it visible. */
 .wb-menu .sm-open .expicon {
     z-index: auto;
@@ -353,15 +357,16 @@ ul.app-list-account {
         padding: 0.75rem;
         background: transparent !important;
         color: gcweb-color(link-color) !important;
-        text-decoration: underline;
-        text-decoration-thickness: 0.0625rem;
-        text-underline-offset: 0.3em;
+        text-decoration: none;
         white-space: normal;
     }
+    /* Menu items aren't underlined like links; the underline only shows on hover. */
     #wb-sm .menu .sm.open li a:hover,
     #wb-sm .menu .sm.open li summary:hover {
         color: gcweb-color(link-hover-color) !important;
+        text-decoration: underline;
         text-decoration-thickness: 0.125rem;
+        text-underline-offset: 0.3em;
     }
     #wb-sm .menu .sm.open li a:focus,
     #wb-sm .menu .sm.open li summary:focus {
