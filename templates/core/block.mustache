@@ -16,14 +16,15 @@
 }}
 {{! Block Skip Link }}
 {{#showskiplink}}
-  <a href="#sb-{{skipid}}" class="sr-only sr-only-focusable">{{#str}}skipa, access, {{{title}}}{{/str}}</a>
+  <a href="#sb-{{skipid}}" class="visually-hidden-focusable">{{#str}}skipa, access, {{{title}}}{{/str}}</a>
 {{/showskiplink}}
 
 {{! Start Block Container }}
 <section id="{{id}}"
      class="{{#hidden}}hidden{{/hidden}} {{class}} {{#hascontrols}}block_with_controls{{/hascontrols}} card mb-3"
-     role="{{ariarole}}"
+     {{#ariarole}}role="{{.}}"{{/ariarole}}
      data-block="{{type}}"
+     data-instance-id="{{blockinstanceid}}"
      {{#arialabel}}
         aria-label={{#quote}}{{{arialabel}}}{{/quote}}
      {{/arialabel}}
@@ -42,7 +43,7 @@
         {{/title}}
 
         {{#hascontrols}}
-            <div class="block-controls float-right header">
+            <div class="block-controls float-end header">
                 {{{controls}}}
             </div>
         {{/hascontrols}}
@@ -60,5 +61,5 @@
 
 {{! Block Skip Link Target }}
 {{#showskiplink}}
-  <span id="sb-{{skipid}}"></span>
+  <span id="sb-{{skipid}}" tabindex="-1"></span>
 {{/showskiplink}}
