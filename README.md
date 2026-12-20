@@ -331,9 +331,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
     contrast. The accent must have at least 4.5:1 contrast with white; the
     setting won't save a lighter colour.
 
-  Changing the scheme or the colours purges the theme caches. The WET mobile
-  menu panel and the GCWeb search button keep their GCWeb colours in every
-  scheme.
+  Changing the scheme or the colours purges the theme caches. The WET menu
+  panel on phones and the GCWeb search button follow the scheme too: the
+  accent colour and darker shades of it with custom colours. A light course
+  index gets a thin grey line along its edge so it stands apart from the page.
 - If Moodle's experimental colour modes are turned on (Boost's "Enable colour
   modes" setting), pages that use GCWeb stay in light mode. GCWeb has no dark
   colours yet, and mixing Moodle's dark colours with GCWeb's light ones would

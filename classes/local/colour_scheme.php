@@ -46,6 +46,9 @@ class colour_scheme {
     /** @var float Lowest contrast allowed between text and its background (WCAG 2.2 AA, 1.4.3). */
     const MIN_TEXT_CONTRAST = 4.5;
 
+    /** @var float A course index with less contrast than this against the white page gets a line along its edge. */
+    const MIN_SEPARATION_CONTRAST = 1.5;
+
     /** @var string[] Custom colour settings and their defaults (the GCWeb for Applications colours). */
     const CUSTOM_COLOURS = [
         'colourappbar' => '#38414d',
@@ -83,8 +86,17 @@ class colour_scheme {
         'submenu-color' => '#333333',
         'submenu-more-bg' => '#e6e6e6',
         'appbar-mobile-bg' => '#ffffff',
-        // Side navigation (--gcds-nav-link-*).
+        // Menu panel on phones. The GC Design System has none, so it uses the dark button and link colours.
+        'mobilemenu-header-bg' => '#1f497a',
+        'mobilemenu-bg' => '#26374a',
+        'mobilemenu-info-bg' => '#1c2938',
+        'mobilemenu-info-border' => '#0f1720',
+        // Search button, like primary buttons (--gcds-button-primary-*).
+        'search-btn-bg' => '#26374a',
+        'search-btn-hover-bg' => '#1f497a',
+        // Side navigation (--gcds-nav-link-*). The border is the top navigation border.
         'courseindex-bg' => '#ffffff',
+        'courseindex-border' => '#d9d9d9',
         'courseindex-color' => '#1f497a',
         'courseindex-hover-bg' => '#f2f2f2',
         'courseindex-focus-color' => '#1354ec',
@@ -179,7 +191,16 @@ class colour_scheme {
             'submenu-color' => $menutext,
             'submenu-more-bg' => self::shade($menu, $menutext, 20),
             'appbar-mobile-bg' => $menu,
+            'mobilemenu-header-bg' => $accent,
+            'mobilemenu-bg' => $accentdark,
+            'mobilemenu-info-bg' => self::mix('#000000', $accent, 40),
+            'mobilemenu-info-border' => self::mix('#000000', $accent, 65),
+            'search-btn-bg' => $accent,
+            'search-btn-hover-bg' => $accentdark,
             'courseindex-bg' => $courseindex,
+            // A course index almost as light as the page gets a line to separate it.
+            'courseindex-border' => self::contrast_ratio($courseindex, '#ffffff') < self::MIN_SEPARATION_CONTRAST
+                ? self::shade($courseindex, $courseindextext, 15) : 'transparent',
             'courseindex-color' => $courseindextext,
             'courseindex-hover-bg' => self::shade($courseindex, $courseindextext, 10),
             'courseindex-focus-color' => $courseindextext,

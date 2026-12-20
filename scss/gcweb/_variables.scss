@@ -67,6 +67,17 @@ $gcweb-appbar-btn-bg: #335075 !default; // Main menu buttons on phones.
 $gcweb-appbar-btn-active-bg: #243850 !default; // Active, hovered or focused main menu buttons on phones.
 $gcweb-appbar-search-bg: #243850 !default; // Search panel on phones.
 $gcweb-appbar-mobile-bg: $gcweb-menu-bg !default; // Band under the application bar on phones, with the menu and search buttons.
+
+// Menu panel on phones (WET). Its text is white, so these colours must stay dark.
+$gcweb-mobilemenu-header-bg: #2e5274 !default; // Panel title bar.
+$gcweb-mobilemenu-bg: #0e4164 !default; // Main menu links.
+$gcweb-mobilemenu-info-bg: #193451 !default; // Lower part with the help and contact links, and the rest of the panel.
+$gcweb-mobilemenu-info-border: #061e38 !default; // Line above the lower part.
+
+// Search button beside the search box (GCWeb).
+$gcweb-search-btn-bg: #26374a !default; // Search button.
+$gcweb-search-btn-hover-bg: #444 !default; // Search button when active, hovered or focused.
+
 $gcweb-popover-icon-color: #d3d3d3 !default; // Notification and message icons (legacy .YAK rules).
 $gcweb-popover-hover-bg: #86c2f3 !default; // Notification item on hover (legacy .YAK rules).
 $gcweb-dropdown-hover-bg: #1177d1 !default; // Dropdown menu item on hover.
@@ -116,6 +127,7 @@ $gcweb-dashboard-card-bg: #f9f9f9 !default; // Dashboard cards.
 
 // Course index.
 $gcweb-courseindex-bg: #26374a !default; // Course index panel.
+$gcweb-courseindex-border: transparent !default; // Line between the course index and the page, for light course indexes.
 $gcweb-courseindex-color: #fff !default; // Links, icons and text in the course index.
 $gcweb-courseindex-hover-bg: rgba(255, 255, 255, 0.1) !default; // Course index item on hover.
 $gcweb-courseindex-focus-color: #fff !default; // Focus outline in the course index.
@@ -191,6 +203,12 @@ $gcweb-colors: (
     "appbar-btn-active-bg": $gcweb-appbar-btn-active-bg,
     "appbar-search-bg": $gcweb-appbar-search-bg,
     "appbar-mobile-bg": $gcweb-appbar-mobile-bg,
+    "mobilemenu-header-bg": $gcweb-mobilemenu-header-bg,
+    "mobilemenu-bg": $gcweb-mobilemenu-bg,
+    "mobilemenu-info-bg": $gcweb-mobilemenu-info-bg,
+    "mobilemenu-info-border": $gcweb-mobilemenu-info-border,
+    "search-btn-bg": $gcweb-search-btn-bg,
+    "search-btn-hover-bg": $gcweb-search-btn-hover-bg,
     "popover-icon-color": $gcweb-popover-icon-color,
     "popover-hover-bg": $gcweb-popover-hover-bg,
     "dropdown-hover-bg": $gcweb-dropdown-hover-bg,
@@ -230,6 +248,7 @@ $gcweb-colors: (
     "activity-nav-border": $gcweb-activity-nav-border,
     "dashboard-card-bg": $gcweb-dashboard-card-bg,
     "courseindex-bg": $gcweb-courseindex-bg,
+    "courseindex-border": $gcweb-courseindex-border,
     "courseindex-color": $gcweb-courseindex-color,
     "courseindex-hover-bg": $gcweb-courseindex-hover-bg,
     "courseindex-focus-color": $gcweb-courseindex-focus-color,

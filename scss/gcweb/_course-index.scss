@@ -42,6 +42,8 @@
     background-color: gcweb-color(courseindex-bg);
     color: gcweb-color(courseindex-color);
     border-right: none;
+    // A line that separates a light course index from the page. It adds no width. Transparent by default.
+    box-shadow: 1px 0 0 gcweb-color(courseindex-border);
     z-index: 1050;
 }
 /*

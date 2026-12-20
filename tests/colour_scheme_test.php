@@ -89,7 +89,11 @@ final class colour_scheme_test extends \advanced_testcase {
                 $this->assertGreaterThanOrEqual(colour_scheme::MIN_TEXT_CONTRAST, $ratio, "$text on $background");
             }
         }
-        foreach (['primary', 'link-color', 'link-hover-color', 'btn-primary-hover-bg'] as $role) {
+        $whitetext = [
+            'primary', 'link-color', 'link-hover-color', 'btn-primary-hover-bg',
+            'mobilemenu-header-bg', 'mobilemenu-bg', 'mobilemenu-info-bg', 'search-btn-bg', 'search-btn-hover-bg',
+        ];
+        foreach ($whitetext as $role) {
             $ratio = colour_scheme::contrast_ratio($colours[$role], '#ffffff');
             $this->assertGreaterThanOrEqual(colour_scheme::MIN_TEXT_CONTRAST, $ratio, "$role and white");
         }
@@ -115,6 +119,21 @@ final class colour_scheme_test extends \advanced_testcase {
             'Custom middle' => $custom('#777777', '#808080', '#7a7a7a', '#2572b4'),
             'Custom bright' => $custom('#00a0ff', '#ff8800', '#33cc33', '#a62a1e'),
         ];
+    }
+
+    /**
+     * A course index that is almost as light as the page gets a visible line along its edge. Others don't.
+     */
+    public function test_courseindex_border(): void {
+        $colours = colour_scheme::get_colours((object) ['colourscheme' => colour_scheme::GCDS]);
+        $this->assertSame('#d9d9d9', $colours['courseindex-border']);
+
+        $light = colour_scheme::get_custom_colours('#38414d', '#e1e4e7', '#f8f8f8', '#2572b4');
+        $this->assertNotSame('transparent', $light['courseindex-border']);
+        $this->assertGreaterThan(1.2, colour_scheme::contrast_ratio($light['courseindex-border'], '#ffffff'));
+
+        $dark = colour_scheme::get_custom_colours('#38414d', '#e1e4e7', '#26374a', '#2572b4');
+        $this->assertSame('transparent', $dark['courseindex-border']);
     }
 
     /**

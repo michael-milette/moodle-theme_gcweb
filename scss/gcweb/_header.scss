@@ -210,6 +210,45 @@ ul.app-list-account {
 #app-srch-mb .modal-body {
     background: gcweb-color(appbar-search-bg);
 }
+/*
+ * Menu panel on phones (WET). WET draws the panel background with a 1-pixel image of solid #193451 that starts
+ * 15px in, leaving room for the title bar's arrow. The gradient does the same with the theme colour.
+ * WET's own [dir=rtl] rule still removes it for right-to-left languages.
+ */
+#mb-pnl {
+    background: linear-gradient(to right, transparent 15px, gcweb-color(mobilemenu-info-bg) 15px);
+}
+#mb-pnl .modal-header {
+    background: gcweb-color(mobilemenu-header-bg);
+    border-bottom-color: gcweb-color(mobilemenu-header-bg);
+}
+#mb-pnl .modal-header::before {
+    border-top-color: gcweb-color(mobilemenu-header-bg);
+    border-bottom-color: gcweb-color(mobilemenu-header-bg);
+}
+#mb-pnl .modal-body,
+#mb-pnl .modal-footer,
+#mb-pnl .sm-pnl {
+    background: gcweb-color(mobilemenu-bg);
+}
+#mb-pnl .info-pnl {
+    background: gcweb-color(mobilemenu-info-bg);
+    border-top-color: gcweb-color(mobilemenu-info-border);
+}
+/* Search button beside the search box (GCWeb). */
+#wb-srch button,
+.srchbox button {
+    background-color: gcweb-color(search-btn-bg);
+    border-bottom-color: gcweb-color(search-btn-bg);
+}
+#wb-srch button:active,
+#wb-srch button:focus,
+#wb-srch button:hover,
+.srchbox button:active,
+.srchbox button:focus,
+.srchbox button:hover {
+    background: gcweb-color(search-btn-hover-bg);
+}
 .app-name,
 .app-name:visited,
 .app-name:focus,
