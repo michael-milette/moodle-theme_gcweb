@@ -165,6 +165,11 @@ final class colour_scheme_test extends \advanced_testcase {
         $css = theme_config::load('gcweb')->get_css_content_debug('scss', null, null);
         $this->assertStringContainsString('--gcweb-appbar-bg: #ffffff', $css);
         $this->assertStringContainsString('--gcweb-primary: #26374a', $css);
+        // A thick line above the main menu and no lines between its items.
+        $this->assertStringContainsString('border-top: 3px solid var(--gcweb-menu-top-border)', $css);
+        $this->assertStringContainsString('--gcweb-menu-divider: transparent', $css);
+        // Dropdown menus are cards.
+        $this->assertStringContainsString('#wb-sm .menu .sm.open::before', $css);
 
         set_config('colourscheme', colour_scheme::CUSTOM, 'theme_gcweb');
         set_config('colourappbar', '#004c3f', 'theme_gcweb');
@@ -172,6 +177,7 @@ final class colour_scheme_test extends \advanced_testcase {
         $css = theme_config::load('gcweb')->get_css_content_debug('scss', null, null);
         $this->assertStringContainsString('--gcweb-appbar-bg: #004c3f', $css);
         $this->assertStringContainsString('--gcweb-primary: #123456', $css);
+        $this->assertStringNotContainsString('#wb-sm .menu .sm.open::before', $css);
     }
 
     /**

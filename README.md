@@ -320,8 +320,10 @@ By using this theme, departments and agencies in the Government of Canada can fo
     Canada Web template for applications. Sites that upgrade keep the same
     look.
   - **GC Design System colours**: a lighter look with the colours of the GC
-    Design System: white site name and menu bands, dark blue buttons and a
-    white course index. Pages keep the GCWeb layout and WET features, so
+    Design System: white site name and menu bands, a thick dark line above
+    the menu with no lines between its items, drop-down menus shown as
+    floating cards with underlined links, dark blue buttons and a white
+    course index. Pages keep the GCWeb layout and WET features, so
     course content doesn't need to change.
   - **Custom colours**: choose 4 colours, for example for an intranet: the
     site name band, the menu band, the course index and an accent colour

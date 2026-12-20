@@ -54,12 +54,16 @@ $gcweb-appbar-account-active-color: #fff !default; // Account button text when a
 
 // Main menu band and its dropdown menus (CDTS).
 $gcweb-menu-bg: #e1e4e7 !default; // Main menu band.
-$gcweb-menu-border: #d3d4d8 !default; // Main menu band borders and dividers.
+$gcweb-menu-border: #d3d4d8 !default; // Line under the main menu band.
+$gcweb-menu-top-border: $gcweb-menu-border !default; // Line above the main menu band.
+$gcweb-menu-top-border-width: 1px !default; // Thickness of the line above the main menu band. Not a colour.
+$gcweb-menu-divider: $gcweb-menu-border !default; // Lines between main menu items.
 $gcweb-menu-color: #335075 !default; // Main menu links.
 $gcweb-menu-hover-bg: #eeeff1 !default; // Main menu and dropdown items on hover or focus, and the current item.
 $gcweb-submenu-bg: #c9cfd4 !default; // Open dropdown menu.
 $gcweb-submenu-border: #243850 !default; // Line under an open dropdown menu.
 $gcweb-submenu-color: #444 !default; // Dropdown menu links.
+$gcweb-submenu-style: flat !default; // Dropdown menu style, not a colour: flat (GCWeb) or card (GC Design System, like GC Drupal).
 $gcweb-submenu-more-bg: #b1b9c0 !default; // Link to the menu's own page at the bottom of a dropdown menu.
 
 // Application bar on phones (CDTS).
@@ -193,6 +197,8 @@ $gcweb-colors: (
     "appbar-account-active-color": $gcweb-appbar-account-active-color,
     "menu-bg": $gcweb-menu-bg,
     "menu-border": $gcweb-menu-border,
+    "menu-top-border": $gcweb-menu-top-border,
+    "menu-divider": $gcweb-menu-divider,
     "menu-color": $gcweb-menu-color,
     "menu-hover-bg": $gcweb-menu-hover-bg,
     "submenu-bg": $gcweb-submenu-bg,

@@ -79,6 +79,9 @@ class colour_scheme {
         // Top navigation (--gcds-top-nav-*, --gcds-nav-link-top-nav-*, --gcds-nav-group-top-nav-*).
         'menu-bg' => '#ffffff',
         'menu-border' => '#d9d9d9',
+        // Line above the menu: thicker and dark, like GC Drupal (https://gcdrupal.ca). No lines between items.
+        'menu-top-border' => '#000000',
+        'menu-divider' => 'transparent',
         'menu-color' => '#595959',
         'menu-hover-bg' => '#d9d9d9',
         'submenu-bg' => '#ffffff',
@@ -109,6 +112,18 @@ class colour_scheme {
         'link-hover-color' => '#1354ec',
         'focus-ring-color' => '#1354ec',
         'focus-outline-color' => '#1354ec',
+    ];
+
+    /**
+     * GC Design System sizes that are not colours. They are emitted like the colour roles.
+     *
+     * @var string[] SCSS variable name (without $gcweb-) => value.
+     */
+    const GCDS_STYLES = [
+        // Line above the menu, as thick as on GC Drupal.
+        'menu-top-border-width' => '3px',
+        // Dropdown menus are floating cards with underlined links (--gcds-nav-group-top-nav-dropdown-*).
+        'submenu-style' => 'card',
     ];
 
     /**
@@ -214,15 +229,19 @@ class colour_scheme {
     }
 
     /**
-     * The SCSS that sets the colour roles of the theme's colour scheme.
+     * The SCSS that sets the colour roles (and other values) of the theme's colour scheme.
      *
      * @param \stdClass $settings The theme settings.
      * @return string SCSS, or an empty string for GCWeb for Applications.
      */
     public static function get_scss(\stdClass $settings): string {
+        $values = self::get_colours($settings);
+        if (($settings->colourscheme ?? '') === self::GCDS) {
+            $values += self::GCDS_STYLES;
+        }
         $scss = '';
-        foreach (self::get_colours($settings) as $role => $colour) {
-            $scss .= '$gcweb-' . $role . ': ' . $colour . " !default;\n";
+        foreach ($values as $name => $value) {
+            $scss .= '$gcweb-' . $name . ': ' . $value . " !default;\n";
         }
         return $scss;
     }
