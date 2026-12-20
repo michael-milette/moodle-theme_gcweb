@@ -34,6 +34,7 @@ namespace theme_gcweb;
  * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversFunction('theme_gcweb_page_init')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('theme_gcweb_get_extra_scss')]
 final class lib_test extends \advanced_testcase {
     /**
      * Pages using this theme keep the leading zero on day numbers in dates.
@@ -62,5 +63,22 @@ final class lib_test extends \advanced_testcase {
         \core\output\theme_config::load('gcweb')->init_page(new \moodle_page());
 
         $this->assertFalse($CFG->nofixday);
+    }
+
+    /**
+     * Turning off a profile section setting hides that section of the Edit profile form.
+     */
+    public function test_extra_scss_hides_profile_sections(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/gcweb/lib.php');
+
+        $this->resetAfterTest();
+        set_config('showprofileinterests', 0, 'theme_gcweb');
+        set_config('showprofilepictureofuser', 1, 'theme_gcweb');
+
+        $scss = theme_gcweb_get_extra_scss(\core\output\theme_config::load('gcweb'));
+
+        $this->assertMatchesRegularExpression('/(^|[\s,])#id_moodle_interests[\s,{]/', $scss);
+        $this->assertStringNotContainsString('id_moodle_picture', $scss);
     }
 }
