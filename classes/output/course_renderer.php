@@ -296,12 +296,9 @@ class course_renderer extends \core_course_renderer {
 
             // Course summary.
             if ($this->summary_length() != self::SUMMARY_NONE) {
-                if ($systemcontext == 'page-site-index') {
-                    $coursesummary = file_rewrite_pluginfile_urls($course->summary, 'pluginfile.php', $context->id, 'course', 'summary', null);
-                } else {
-                    $coursesummary = $course->summary;
-                }
-                $courseinfo['coursesummary'] = format_text($coursesummary, $course->summaryformat, ['noclean' => true, 'context' => $context], $course->id);
+                $coursesummary = file_rewrite_pluginfile_urls($course->summary, 'pluginfile.php', $context->id, 'course', 'summary', null);
+                // Cleaned like core's course lists: teachers write course summaries.
+                $courseinfo['coursesummary'] = format_text($coursesummary, $course->summaryformat, ['context' => $context], $course->id);
             } else {
                 $courseinfo['coursesummary'] = '';
             }

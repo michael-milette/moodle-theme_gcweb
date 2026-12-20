@@ -413,7 +413,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
             global $SITE;
             $title .= ' - ' . $SITE->fullname;
         }
-        $title = format_string($title, false, ['context' => context_course::instance(SITEID), "escape" => false]);
+        // The title element can't hold markup, so tags are removed.
+        $title = format_string($title, true, ['context' => context_course::instance(SITEID), "escape" => false]);
 
         return $title;
     }
@@ -470,10 +471,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /**
      * " (First Last)" for the user that a profile-related page is about.
      *
-     * The logged-in user's own pages use the record Moodle has already loaded. Other users are read once per request.
+     * The logged-in user's own pages use the record Moodle has already loaded. Other users are read once per request,
+     * and their name is only shown to someone who may see their profile, because the user ID comes from the URL.
      *
      * @param int $userid The user's ID.
-     * @return string|null The suffix, or null if there is no such user.
+     * @return string|null The suffix (HTML), an empty string if the viewer may not see the user, or null if there is no such user.
      */
     protected function user_name_suffix(int $userid): ?string {
         global $USER;
@@ -483,8 +485,14 @@ class core_renderer extends \theme_boost\output\core_renderer {
         }
         if (!array_key_exists($userid, $this->usernamesuffixes)) {
             $user = ($userid == $USER->id) ? $USER : \core_user::get_user($userid);
-            $this->usernamesuffixes[$userid] = ($user && empty($user->deleted))
-                ? ' (' . $user->firstname . ' ' . $user->lastname . ')' : null;
+            if (!$user || !empty($user->deleted)) {
+                $suffix = null;
+            } else {
+                $course = $this->page->course->id != SITEID ? $this->page->course : null;
+                $visible = $userid == $USER->id || \core\user::can_view_profile($user, $course);
+                $suffix = $visible ? ' (' . s($user->firstname . ' ' . $user->lastname) . ')' : '';
+            }
+            $this->usernamesuffixes[$userid] = $suffix;
         }
         return $this->usernamesuffixes[$userid];
     }
@@ -504,7 +512,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $title = $this->page_name($this->title_without_site_name((string) $title));
         $mode = optional_param('mode', '', PARAM_ALPHA);
         if (!isguestuser() && isloggedin()) {
-            $profilefullname = ' (' . $USER->firstname . ' ' . $USER->lastname . ')';
+            $profilefullname = ' (' . s($USER->firstname . ' ' . $USER->lastname) . ')';
             $userid = optional_param('userid', optional_param('user', optional_param('id', $USER->id, PARAM_INT), PARAM_INT), PARAM_INT);
         } else {
             $profilefullname = '';

@@ -445,6 +445,40 @@ final class core_renderer_test extends \advanced_testcase {
     }
 
     /**
+     * The name added to the H1 for another user's page is escaped, and only shown to someone who may see that user.
+     */
+    public function test_page_heading_user_name(): void {
+        global $DB;
+        $this->resetAfterTest();
+
+        $other = $this->getDataGenerator()->create_user(['lastname' => 'Lee']);
+        $DB->set_field('user', 'firstname', '<b>Ann</b>', ['id' => $other->id]);
+        $render = function () use ($other): string {
+            global $OUTPUT, $PAGE;
+            $PAGE = new \moodle_page();
+            $PAGE->set_url('/blog/index.php', ['userid' => $other->id]);
+            $PAGE->set_context(\core\context\system::instance());
+            $PAGE->set_pagelayout('standard');
+            $PAGE->set_pagetype('blog-index');
+            $PAGE->force_theme('gcweb');
+            $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+            return $OUTPUT->pageheading('Blog');
+        };
+
+        $originalget = $_GET;
+        try {
+            $_GET = ['userid' => $other->id];
+            $this->setAdminUser();
+            $this->assertStringEndsWith(' (&lt;b&gt;Ann&lt;/b&gt; Lee)', $render());
+
+            $this->setUser($this->getDataGenerator()->create_user());
+            $this->assertStringNotContainsString('Ann', $render());
+        } finally {
+            $_GET = $originalget;
+        }
+    }
+
+    /**
      * A level 2 heading that only repeats the H1 is left out once; other headings are kept.
      */
     public function test_heading_leaves_out_copy_of_page_heading(): void {
