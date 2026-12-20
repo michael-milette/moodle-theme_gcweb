@@ -50,3 +50,23 @@ $danger: $gcweb-alert-danger-border !default;
 // the light grey panels behind the course navigation and the content, which WET's white page shows around.
 $link-color: $gcweb-link-color !default;
 $link-hover-color: $gcweb-link-hover-color !default;
+
+// Moodle's design system colours (lib/bundles/design-system/scss/tokens/_light.scss), used by its components such
+// as buttons, switches, check boxes, nav pills, pagination and breadcrumbs. Without these they would be Moodle blue.
+// Only the primary family changes. Its shades are mixed from GCWeb's primary colour, like Moodle's own blue scale.
+$mds-bg-interactive-primary-default: $gcweb-primary !default;
+$mds-bg-interactive-primary-hover: $gcweb-btn-primary-hover-bg !default;
+$mds-bg-interactive-primary-active: mix(#000, $gcweb-primary, 40%) !default;
+$mds-bg-interactive-primary-disabled: mix(#fff, $gcweb-primary, 60%) !default;
+$mds-bg-interactive-primary-default-light: mix(#fff, $gcweb-primary, 90%) !default;
+$mds-border-interactive-primary-active: $gcweb-btn-primary-hover-bg !default;
+$mds-border-interactive-primary-disabled: mix(#fff, $gcweb-primary, 50%) !default;
+$mds-bg-feedback-primary-default: $gcweb-primary !default;
+$mds-bg-feedback-primary-subtle: mix(#fff, $gcweb-primary, 80%) !default;
+$mds-bg-feedback-primary-light: mix(#fff, $gcweb-primary, 90%) !default;
+$mds-border-feedback-primary: mix(#fff, $gcweb-primary, 60%) !default;
+$mds-text-feedback-primary: mix(#000, $gcweb-primary, 60%) !default;
+$mds-text-link-primary-default: $gcweb-link-color !default;
+$mds-text-link-primary-hover: $gcweb-link-hover-color !default;
+$mds-text-link-primary-disabled: mix(#fff, $gcweb-link-color, 50%) !default;
+$mds-focus-default: $gcweb-focus-ring-color !default;
