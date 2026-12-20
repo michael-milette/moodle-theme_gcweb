@@ -41,7 +41,7 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
 // Colour scheme: GCWeb for Applications, GC Design System colours or custom colours.
 $name = $themename . '/colourscheme';
 $title = get_string('colourscheme', $themename);
-$description = get_string('colourscheme_desc', $themename);
+$description = get_string('colourscheme_desc', $themename, get_string('rawscsspre', 'theme_boost'));
 $default = \theme_gcweb\local\colour_scheme::APPLICATIONS;
 $choices = \theme_gcweb\local\colour_scheme::get_choices();
 $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
