@@ -41,9 +41,11 @@
     text-decoration: underline;
     color: gcweb-color(link-hover-color);
 }
-.YAK .popover-region-header-actions .nav-item i:hover,
-.YAK .popover-region-toggle.nav-link i:hover {
+.YAK .popover-region-header-actions .nav-item i:hover {
     color: gcweb-color(on-dark);
+}
+.YAK .popover-region-toggle.nav-link i:hover {
+    color: gcweb-color(appbar-color);
 }
 .YAK .popover-region-header-actions i:hover,
 .YAK .nav-item a.view-more:hover {

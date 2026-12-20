@@ -61,7 +61,6 @@
         padding: 5px;
     }
     .app-bar-mb {
-        background: gcweb-color(appbar-mobile-bg);
         padding-top: 5px;
     }
     .app-list-main,
@@ -91,19 +90,6 @@
     .app-list-account .btn {
         min-height: 30px;
         padding: 3px 6px 2px;
-    }
-    .app-list-main .btn,
-    .app-list-main .btn:visited {
-        background-color: gcweb-color(appbar-btn-bg);
-        color: gcweb-color(on-dark);
-    }
-    .app-list-main .active,
-    .app-list-main .active:visited,
-    .app-list-main .btn:active,
-    .app-list-main .btn:focus,
-    .app-list-main .btn:hover {
-        background-color: gcweb-color(appbar-btn-active-bg);
-        color: gcweb-color(on-dark);
     }
     #wb-glb-mn {
         float: left !important;
@@ -135,10 +121,6 @@
         left: calc(46px + 2.6em);
         position: absolute;
         top: 0;
-    }
-    #app-srch-mb .modal-title,
-    #app-srch-mb .modal-body {
-        background: gcweb-color(appbar-search-bg);
     }
     #app-srch-mb .modal-title {
         padding: 15px 15px 0;

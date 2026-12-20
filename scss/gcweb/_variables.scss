@@ -66,7 +66,7 @@ $gcweb-submenu-more-bg: #b1b9c0 !default; // Link to the menu's own page at the 
 $gcweb-appbar-btn-bg: #335075 !default; // Main menu buttons on phones.
 $gcweb-appbar-btn-active-bg: #243850 !default; // Active, hovered or focused main menu buttons on phones.
 $gcweb-appbar-search-bg: #243850 !default; // Search panel on phones.
-$gcweb-appbar-mobile-bg: #e1e4e7 !default; // Application bar on phones.
+$gcweb-appbar-mobile-bg: $gcweb-menu-bg !default; // Band under the application bar on phones, with the menu and search buttons.
 $gcweb-popover-icon-color: #d3d3d3 !default; // Notification and message icons (legacy .YAK rules).
 $gcweb-popover-hover-bg: #86c2f3 !default; // Notification item on hover (legacy .YAK rules).
 $gcweb-dropdown-hover-bg: #1177d1 !default; // Dropdown menu item on hover.
