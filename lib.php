@@ -63,6 +63,18 @@ function theme_gcweb_css_tree_post_processor($tree, $theme) {
 }
 
 /**
+ * Get SCSS to prepend: the colours of the chosen colour scheme.
+ *
+ * Boost's callback runs first and adds "Raw initial SCSS", so an administrator can still override any colour there.
+ *
+ * @param theme_config $theme The theme config object.
+ * @return string
+ */
+function theme_gcweb_get_pre_scss($theme) {
+    return \theme_gcweb\local\colour_scheme::get_scss($theme->settings);
+}
+
+/**
  * Inject additional SCSS.
  *
  * Returns the CSS that hides the profile fields and front page items turned off in the theme settings.

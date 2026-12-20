@@ -79,6 +79,21 @@ $string['region-content-post'] = 'Bas';
 $string['tabgeneral'] = 'Général';
 $string['shownavdrawer'] = 'Afficher l\'index du cours aux étudiants';
 $string['shownavdrawer_desc'] = 'Afficher ou masquer l\'index du cours et son bouton pour les étudiants et les autres utilisateurs qui ne peuvent pas modifier le cours. Les utilisateurs qui peuvent modifier le cours le voient toujours.';
+$string['colouraccent'] = 'Couleur d\'accent';
+$string['colouraccent_desc'] = 'Couleur des liens, des boutons principaux, de la ligne sous un menu ouvert et de l\'élément actuel dans la navigation de Moodle. Elle sert aussi pour le texte des liens. Son contraste avec le blanc doit donc être d\'au moins 4,5:1.';
+$string['colourappbar'] = 'Couleur de la bande du nom du site';
+$string['colourappbar_desc'] = 'Couleur de fond de la bande qui contient le nom du site et les boutons du compte. La couleur du texte, blanche ou foncée, est choisie pour vous.';
+$string['colourcourseindex'] = 'Couleur de l\'index du cours';
+$string['colourcourseindex_desc'] = 'Couleur de fond du tiroir de l\'index du cours. La couleur du texte, blanche ou foncée, est choisie pour vous.';
+$string['colourinvalid'] = 'Entrez une couleur en valeur hexadécimale, par exemple #26374a.';
+$string['colourlowcontrast'] = 'Le contraste de cette couleur avec le blanc est de {$a->contrast}:1. Choisissez une couleur plus foncée dont le contraste est d\'au moins {$a->minimum}:1, pour que les liens soient faciles à lire.';
+$string['colourmenu'] = 'Couleur de la bande du menu';
+$string['colourmenu_desc'] = 'Couleur de fond de la bande du menu principal et de ses menus. La couleur du texte, blanche ou foncée, est choisie pour vous.';
+$string['colourscheme'] = 'Jeu de couleurs';
+$string['colourscheme_desc'] = 'Couleurs de l\'en-tête, des menus, de l\'index du cours, des liens et des boutons. Le contenu des cours garde ses propres couleurs.<ul><li><strong>GCWeb pour les applications</strong> : les couleurs du gabarit Web du gouvernement du Canada pour les applications.</li><li><strong>Couleurs du Système de design GC</strong> : un style plus léger, avec les couleurs du Système de design GC.</li><li><strong>Couleurs personnalisées</strong> : choisissez 4 couleurs, par exemple pour un intranet.</li></ul>Les couleurs définies dans « SCSS initial brut » de l\'onglet Avancé ont priorité sur le jeu de couleurs.';
+$string['colourschemeapplications'] = 'GCWeb pour les applications';
+$string['colourschemecustom'] = 'Couleurs personnalisées';
+$string['colourschemegcds'] = 'Couleurs du Système de design GC';
 
 //
 // Frontpage tab.

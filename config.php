@@ -82,6 +82,8 @@ $THEME->activityheaderconfig = [
 $THEME->scss = function($theme) {
     return theme_gcweb_get_main_scss_content($theme);
 };
+// Adds the colours of the chosen colour scheme, after Boost's callback adds "Raw initial SCSS".
+$THEME->prescsscallback = 'theme_gcweb_get_pre_scss';
 // Adds the CSS that the theme settings generate. Raw initial SCSS and raw SCSS are added by Boost's callbacks.
 $THEME->extrascsscallback = 'theme_gcweb_get_extra_scss';
 

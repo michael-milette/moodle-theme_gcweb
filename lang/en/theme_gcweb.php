@@ -79,6 +79,21 @@ $string['region-content-post'] = 'Bottom';
 $string['tabgeneral'] = 'General';
 $string['shownavdrawer'] = 'Show course index to students';
 $string['shownavdrawer_desc'] = 'Show or hide the course index and its button to students and other users who cannot edit the course. Users who can edit the course always see it.';
+$string['colouraccent'] = 'Accent colour';
+$string['colouraccent_desc'] = 'Colour of links, primary buttons, the line under an open menu and the current item in Moodle\'s navigation. It is also used for link text, so it must have a contrast of at least 4.5:1 with white.';
+$string['colourappbar'] = 'Site name band colour';
+$string['colourappbar_desc'] = 'Background colour of the band with the site name and the account buttons. The text colour, white or dark, is chosen for you.';
+$string['colourcourseindex'] = 'Course index colour';
+$string['colourcourseindex_desc'] = 'Background colour of the course index drawer. The text colour, white or dark, is chosen for you.';
+$string['colourinvalid'] = 'Enter a colour as a hexadecimal value, for example #26374a.';
+$string['colourlowcontrast'] = 'This colour has a contrast of {$a->contrast}:1 with white. Choose a darker colour with a contrast of at least {$a->minimum}:1, so links are easy to read.';
+$string['colourmenu'] = 'Menu band colour';
+$string['colourmenu_desc'] = 'Background colour of the main menu band and its menus. The text colour, white or dark, is chosen for you.';
+$string['colourscheme'] = 'Colour scheme';
+$string['colourscheme_desc'] = 'Colours of the header, menus, course index, links and buttons. Content in courses keeps its own colours.<ul><li><strong>GCWeb for Applications</strong>: the colours of the Government of Canada Web template for applications.</li><li><strong>GC Design System colours</strong>: a lighter look, with the colours of the GC Design System.</li><li><strong>Custom colours</strong>: choose 4 colours, for example for an intranet.</li></ul>Colours set in "Raw initial SCSS" on the Advanced tab override the colour scheme.';
+$string['colourschemeapplications'] = 'GCWeb for Applications';
+$string['colourschemecustom'] = 'Custom colours';
+$string['colourschemegcds'] = 'GC Design System colours';
 
 //
 // Frontpage tab.

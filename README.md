@@ -31,6 +31,7 @@ GCWeb theme for Moodle LMS
   - [Acknowledgements](#acknowledgements)
   - [FAQ](#faq)
     - [How do I add text in Inuktitut, Cree or another language written in syllabics?](#how-do-i-add-text-in-inuktitut-cree-or-another-language-written-in-syllabics)
+    - [Why doesn't my colour scheme or custom colour show up?](#why-doesnt-my-colour-scheme-or-custom-colour-show-up)
     - [How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?](#how-do-i-get-rid-of-the-reactive-instances-this-page-has-no-reactive-instances-message-in-the-footer)
     - [How do I remove the "Data retention summary" link from the footer?](#how-do-i-remove-the-data-retention-summary-link-from-the-footer)
     - [How do I remove the "Get the mobile app" link from the footer?](#how-do-i-remove-the-get-the-mobile-app-link-from-the-footer)
@@ -313,6 +314,30 @@ By using this theme, departments and agencies in the Government of Canada can fo
   colours instead of Boost's: GCWeb blue for primary, and the WET success,
   info, warning and danger colours. Administrators can still change them in
   "Raw initial SCSS", for example `$primary: #26374a;`.
+- New "Colour scheme" setting on the General tab of the theme settings, with
+  3 choices:
+  - **GCWeb for Applications** (default): the colours of the Government of
+    Canada Web template for applications. Sites that upgrade keep the same
+    look.
+  - **GC Design System colours**: a lighter look with the colours of the GC
+    Design System: white site name and menu bands, dark blue buttons and a
+    white course index. Pages keep the GCWeb layout and WET features, so
+    course content doesn't need to change.
+  - **Custom colours**: choose 4 colours, for example for an intranet: the
+    site name band, the menu band, the course index and an accent colour
+    (links, primary buttons, the phone menu buttons and the line under an
+    open menu). The theme picks white or dark text for each band and the
+    shades for borders and hover effects, so text always has at least 4.5:1
+    contrast. The accent must have at least 4.5:1 contrast with white; the
+    setting won't save a lighter colour.
+
+  Changing the scheme or the colours purges the theme caches. The WET mobile
+  menu panel and the GCWeb search button keep their GCWeb colours in every
+  scheme.
+- If Moodle's experimental colour modes are turned on (Boost's "Enable colour
+  modes" setting), pages that use GCWeb stay in light mode. GCWeb has no dark
+  colours yet, and mixing Moodle's dark colours with GCWeb's light ones would
+  make text hard to read.
 - Links are now the WET and Canada.ca link blue (`#284162`) instead of the
   dark grey-green (`#284142`) the theme used before.
 - Text and media areas (labels) no longer show their text in bold. WET's
@@ -577,6 +602,10 @@ Then **mark the language** of the text so screen readers pronounce it correctly.
 - Or, if the [FilterCodes](https://moodle.org/plugins/filter_filtercodes) filter is installed and enabled, type `{langx iu}ᐃᓄᒃᑎᑐᑦ{/langx}`. It becomes `<span lang="iu">ᐃᓄᒃᑎᑐᑦ</span>` when the page is displayed. It is for text inside a paragraph, not for whole paragraphs.
 
 To use Moodle's own interface in one of these languages, see [Language packs](https://docs.moodle.org/en/Language_packs) in the Moodle documentation to find out which packs are available and how complete they are.
+
+### Why doesn't my colour scheme or custom colour show up?
+
+Colours set in the "Raw initial SCSS" setting on the Advanced tab override the colour scheme. For example, `$gcweb-primary: #26374a;` there wins over the accent colour of every scheme. Remove the variable from "Raw initial SCSS" to use the colour scheme, then purge Moodle's caches if the page still looks the same.
 
 ### How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?
 

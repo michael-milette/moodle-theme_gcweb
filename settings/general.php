@@ -32,6 +32,34 @@ $page = new admin_settingpage($themename . '_general', get_string('tabgeneral', 
 if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('unaddableblocks', 'navigation,settings,course_list'); // Same as Boost.
     $setdefault('shownavdrawer', 1); // Yes.
+    $setdefault('colourscheme', \theme_gcweb\local\colour_scheme::APPLICATIONS);
+    foreach (\theme_gcweb\local\colour_scheme::CUSTOM_COLOURS as $colourname => $colourdefault) {
+        $setdefault($colourname, $colourdefault);
+    }
+}
+
+// Colour scheme: GCWeb for Applications, GC Design System colours or custom colours.
+$name = $themename . '/colourscheme';
+$title = get_string('colourscheme', $themename);
+$description = get_string('colourscheme_desc', $themename);
+$default = \theme_gcweb\local\colour_scheme::APPLICATIONS;
+$choices = \theme_gcweb\local\colour_scheme::get_choices();
+$setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
+// Custom colours, shown only for the custom colour scheme. The accent is also used for link text, so it needs
+// enough contrast with white.
+foreach (\theme_gcweb\local\colour_scheme::CUSTOM_COLOURS as $colourname => $colourdefault) {
+    $name = $themename . '/' . $colourname;
+    $title = get_string($colourname, $themename);
+    $description = get_string($colourname . '_desc', $themename);
+    $mincontrast = $colourname === 'colouraccent' ? \theme_gcweb\local\colour_scheme::MIN_TEXT_CONTRAST : 0;
+    $setting = new \theme_gcweb\admin\setting_colour($name, $title, $description, $colourdefault, $mincontrast);
+    $setting->set_updatedcallback('theme_reset_all_caches');
+    $page->add($setting);
+    // Moodle only reads dependencies from the top settings page, which here is the tabs page.
+    $settings->hide_if($name, $themename . '/colourscheme', 'neq', \theme_gcweb\local\colour_scheme::CUSTOM);
 }
 
 // Blocks left out of the "Add a block" list: Navigation, Administration and Courses, like Boost.
