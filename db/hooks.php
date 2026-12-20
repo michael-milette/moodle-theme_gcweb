@@ -30,4 +30,10 @@ $callbacks = [
         'hook' => \core\hook\di_configuration::class,
         'callback' => [\theme_gcweb\hook_callbacks::class, 'provide_di_configuration'],
     ],
+    [
+        'hook' => \core\hook\output\before_html_attributes::class,
+        'callback' => [\theme_gcweb\hook_callbacks::class, 'before_html_attributes'],
+        // Run after theme_boost's listener (priority 100), which adds the colour mode attributes.
+        'priority' => 0,
+    ],
 ];

@@ -36,4 +36,39 @@ class hook_callbacks {
             \DI\get(local\page_not_found_controller::class),
         );
     }
+
+    /**
+     * Add the GCWeb attributes to the html tag.
+     *
+     * Boost's experimental colour modes (theme_boost | enablecolourmodes) put data-bs-theme on the html tag of every
+     * theme based on Boost, including GCWeb. GCWeb has no dark colours yet, so a dark mode would mix Moodle's dark
+     * colours with GCWeb's light ones and fail colour contrast. This listener runs after Boost's and sets both of
+     * Boost's attributes back to light. Boost's script for the "auto" mode reads data-colourmode, so it stays light too.
+     *
+     * @param \core\hook\output\before_html_attributes $hook
+     */
+    public static function before_html_attributes(\core\hook\output\before_html_attributes $hook): void {
+        if (!self::is_gcweb_page()) {
+            return;
+        }
+
+        if (array_key_exists('data-bs-theme', $hook->get_attributes())) {
+            $hook->add_attribute('data-bs-theme', 'light');
+            $hook->add_attribute('data-colourmode', 'light');
+        }
+    }
+
+    /**
+     * Whether the current page uses GCWeb or a theme based on it.
+     *
+     * Hook callbacks run whatever the theme, so each one that changes the page checks this first.
+     *
+     * @return bool
+     */
+    private static function is_gcweb_page(): bool {
+        global $PAGE;
+
+        $theme = $PAGE->theme;
+        return $theme->name === 'gcweb' || in_array('gcweb', $theme->parents, true);
+    }
 }
