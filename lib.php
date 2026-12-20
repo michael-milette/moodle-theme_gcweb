@@ -52,17 +52,6 @@ function theme_gcweb_page_init(moodle_page $page) {
 }
 
 /**
- * Post process the CSS tree.
- *
- * @param string $tree The CSS tree.
- * @param theme_config $theme The theme config object.
- */
-function theme_gcweb_css_tree_post_processor($tree, $theme) {
-    $prefixer = new theme_gcweb\autoprefixer($tree);
-    $prefixer->prefix();
-}
-
-/**
  * Get SCSS to prepend: the colours of the chosen colour scheme.
  *
  * Boost's callback runs first and adds "Raw initial SCSS", so an administrator can still override any colour there.
@@ -111,45 +100,22 @@ function theme_gcweb_get_extra_scss($theme) {
 
     // Section: User Picture.
     if (empty($theme->settings->showprofilepictureofuser)) {
-        $customcss .= 'id_moodle_picture,';
+        $customcss .= '#id_moodle_picture,';
     }
 
     // Section: Additional Names.
     if (empty($theme->settings->showprofileadditionalnames)) {
-        $customcss .= 'id_moodle_additional_names,';
+        $customcss .= '#id_moodle_additional_names,';
     }
 
     // Section: Interests.
     if (empty($theme->settings->showprofileinterests)) {
-        $customcss .= 'id_moodle_interests,';
+        $customcss .= '#id_moodle_interests,';
     }
 
     // Section: Optional.
     if (empty($theme->settings->showprofileoptional)) {
-        $customcss .= 'id_moodle_optional,';
-    }
-    if ($CFG->branch < 311) {
-        if (empty($theme->settings->showprofilewebpage)) {
-            $customcss .= '#fitem_id_url,'; // Web Page.
-        }
-        if (empty($theme->settings->showprofileicqnumber)) {
-            $customcss .= '#fitem_id_icq,'; // ICQ.
-        }
-        if (empty($theme->settings->showprofileskypeid)) {
-            $customcss .= '#fitem_id_skype,'; // Skype.
-        }
-        if (empty($theme->settings->showprofileaimid)) {
-            $customcss .= '#fitem_id_aim,'; // AIM.
-        }
-        if (empty($theme->settings->showprofileyahooid)) {
-            $customcss .= '#fitem_id_yahoo,'; // Yahoo.
-        }
-        if (empty($theme->settings->showprofilemsnid)) {
-            $customcss .= '#fitem_id_msn,'; // MSN.
-        }
-        $cnt = 6;
-    } else {
-        $cnt = 1;
+        $customcss .= '#id_moodle_optional,';
     }
     if (empty($theme->settings->showprofileidnumber)) {
         $customcss .= '#fitem_id_idnumber,'; // ID number.

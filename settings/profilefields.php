@@ -46,14 +46,6 @@ $profilefields[] = 'additionalnames';
 $profilefields[] = 'interests';
 // Optional section.
 $profilefields[] = 'optional';
-if (!empty($CFG->branch) && $CFG->branch < 311) {
-    $profilefields[] = 'webpage';
-    $profilefields[] = 'icqnumber';
-    $profilefields[] = 'skypeid';
-    $profilefields[] = 'aimid';
-    $profilefields[] = 'yahooid';
-    $profilefields[] = 'msnid';
-}
 $profilefields[] = 'idnumber';
 $profilefields[] = 'institution';
 $profilefields[] = 'department';
