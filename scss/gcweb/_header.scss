@@ -177,3 +177,85 @@ ul.app-list-account {
     outline-offset: 1px;
     outline-color: auto;
 }
+
+/*
+ * Application bar and main menu colours.
+ * These rules use the same selectors as framework/cdts/cdtsapps.css and framework/GCWeb/css/theme.min.css,
+ * and load after them, so the theme's colour roles decide the colours. Keep the !important flags where
+ * the framework uses them.
+ */
+.app-bar {
+    background: gcweb-color(appbar-bg);
+}
+.app-name,
+.app-name:visited,
+.app-name:focus,
+.app-name:hover {
+    color: gcweb-color(appbar-color);
+}
+.app-list-account .btn,
+.app-list-account .btn:visited {
+    background-color: gcweb-color(appbar-account-bg);
+    color: gcweb-color(appbar-account-color);
+}
+.app-list-account .btn:not([href]),
+.app-list-account .btn.active,
+.app-list-account .btn.focus,
+.app-list-account .btn:active,
+.app-list-account .btn:focus,
+.app-list-account .btn:hover {
+    background-color: gcweb-color(appbar-btn-active-bg);
+    color: gcweb-color(appbar-account-active-color);
+}
+#wb-sm {
+    background: gcweb-color(menu-bg);
+    border-top-color: gcweb-color(menu-border);
+    border-bottom-color: gcweb-color(menu-border);
+}
+#wb-sm .menu > li,
+#wb-sm .menu > li:last-child {
+    border-color: gcweb-color(menu-border);
+}
+#wb-sm .menu > li > a {
+    color: gcweb-color(menu-color);
+}
+#wb-sm .menu > li > .active,
+#wb-sm .menu > li > .selected,
+#wb-sm .menu > li > .wb-navcurr {
+    color: gcweb-color(menu-color) !important;
+}
+#wb-sm .menu > li a:focus,
+#wb-sm .menu > li a:hover,
+#wb-sm .menu .active,
+#wb-sm .menu .selected,
+#wb-sm .menu .wb-navcurr,
+#wb-sm .sm.open li a:hover,
+#wb-sm .sm.open li a:focus,
+#wb-sm .sm.open li a:active,
+#wb-sm .sm.open li summary:hover,
+#wb-sm .sm.open li summary:focus,
+#wb-sm .sm.open li summary:active {
+    background: gcweb-color(menu-hover-bg) !important;
+}
+#wb-sm .sm.open {
+    background: gcweb-color(submenu-bg);
+    border-bottom-color: gcweb-color(submenu-border);
+}
+#wb-sm .sm.open li a,
+#wb-sm .sm.open li summary {
+    color: gcweb-color(submenu-color);
+}
+#wb-sm .sm.open li a:active,
+#wb-sm .sm.open li a:focus,
+#wb-sm .sm.open li a:hover,
+#wb-sm .sm.open li summary:active,
+#wb-sm .sm.open li summary:focus,
+#wb-sm .sm.open li summary:hover,
+#wb-sm .sm.open .active,
+#wb-sm .sm.open .selected,
+#wb-sm .sm.open .wb-navcurr {
+    color: gcweb-color(submenu-color) !important;
+}
+#wb-sm .sm.open .slflnk a {
+    background: gcweb-color(submenu-more-bg);
+}

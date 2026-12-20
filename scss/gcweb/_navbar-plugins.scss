@@ -59,7 +59,7 @@
 .app-bar .navbar-plugin-output > * > *:is(a, button, [role="button"]),
 .app-bar .navbar-plugin-output > *:is(a, button, [role="button"]) i,
 .app-bar .navbar-plugin-output > * > *:is(a, button, [role="button"]) i {
-    color: gcweb-color(on-dark);
+    color: gcweb-color(appbar-color);
 }
 .app-bar .navbar-plugin-output > *:is(a, button, [role="button"]).btn,
 .app-bar .navbar-plugin-output > * > *:is(a, button, [role="button"]).btn {
@@ -80,7 +80,7 @@
     margin-bottom: 0;
 }
 .app-bar .gcweb-editswitch .mds-switch-label {
-    color: gcweb-color(on-dark);
+    color: gcweb-color(appbar-color);
     font-size: 14px;
     line-height: 1.4;
     white-space: nowrap;

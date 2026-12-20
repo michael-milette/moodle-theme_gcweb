@@ -45,7 +45,24 @@ $gcweb-sitetype-staging: #008a00 !default; // Staging site.
 // Headings.
 $gcweb-heading-bar: #a62a1e !default; // Short red bar under the page title.
 
-// Application bar (CDTS).
+// Application bar: the dark band with the site name and account items (CDTS).
+$gcweb-appbar-bg: #38414d !default; // Application bar.
+$gcweb-appbar-color: #fff !default; // Site name, icons and text in the application bar.
+$gcweb-appbar-account-bg: #fff !default; // Account buttons.
+$gcweb-appbar-account-color: #335075 !default; // Account button text.
+$gcweb-appbar-account-active-color: #fff !default; // Account button text when active, hovered or focused.
+
+// Main menu band and its dropdown menus (CDTS).
+$gcweb-menu-bg: #e1e4e7 !default; // Main menu band.
+$gcweb-menu-border: #d3d4d8 !default; // Main menu band borders and dividers.
+$gcweb-menu-color: #335075 !default; // Main menu links.
+$gcweb-menu-hover-bg: #eeeff1 !default; // Main menu and dropdown items on hover or focus, and the current item.
+$gcweb-submenu-bg: #c9cfd4 !default; // Open dropdown menu.
+$gcweb-submenu-border: #243850 !default; // Line under an open dropdown menu.
+$gcweb-submenu-color: #444 !default; // Dropdown menu links.
+$gcweb-submenu-more-bg: #b1b9c0 !default; // Link to the menu's own page at the bottom of a dropdown menu.
+
+// Application bar on phones (CDTS).
 $gcweb-appbar-btn-bg: #335075 !default; // Main menu buttons on phones.
 $gcweb-appbar-btn-active-bg: #243850 !default; // Active, hovered or focused main menu buttons on phones.
 $gcweb-appbar-search-bg: #243850 !default; // Search panel on phones.
@@ -99,6 +116,10 @@ $gcweb-dashboard-card-bg: #f9f9f9 !default; // Dashboard cards.
 
 // Course index.
 $gcweb-courseindex-bg: #26374a !default; // Course index panel.
+$gcweb-courseindex-color: #fff !default; // Links, icons and text in the course index.
+$gcweb-courseindex-hover-bg: rgba(255, 255, 255, 0.1) !default; // Course index item on hover.
+$gcweb-courseindex-focus-color: #fff !default; // Focus outline in the course index.
+$gcweb-courseindex-current-bg: #fff !default; // Current page in the course index.
 $gcweb-courseindex-current-color: #26374a !default; // Text of the current page in the course index.
 $gcweb-courseindex-complete-bg: #278400 !default; // Completed activity circle.
 
@@ -153,6 +174,19 @@ $gcweb-colors: (
     "sitetype-qa": $gcweb-sitetype-qa,
     "sitetype-staging": $gcweb-sitetype-staging,
     "heading-bar": $gcweb-heading-bar,
+    "appbar-bg": $gcweb-appbar-bg,
+    "appbar-color": $gcweb-appbar-color,
+    "appbar-account-bg": $gcweb-appbar-account-bg,
+    "appbar-account-color": $gcweb-appbar-account-color,
+    "appbar-account-active-color": $gcweb-appbar-account-active-color,
+    "menu-bg": $gcweb-menu-bg,
+    "menu-border": $gcweb-menu-border,
+    "menu-color": $gcweb-menu-color,
+    "menu-hover-bg": $gcweb-menu-hover-bg,
+    "submenu-bg": $gcweb-submenu-bg,
+    "submenu-border": $gcweb-submenu-border,
+    "submenu-color": $gcweb-submenu-color,
+    "submenu-more-bg": $gcweb-submenu-more-bg,
     "appbar-btn-bg": $gcweb-appbar-btn-bg,
     "appbar-btn-active-bg": $gcweb-appbar-btn-active-bg,
     "appbar-search-bg": $gcweb-appbar-search-bg,
@@ -196,6 +230,10 @@ $gcweb-colors: (
     "activity-nav-border": $gcweb-activity-nav-border,
     "dashboard-card-bg": $gcweb-dashboard-card-bg,
     "courseindex-bg": $gcweb-courseindex-bg,
+    "courseindex-color": $gcweb-courseindex-color,
+    "courseindex-hover-bg": $gcweb-courseindex-hover-bg,
+    "courseindex-focus-color": $gcweb-courseindex-focus-color,
+    "courseindex-current-bg": $gcweb-courseindex-current-bg,
     "courseindex-current-color": $gcweb-courseindex-current-color,
     "courseindex-complete-bg": $gcweb-courseindex-complete-bg,
     "label-default-bg": $gcweb-label-default-bg,

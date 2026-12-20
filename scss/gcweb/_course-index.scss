@@ -40,7 +40,7 @@
     height: 100vh;
     max-height: none;
     background-color: gcweb-color(courseindex-bg);
-    color: gcweb-color(on-dark);
+    color: gcweb-color(courseindex-color);
     border-right: none;
     z-index: 1050;
 }
@@ -58,14 +58,14 @@
 }
 /* The course name at the top of the course index, a link back to the course page. Long names wrap. */
 #gcweb-courseindex .drawerheading #courseindexdrawerheading .courseindex-link {
-    color: gcweb-color(on-dark);
+    color: gcweb-color(courseindex-color);
     text-decoration: none;
     white-space: normal;
     overflow-wrap: anywhere;
 }
 #gcweb-courseindex .drawerheading #courseindexdrawerheading .courseindex-link:hover,
 #gcweb-courseindex .drawerheading #courseindexdrawerheading .courseindex-link:focus {
-    color: gcweb-color(on-dark);
+    color: gcweb-color(courseindex-color);
     text-decoration: underline;
 }
 #page.show-drawer-left .gcweb-courseindex-toggle {
@@ -175,7 +175,7 @@
 #gcweb-courseindex .courseindex .courseindex-chevron,
 #gcweb-courseindex .courseindex .completioninfo,
 #gcweb-courseindex .courseindex .icon {
-    color: gcweb-color(on-dark);
+    color: gcweb-color(courseindex-color);
 }
 #gcweb-courseindex .courseindex .courseindex-item .courseindex-link {
     font-size: 14px;
@@ -218,16 +218,16 @@
 }
 #gcweb-courseindex .courseindex .courseindex-item:hover,
 #gcweb-courseindex .courseindex .courseindex-item.hovering {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: gcweb-color(courseindex-hover-bg);
 }
 #gcweb-courseindex .courseindex .courseindex-item .courseindex-link:hover,
 #gcweb-courseindex .courseindex .courseindex-item .courseindex-link:focus {
-    color: gcweb-color(on-dark);
+    color: gcweb-color(courseindex-color);
     text-decoration: underline;
 }
 /* The current page. */
 #gcweb-courseindex .courseindex .courseindex-item.pageitem {
-    background-color: gcweb-color(surface-bg);
+    background-color: gcweb-color(courseindex-current-bg);
 }
 #gcweb-courseindex .courseindex .courseindex-item.pageitem,
 #gcweb-courseindex .courseindex .courseindex-item.pageitem .courseindex-link,
@@ -238,15 +238,15 @@
 #gcweb-courseindex a:focus,
 #gcweb-courseindex .btn:focus,
 #gcweb-courseindex .aabtn:focus {
-    outline: 2px solid gcweb-color(on-dark);
+    outline: 2px solid gcweb-color(courseindex-focus-color);
     outline-offset: 1px;
     box-shadow: none;
 }
 #gcweb-courseindex .courseindex-collapsemenu,
 #gcweb-courseindex .courseindex-collapsemenu:hover,
 #gcweb-courseindex .courseindex-collapsemenu:focus {
-    color: gcweb-color(on-dark);
-    border-color: gcweb-color(on-dark);
+    color: gcweb-color(courseindex-color);
+    border-color: gcweb-color(courseindex-color);
     background-color: transparent;
 }
 
