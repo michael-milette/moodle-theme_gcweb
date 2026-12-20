@@ -42,8 +42,13 @@ if ($ADMIN->fulltree) {
     $resettheme = is_siteadmin() && optional_param('resettheme', 0, PARAM_INT) == 1 && confirm_sesskey();
 
     // Reset settings only after an administrator explicitly confirms the request.
+    // The plugin's version is kept, so Moodle doesn't think the theme needs to be installed again.
     if ($resettheme) {
-        unset_all_config_for_plugin($themename);
+        foreach (array_keys((array) get_config($themename)) as $name) {
+            if ($name !== 'version') {
+                unset_config($name, $themename);
+            }
+        }
     }
 
     // Keep saved values if the initialization flag is missing; only fill unset defaults.

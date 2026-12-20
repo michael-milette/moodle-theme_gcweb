@@ -94,6 +94,8 @@ final class settings_test extends \advanced_testcase {
 
             $this->assertSame($reset ? '1' : '0', get_config('theme_gcweb', 'showprofileemaildisplay'));
             $this->assertSame($reset ? '' : '.legacy { color: red; }', get_config('theme_gcweb', 'scss'));
+            // The plugin stays installed.
+            $this->assertNotEmpty(get_config('theme_gcweb', 'version'));
         } finally {
             $_GET = $originalget;
             $_POST = $originalpost;

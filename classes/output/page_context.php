@@ -531,7 +531,9 @@ class page_context {
      * @return string
      */
     protected function problem_button_url(): string {
-        $url = format_string($this->config->problembuttonurl ?? '');
+        // Not escaped: "&" between URL parameters must stay "&". Filtered so the URL can use filter tags.
+        $url = format_string($this->config->problembuttonurl ?? '', true,
+            ['context' => context_system::instance(), 'escape' => false]);
         return $url === '' ? '' : (new moodle_url($url))->out(false);
     }
 
