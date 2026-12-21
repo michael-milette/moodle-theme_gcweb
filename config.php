@@ -32,40 +32,23 @@ defined('MOODLE_INTERNAL') || die();
 // as the directory name for our theme.
 $THEME->name = 'gcweb';
 
-// This setting list the style sheets we want to include in our theme. Because we want to use SCSS instead of CSS - we won't
-// list any style sheets. If we did we would list the name of a file in the /style/ folder for our theme without any css file
-// extensions.
+// Stylesheets are built from SCSS rather than static CSS files.
 $THEME->sheets = [];
-
-// This is a setting that can be used to provide some styling to the content in the TinyMCE text editor. This is no longer the
-// default text editor and "Atto" does not need this setting so we won't provide anything. If we did it would work the same
-// as the previous setting - listing a file in the /styles/ folder.
 $THEME->editor_sheets = [];
 
-// This is a critical setting. We want to inherit from theme_classic because it provides a great starting point for SCSS bootstrap4
-// themes. We have added add more than one parent here to inherit from multiple parents, and if we did they would be processed in
-// order of importance (later themes overriding earlier ones). Things we will inherit from the parent theme include
-// styles and mustache templates and some (not all) settings.
+// Inherit layouts, templates, styles and settings from Boost.
 $THEME->parents = ['boost'];
 
-// A dock is a way to take blocks out of the page and put them in a persistent floating area on the side of the page.
-// does not support a dock so we won't either - but look at bootstrapbase for an example of a theme with a dock.
-$THEME->enable_dock = false;
-
-// This is an old setting used to load specific CSS for some YUI JS. We don't need it in Classic based themes because Classic
-// provides default styling for the YUI modules that we use. It is not recommended to use this setting anymore.
+// Keep empty so Moodle does not load legacy YUI CSS modules.
 $THEME->yuicssmodules = [];
 
-// Most themes will use this rendererfactory as this is the one that allows the theme to override any other renderer.
+// Use the overridden renderer factory so this theme can override core renderers.
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 
-// This is a list of blocks that are required to exist on all pages for this theme to function correctly. For example
-// bootstrap base requires the settings and navigation blocks because otherwise there would be no way to navigate to all the
-// pages in Moodle. Boost does not require these blocks because it provides other ways to navigate built into the theme.
+// No blocks are required on every page.
 $THEME->requiredblocks = '';
 
-// This is a feature that tells the blocks library not to use the "Add a block" block. We don't want this in boost based themes
-// because it forces a block region into the page when editing is enabled and it takes up too much room.
+// Use Boost's "Add a block" placement.
 $THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
 
 $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
@@ -87,8 +70,7 @@ $THEME->prescsscallback = 'theme_gcweb_get_pre_scss';
 // Adds the CSS that the theme settings generate. Raw initial SCSS and raw SCSS are added by Boost's callbacks.
 $THEME->extrascsscallback = 'theme_gcweb_get_extra_scss';
 
-// Since we are using 2 parent themes the correct location of the layout files needs to be defined.
-// For this theme we need the multiple column layouts.
+// Page layouts and their block regions.
 $THEME->layouts = [
     // Most backwards compatible layout without the blocks - this is the layout used by default.
     'base' => array(

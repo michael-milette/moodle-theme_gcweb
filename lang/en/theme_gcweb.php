@@ -336,7 +336,6 @@ $string['searchplaceholder'] = 'Search courses';
 $string['search'] = 'Search';
 // Custom menu.
 $string['mainmenu'] = 'Main navigation menu';
-$string['topicsmenu'] = 'Topics menu';
 $string['youarehere'] = 'You are here:';
 $string['menu'] = 'Menu';
 // TODO: Identify.
@@ -346,8 +345,6 @@ $string['close'] = 'Close';
 $string['accountmenu'] = 'Account menu';
 // Account buttons.
 $string['register'] = 'Register';
-$string['signoninfo'] = 'Sign-in information';
-$string['signedinas'] = 'Signed in as';
 $string['accountsettings'] = 'Account settings';
 $string['signon'] = 'Sign in';
 $string['signout'] = 'Sign out';

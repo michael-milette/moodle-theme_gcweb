@@ -336,7 +336,6 @@ $string['searchplaceholder'] = 'Rechercher les cours';
 $string['search'] = 'Recherche';
 // Custom menu.
 $string['mainmenu'] = 'Menu de navigation principal';
-$string['topicsmenu'] = 'Menu de la section';
 $string['youarehere'] = 'Vous êtes ici&nbsp;:';
 $string['menu'] = 'Menu';
 // TODO: Identify.
@@ -346,8 +345,6 @@ $string['close'] = 'Fermer';
 $string['accountmenu'] = 'Menu des paramètres du compte';
 // Account buttons.
 $string['register'] = 'S\'inscrire';
-$string['signoninfo'] = 'Information de connexion';
-$string['signedinas'] = 'Connecté en tant que';
 $string['accountsettings'] = 'Paramètres du compte';
 $string['signon'] = 'Se connecter';
 $string['signout'] = 'Se déconnecter';

@@ -27,7 +27,7 @@ use theme_gcweb\local\problem_report;
 /**
  * Builds the template context shared by the GCWeb layouts and header.
  *
- * Replaces framework/settings.php and its $_PAGE global. Values are built once per page.
+ * Values are built once per page.
  *
  * @package   theme_gcweb
  * @copyright 2016-2026 TNG Consulting Inc.
@@ -101,7 +101,6 @@ class page_context {
                 ['context' => context_system::instance(), 'escape' => false]),
             'showsearch' => $this->show_search(),
             'searchurl' => (new moodle_url('/course/search.php'))->out(false),
-            'searchsettings' => '',
             'breadcrumbs' => $this->breadcrumbs(),
             'userid' => $USER->id,
             'hasnavbar' => $hasnavbar,
@@ -172,7 +171,6 @@ class page_context {
             'showlogininfo' => !empty($this->config->footershowlogininfo),
             'footnote' => format_text($this->config->footnote ?? '', FORMAT_HTML, ['noclean' => true, 'context' => $context]),
             'footertext' => format_text($this->config->footertext ?? '', FORMAT_HTML, ['noclean' => true, 'context' => $context]),
-            'links' => false,
         ] + $blocks;
 
         return $this->layout;
@@ -397,9 +395,6 @@ class page_context {
      */
     protected function body_attributes(bool $hascourseindex): string {
         $classes = [];
-        if (($this->config->courselistlayout ?? '') == 'card') {
-            $classes[] = 'coursecardview';
-        }
         if (!empty($this->config->sitetype)) {
             $classes[] = $this->config->sitetype;
         }
