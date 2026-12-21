@@ -56,7 +56,7 @@ $page->add($setting);
 
 // Course Layout.
 $name = $themename . '/courselistlayout';
-$title = get_string('courselistlayout' , $themename);
+$title = get_string('courselistlayout', $themename);
 $description = get_string('courselistlayout_desc', $themename);
 $choices = [];
 for ($cnt = -3; $cnt <= 5; $cnt++) {

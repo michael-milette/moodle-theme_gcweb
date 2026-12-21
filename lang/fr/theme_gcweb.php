@@ -31,11 +31,11 @@ defined('MOODLE_INTERNAL') || die();
  * Plugin specific.
  *******************************/
 // The name of this plugin.
-$string['pluginname'] = 'GCWeb';
 $string['cachedef_problemreports'] = 'Moment où chaque personne a envoyé ses derniers signalements « Signaler un problème sur cette page » (limite le nombre qu\'elle peut envoyer)';
 $string['configtitle'] = 'GCWeb';
 $string['gcweb:receiveproblemreports'] = 'Recevoir les signalements « Signaler un problème sur cette page » du cours';
 $string['messageprovider:problemreport'] = 'Signalements du formulaire « Signaler un problème sur cette page »';
+$string['pluginname'] = 'GCWeb';
 $string['privacy:metadata:core_message'] = 'Les signalements envoyés avec le formulaire « Signaler un problème sur cette page » sont livrés sous forme de notifications Moodle.';
 $string['privacy:metadata:supportemail'] = 'Si personne ayant un compte ne peut recevoir un signalement « Signaler un problème sur cette page », il est envoyé par courriel à l\'adresse de courriel du soutien.';
 $string['privacy:metadata:supportemail:details'] = 'Les problèmes signalés et les détails saisis.';

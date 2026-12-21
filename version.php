@@ -1,5 +1,4 @@
 <?php
-
 // This file is part of the GCWeb theme for Moodle - https://moodle.org/
 //
 // GCWeb for Moodle LMS is free software: you can redistribute it and/or modify

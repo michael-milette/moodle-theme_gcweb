@@ -56,10 +56,10 @@ $page->add($setting);
 
 // Site type indicator.
 $name = $themename . '/sitetype';
-$title = get_string('sitetype' , $themename);
+$title = get_string('sitetype', $themename);
 $description = get_string('sitetype_desc', $themename);
 $choices = [];
-$choices[''] =  get_string('sitetype-prod', $themename);
+$choices[''] = get_string('sitetype-prod', $themename);
 $choices['sitetype-test'] = get_string('sitetype-test', $themename);
 $choices['sitetype-dev'] = get_string('sitetype-dev', $themename);
 $choices['sitetype-qa'] = get_string('sitetype-qa', $themename);

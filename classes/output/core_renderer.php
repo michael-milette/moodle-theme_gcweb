@@ -53,7 +53,6 @@ defined('MOODLE_INTERNAL') || die;
  */
 
 class core_renderer extends \theme_boost\output\core_renderer {
-
     /** @var page_context|null The GCWeb template context for this page. */
     protected ?page_context $pagecontext = null;
 
@@ -222,8 +221,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $html = $this->render_from_template('core/user_menu_metadata', $data);
         if (!empty($data['userfirstname'])) {
             // Hidden from screen readers, as in Boost: the button is announced as "User menu".
-            $html .= html_writer::span(s($data['userfirstname']), 'userfirstname d-none d-xl-block',
-                ['dir' => 'auto', 'aria-hidden' => 'true']);
+            $html .= html_writer::span(
+                s($data['userfirstname']),
+                'userfirstname d-none d-xl-block',
+                ['dir' => 'auto', 'aria-hidden' => 'true']
+            );
         }
         return html_writer::span($html, 'userbutton');
     }
@@ -267,8 +269,10 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $items = [];
         foreach ($actions as $key => $action) {
             $isdivider = $action instanceof \core\output\action_menu\filler;
-            if (!$isdivider && $action instanceof \core\output\action_menu\link
-                    && in_array($action->attributes['data-title'] ?? '', $hidden, true)) {
+            if (
+                !$isdivider && $action instanceof \core\output\action_menu\link
+                    && in_array($action->attributes['data-title'] ?? '', $hidden, true)
+            ) {
                 continue;
             }
             // Don't leave a divider at either end, or two in a row.
@@ -294,8 +298,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         global $CFG;
 
         $additionalhtmlhead = $CFG->additionalhtmlhead;
-        $CFG->additionalhtmlhead = format_text($additionalhtmlhead, FORMAT_HTML,
-            ['noclean' => true, 'context' => $this->page->context]);
+        $CFG->additionalhtmlhead = format_text(
+            $additionalhtmlhead,
+            FORMAT_HTML,
+            ['noclean' => true, 'context' => $this->page->context]
+        );
         $output = parent::standard_head_html();
         $CFG->additionalhtmlhead = $additionalhtmlhead;
 
@@ -628,7 +635,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         $profilefullname = $this->user_name_suffix($userid) ?? $profilefullname;
                         $title = get_string('publicprofile') . $profilefullname;
                         break;
-
                 }
                 break;
             case 'report':
@@ -655,7 +661,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         break;
                     case 'course-user': // Activity Report (grade).
                         if ($mode == 'grade') {
-                            $title = get_string('pluginname' , 'gradereport_user') . ' - ' . get_string('gradenoun') . $profilefullname;
+                            $title = get_string('pluginname', 'gradereport_user') . ' - ' . get_string('gradenoun') . $profilefullname;
                         }
                         break;
                 }
@@ -676,7 +682,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         $title = get_string('editmyprofile') . $profilefullname;
                         break;
                     case 'login-change_password': // Change password.
-                        $title .=  $profilefullname;
+                        $title .= $profilefullname;
                         break;
                     case 'user-language': // Preferred language.
                         $title = get_string('preferredlanguage') . $profilefullname;
@@ -809,8 +815,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
         // Don't filter menus on Theme Settings page or it will filter the custommenuitems field in the page and loose the tags.
         // Don't apply auto-linking filters.
         $filtermanager = filter_manager::instance();
-        $filteroptions = array('originalformat' => FORMAT_HTML, 'noclean' => true);
-        $skipfilters = array('activitynames', 'data', 'glossary', 'sectionnames', 'bookchapters', 'urltolink');
+        $filteroptions = ['originalformat' => FORMAT_HTML, 'noclean' => true];
+        $skipfilters = ['activitynames', 'data', 'glossary', 'sectionnames', 'bookchapters', 'urltolink'];
 
         // Filter Custom Menu.
         $custommenuitems = $filtermanager->filter_text($custommenuitems, $this->page->context, $filteroptions, $skipfilters);
@@ -838,8 +844,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
     public function standard_top_of_body_html() {
         global $CFG;
         $additionalhtmltopofbody = $CFG->additionalhtmltopofbody;
-        $CFG->additionalhtmltopofbody = format_text($CFG->additionalhtmltopofbody,
-                FORMAT_HTML, ['noclean' => true, 'context' => $this->page->context]);
+        $CFG->additionalhtmltopofbody = format_text(
+            $CFG->additionalhtmltopofbody,
+            FORMAT_HTML,
+            ['noclean' => true, 'context' => $this->page->context]
+        );
         $output = parent::standard_top_of_body_html();
         $CFG->additionalhtmltopofbody = $additionalhtmltopofbody;
         return $output;
@@ -848,8 +857,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
     public function standard_end_of_body_html() {
         global $CFG;
         $additionalhtmlfooter = $CFG->additionalhtmlfooter;
-        $CFG->additionalhtmlfooter = format_text($CFG->additionalhtmlfooter,
-                FORMAT_HTML, ['noclean' => true, 'context' => $this->page->context]);
+        $CFG->additionalhtmlfooter = format_text(
+            $CFG->additionalhtmlfooter,
+            FORMAT_HTML,
+            ['noclean' => true, 'context' => $this->page->context]
+        );
         $output = parent::standard_end_of_body_html();
         $CFG->additionalhtmlfooter = $additionalhtmlfooter;
         return $output;

@@ -172,7 +172,7 @@ function theme_gcweb_get_extra_scss($theme) {
  * @param array $options
  * @return bool
  */
-function theme_gcweb_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = array()) {
+function theme_gcweb_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
     $fileareas = ['logo', 'backgroundimage', 'alternatelogoen', 'alternatelogofr'];
     if ($context->contextlevel == CONTEXT_SYSTEM && in_array($filearea, $fileareas, true)) {
         $theme = theme_config::load('gcweb');

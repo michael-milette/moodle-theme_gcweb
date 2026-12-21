@@ -97,8 +97,11 @@ class page_context {
             'lang' => $this->lang(),
             'langmenu' => $this->lang_menu(),
             'alternatelogo' => $this->alternate_logo(),
-            'sitename' => format_string($SITE->fullname, true,
-                ['context' => context_system::instance(), 'escape' => false]),
+            'sitename' => format_string(
+                $SITE->fullname,
+                true,
+                ['context' => context_system::instance(), 'escape' => false]
+            ),
             'showsearch' => $this->show_search(),
             'searchurl' => (new moodle_url('/course/search.php'))->out(false),
             'breadcrumbs' => $this->breadcrumbs(),
@@ -280,8 +283,10 @@ class page_context {
 
         // Language switching is not available after a form POST.
         $ispost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
-        if (empty($CFG->langmenu) || $ispost
-                || (isset($this->page->layout_options['langmenu']) && !$this->page->layout_options['langmenu'])) {
+        if (
+            empty($CFG->langmenu) || $ispost
+                || (isset($this->page->layout_options['langmenu']) && !$this->page->layout_options['langmenu'])
+        ) {
             return '';
         }
         return $this->output->wet_lang_menu();
@@ -342,8 +347,11 @@ class page_context {
         if ($links['loggedin']) {
             if ($this->page->pagetype != 'login-logout') {
                 // Filtered so the URL can use filter tags, such as a session key or a URL for each language.
-                $alternatelogouturl = format_string($this->config->alternatelogouturl ?? '', true,
-                    ['context' => context_system::instance(), 'escape' => false]);
+                $alternatelogouturl = format_string(
+                    $this->config->alternatelogouturl ?? '',
+                    true,
+                    ['context' => context_system::instance(), 'escape' => false]
+                );
                 if ($USER->auth == 'oauth2' && !empty($alternatelogouturl)) {
                     $links['signouturl'] = (new moodle_url($alternatelogouturl))->out(false);
                 } else {
@@ -573,8 +581,11 @@ class page_context {
      */
     protected function problem_button_url(): string {
         // Not escaped: "&" between URL parameters must stay "&". Filtered so the URL can use filter tags.
-        $url = format_string($this->config->problembuttonurl ?? '', true,
-            ['context' => context_system::instance(), 'escape' => false]);
+        $url = format_string(
+            $this->config->problembuttonurl ?? '',
+            true,
+            ['context' => context_system::instance(), 'escape' => false]
+        );
         return $url === '' ? '' : (new moodle_url($url))->out(false);
     }
 

@@ -208,8 +208,10 @@ class navigation {
             return '';
         }
         $course = $this->page->course;
-        if (empty($this->config->shownavdrawer) && $course->id != SITEID
-                && !has_capability('moodle/course:update', context_course::instance($course->id))) {
+        if (
+            empty($this->config->shownavdrawer) && $course->id != SITEID
+                && !has_capability('moodle/course:update', context_course::instance($course->id))
+        ) {
             return '';
         }
         global $CFG;

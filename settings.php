@@ -52,7 +52,7 @@ if ($ADMIN->fulltree) {
     }
 
     // Keep saved values if the initialization flag is missing; only fill unset defaults.
-    $setdefault = static function(string $name, $value) use ($themename): void {
+    $setdefault = static function (string $name, $value) use ($themename): void {
         if (get_config($themename, $name) === false) {
             set_config($name, $value, $themename);
         }

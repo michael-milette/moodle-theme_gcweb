@@ -62,7 +62,7 @@ $THEME->activityheaderconfig = [
 ];
 
 // This is the function that returns the SCSS source for the main file in our theme.
-$THEME->scss = function($theme) {
+$THEME->scss = function ($theme) {
     return theme_gcweb_get_main_scss_content($theme);
 };
 // Adds the colours of the chosen colour scheme, after Boost's callback adds "Raw initial SCSS".
@@ -73,113 +73,113 @@ $THEME->extrascsscallback = 'theme_gcweb_get_extra_scss';
 // Page layouts and their block regions.
 $THEME->layouts = [
     // Most backwards compatible layout without the blocks - this is the layout used by default.
-    'base' => array(
+    'base' => [
         'file' => 'columns.php',
         'regions' => [],
-    ),
+    ],
     // Standard layout with blocks, this is recommended for most pages with general information.
-    'standard' => array(
+    'standard' => [
         'file' => 'columns.php',
         'regions' => ['side-pre', 'content-pre', 'content-post'],
         'defaultregion' => 'side-pre',
-    ),
+    ],
     // Main course page.
-    'course' => array(
+    'course' => [
         'file' => 'columns.php',
         'regions' => ['side-pre', 'content-pre', 'content-post'],
         'defaultregion' => 'side-pre',
-    ),
-    'coursecategory' => array(
+    ],
+    'coursecategory' => [
         'file' => 'columns.php',
         'regions' => ['side-pre', 'content-pre', 'content-post'],
         'defaultregion' => 'side-pre',
-    ),
+    ],
     // Part of course, typical for modules - default page layout if $cm specified in require_login().
-    'incourse' => array(
+    'incourse' => [
         'file' => 'columns.php',
         'regions' => ['side-pre', 'content-pre', 'content-post'],
         'defaultregion' => 'side-pre',
-    ),
+    ],
     // The site home page.
-    'frontpage' => array(
+    'frontpage' => [
         'file' => 'columns.php',
         'regions' => ['side-pre', 'content-pre', 'content-post'],
         'defaultregion' => 'side-pre',
-    ),
+    ],
     // Server administration scripts.
-    'admin' => array(
+    'admin' => [
         'file' => 'columns.php',
         'regions' => ['side-pre'],
         'defaultregion' => 'side-pre',
-    ),
+    ],
     // My dashboard page.
-    'mydashboard' => array(
+    'mydashboard' => [
         'file' => 'columns.php',
         'regions' => ['side-pre', 'content-pre', 'content-post'],
         'defaultregion' => 'side-pre',
         'options' => ['nocontextheader' => false],
-    ),
+    ],
     // My courses page.
-    'mycourses' => array(
+    'mycourses' => [
         'file' => 'columns.php',
         'regions' => ['side-pre'],
         'defaultregion' => 'side-pre',
-    ),
+    ],
     // My public page.
-    'mypublic' => array(
+    'mypublic' => [
         'file' => 'columns.php',
         'regions' => ['side-pre'],
         'defaultregion' => 'side-pre',
-    ),
-    'login' => array(
+    ],
+    'login' => [
         'file' => 'columns.php',
         'regions' => [],
         'options' => ['nonavbar' => true],
-    ),
+    ],
     // The pagelayout used for reports.
-    'report' => array(
+    'report' => [
         'file' => 'columns.php',
         'regions' => ['side-pre'],
         'defaultregion' => 'side-pre',
-    ),
+    ],
 
     // Pages that appear in pop-up windows - no navigation, no blocks, no header.
-    'popup' => array(
+    'popup' => [
         'theme' => 'boost',
         'file' => 'columns1.php',
         'regions' => [],
         'options' => ['nofooter' => true, 'nonavbar' => true],
-    ),
+    ],
     // No blocks and minimal footer - used for legacy frame layouts only!
-    'frametop' => array(
+    'frametop' => [
         'theme' => 'boost',
         'file' => 'columns1.php',
         'regions' => [],
-        'options' => ['nofooter' => true, 'nocoursefooter' => true]
-    ),
+        'options' => ['nofooter' => true, 'nocoursefooter' => true],
+    ],
     // Embeded pages, like iframe/object embeded in moodleform - it needs as much space as possible.
-    'embedded' => array(
+    'embedded' => [
         'file' => 'embedded.php',
         'regions' => [],
-    ),
+    ],
     // Used during upgrade and install, and for the 'This site is undergoing maintenance' message.
     // This must not have any blocks, links, or API calls that would lead to database or cache interaction.
     // Please be extremely careful if you are modifying this layout.
-    'maintenance' => array(
+    'maintenance' => [
         'file' => 'maintenance.php',
-        'regions' => []
-    ),
+        'regions' => [],
+    ],
     // The pagelayout used when a redirection is occuring.
-    'redirect' => array(
+    'redirect' => [
         'theme' => 'boost',
         'file' => 'embedded.php',
         'regions' => [],
-    ),
+    ],
     // The pagelayout used for safebrowser and securewindow.
-    'secure' => array(
+    'secure' => [
         'theme' => 'boost',
         'file' => 'secure.php',
         'regions' => ['side-pre'],
-        'defaultregion' => 'side-pre'
-    )
+        'defaultregion' => 'side-pre',
+    ],
 ];
