@@ -37,11 +37,6 @@ $plugin->requires = 2026100500; // Moodle 5.3.
 // for themes and should be the same as the name of the folder.
 $plugin->component = 'theme_gcweb';
 
-// This is a list of plugins, this plugin depends on (and their versions).
-$plugin->dependencies = [
-    'theme_boost' => 0000000000
-];
-
 // This is a stable release.
 $plugin->maturity = MATURITY_ALPHA;
 
