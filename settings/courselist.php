@@ -62,7 +62,7 @@ $choices = [];
 for ($cnt = -3; $cnt <= 5; $cnt++) {
     $choices[$cnt] = get_string('courselistlayout' . $cnt, $themename);
 }
-$default = get_string('courselistlayout0', $themename);
+$default = 1;
 $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
