@@ -113,7 +113,7 @@ $string['hometitle_desc'] = 'Specify a custom heading for the Front Page. Does n
 $string['hidefrontpagelinkstopages'] = 'Hide links to pages on Front Page';
 $string['hidefrontpagelinkstopages_desc'] = 'If enabled, links to pages on the Front Page will be hidden unless editing is on.';
 $string['hideconditionallyhidden'] = 'Hide hidden activities on Front Page';
-$string['hideconditionallyhidden_desc'] = 'Conditionally hidden Front Page activities will be completely hidden unless editing and this option are turned on.   ';
+$string['hideconditionallyhidden_desc'] = 'Conditionally hidden Front Page activities will be completely hidden unless editing and this option are turned on.';
 $string['homesecondarynav'] = 'Home page navigation';
 $string['homesecondarynav_desc'] = 'Who sees the navigation menu (Home, Settings, Participants and so on) under the title on the Home page. "Site admins and managers only" means users who can edit the Home page. They see the menu even when edit mode is off.';
 $string['homesecondarynavalways'] = 'On (Moodle\'s default)';
@@ -129,7 +129,7 @@ $string['courselistsettings_desc'] = 'When viewing course listings on the Front 
 // Note: If you modify the list of layouts, you must change the language file, settings/general.php,
 // scss/gcweb/_cards.scss, scss/gcweb/_course-list-legacy.scss and classes/output/course_renderer.php.
 $string['courselistlayout'] = 'Layout';
-$string['courselistlayout_desc'] = 'Choose a styles to display courses</a>.';
+$string['courselistlayout_desc'] = 'Choose a style to display courses.';
 $string['courselistlayout-3'] = 'Twister Expandable list (name/details)';
 $string['courselistlayout-2'] = 'Table list';
 $string['courselistlayout-1'] = 'Cards - Masonry';
@@ -194,7 +194,7 @@ $string['cardbuttondark'] = 'Dark';
 $string['cardbuttondarkoutline'] = 'Dark outline';
 
 $string['filtercoursesbytag'] = 'Filter courses by tag';
-$string['filtercoursesbytag_desc'] = 'Filer course listings by this tag. Example, this can be used to only display <em>featured</em> courses. Only applicable to the <strong>front page</strong>';
+$string['filtercoursesbytag_desc'] = 'Filter course listings by this tag. For example, this can be used to only display <em>featured</em> courses. Only applicable to the <strong>front page</strong>.';
 $string['filtercoursesbylang'] = 'Filter courses by language';
 $string['filtercoursesbylang_desc'] = 'Courses whose forced language, if set, does not match the current language will be filtered out from course listings and search results.';
 
