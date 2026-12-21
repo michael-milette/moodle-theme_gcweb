@@ -22,6 +22,7 @@ use core\output\html_writer;
 use core\url as moodle_url;
 use moodle_page;
 use stdClass;
+use theme_gcweb\local\problem_report;
 
 /**
  * Builds the template context shared by the GCWeb layouts and header.
@@ -162,8 +163,7 @@ class page_context {
             'courseindex' => $courseindex,
             'courseindexopen' => $courseindexopen,
         ] + $this->course_index_heading() + [
-            'showproblembutton' => !empty($this->config->showproblem),
-            'problembuttonurl' => $this->problem_button_url(),
+            'problemreport' => $this->problem_report(),
             'showsharebutton' => !empty($this->config->showshare),
             'showmoodledocs' => !empty($this->config->footershowmoodledocs),
             'homelink' => $this->home_link(),
@@ -526,7 +526,53 @@ class page_context {
     }
 
     /**
-     * "Report a problem" button URL, or an empty string to use the built-in form.
+     * "Report a problem on this page" button.
+     *
+     * The button links to the Report a problem URL setting if there is one. Otherwise, signed-in people
+     * get the built-in form, and everyone else gets a link to Moodle's "Contact site support" page,
+     * if the Support availability setting allows them to use it.
+     *
+     * @return array|false Context for theme_gcweb/problembutton, or false to show no button.
+     */
+    protected function problem_report(): array|false {
+        if (empty($this->config->showproblem)) {
+            return false;
+        }
+
+        $url = $this->problem_button_url();
+        if ($url === '' && (!isloggedin() || isguestuser())) {
+            $supporturl = problem_report::support_form_url();
+            if (!$supporturl) {
+                return false;
+            }
+            $url = $supporturl->out(false);
+        }
+        if ($url !== '') {
+            return ['url' => $url];
+        }
+
+        $problems = [];
+        foreach (problem_report::PROBLEMS as $key => [$label, $detaillabel]) {
+            $problems[] = [
+                'key' => $key,
+                'label' => get_string($label, 'theme_gcweb'),
+                'detaillabel' => get_string($detaillabel, 'theme_gcweb'),
+            ];
+        }
+        $this->page->requires->js_call_amd('theme_gcweb/problem_report', 'init');
+        return ['form' => [
+            'actionurl' => moodle_url::routed_path('/theme_gcweb/report-problem')->out(false),
+            'sesskey' => sesskey(),
+            'contextid' => $this->page->context->id,
+            'pageurl' => $this->page->url->out(false),
+            'pagetitle' => html_entity_decode(strip_tags($this->page->title), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            'problems' => $problems,
+            'maxlength' => problem_report::MAXDETAIL,
+        ]];
+    }
+
+    /**
+     * "Report a problem" button URL setting, or an empty string if it isn't set.
      *
      * @return string
      */

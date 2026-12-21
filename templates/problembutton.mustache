@@ -1,77 +1,93 @@
 {{!
-    This file is part of the GCWeb theme for Moodle - http://moodle.org/
-    
+    This file is part of the GCWeb theme for Moodle - https://moodle.org/
+
     GCWeb for Moodle LMS is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.
-    
+
     GCWeb for Moodle LMS is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU General Public License for more details.
-    
+
     You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
     @template theme_gcweb/problembutton
 
-    Problem Button.
+    "Report a problem on this page" button: either a link, or a form that sends the report.
+
+    The form works without JavaScript: it posts to the theme_gcweb report-problem route, which sends
+    the person back to the page with a notification. The theme_gcweb/problem_report module sends it
+    in the background instead and shows the thank-you message in its place.
+    Each detail field only shows when its problem is ticked (see scss/gcweb/_forms.scss).
+
+    Context variables required for this template:
+    * url - Address to link to instead of showing the form.
+    * form - The form, if there is no url:
+        * actionurl - Address the form posts to.
+        * sesskey - Session key.
+        * contextid - Context id of the page.
+        * pageurl - Address of the page.
+        * pagetitle - Title of the page (plain text).
+        * problems - Problem types, each with a key, label and detaillabel (language strings).
+        * maxlength - Maximum length of each detail.
+
+    Example context (json):
+    {
+        "form": {
+            "actionurl": "https://example.com/r.php/theme_gcweb/report-problem",
+            "sesskey": "abc123",
+            "contextid": 25,
+            "pageurl": "https://example.com/course/view.php?id=2",
+            "pagetitle": "Course: Introduction to Moodle",
+            "problems": [
+                {"key": "broken", "label": "Something is broken", "detaillabel": "Provide more details (optional):"},
+                {"key": "find", "label": "I can't find what I'm looking for", "detaillabel": "Describe what you're looking for (optional):"}
+            ],
+            "maxlength": 300
+        }
+    }
 }}
 <div class="col-xl-4 col-lg-6 col-md-9 col-sm-12">
-    <details class="brdr-0">
+    {{#url}}
+    <a href="{{ url }}" class="btn btn-default btn-center">{{# str }} reportaproblem, theme_gcweb {{/ str }}</a>
+    {{/url}}
+    {{#form}}
+    <details class="brdr-0 gcweb-problemreport">
         <summary class="btn btn-default text-center">{{# str }} reportaproblem, theme_gcweb {{/ str }}</summary>
-        <div class="well row">
-            <div class="gc-rprt-prblm">
-                <div class="gc-rprt-prblm-frm gc-rprt-prblm-tggl">
-                    <form action="#">
-                        <fieldset>
-                            <legend><span class="field-name">{{# str }} selectallthatapply, theme_gcweb {{/ str }}</span></legend>
-                            <div class="checkbox">
-                                <label for="problem1"><input type="checkbox" data-reveal="#broken" name="problem" value="{{# str }} somethingisbroken, theme_gcweb {{/ str }}" id="problem1">{{# str }} somethingisbroken, theme_gcweb {{/ str }}</label>
-                            </div>
-                            <div class="form-group hide" id="broken">
-                                <label for="problem1-detail">{{# str }} providemoredetail, theme_gcweb {{/ str }}</label>
-                                <input type="text" class="form-control full-width" id="problem1-detail">
-                            </div>
-                            <div class="checkbox">
-                                <label for="problem2"><input type="checkbox" data-reveal="#spelling" name="problem" value="{{# str }} spellinggrammarmistakes, theme_gcweb {{/ str }}" id="problem2">{{# str }} spellinggrammarmistakes, theme_gcweb {{/ str }}</label>
-                            </div>
-                            <div class="form-group hide" id="spelling">
-                                <label for="problem2-detail">{{# str }} providemoredetail, theme_gcweb {{/ str }}</label>
-                                <input type="text" class="form-control full-width" id="problem2-detail">
-                            </div>
-                            <div class="checkbox">
-                                <label for="problem3"><input type="checkbox" data-reveal="#wrong" name="problem" value="{{# str }} informationwrong, theme_gcweb {{/ str }}" id="problem3">{{# str }} informationwrong, theme_gcweb {{/ str }}</label>
-                            </div>
-                            <div class="form-group hide" id="wrong">
-                                <label for="problem3-detail">{{# str }} providemoredetail, theme_gcweb {{/ str }}</label>
-                                <input type="text" class="form-control full-width" id="problem3-detail">
-                            </div>
-                            <div class="checkbox">
-                                <label for="problem4"><input type="checkbox" data-reveal="#outdated" name="problem" value="{{# str }} informationoutdated, theme_gcweb {{/ str }}" id="problem4">{{# str }} informationoutdated, theme_gcweb {{/ str }}</label>
-                            </div>
-                            <div class="form-group hide" id="outdated">
-                                <label for="problem4-detail">{{# str }} providemoredetail, theme_gcweb {{/ str }}</label>
-                                <input type="text" class="form-control full-width" id="problem4-detail">
-                            </div>
-                            <div class="checkbox">
-                                <label for="problem5"><input type="checkbox" data-reveal="#find" name="problem" value="{{# str }} notwhatlookingfor, theme_gcweb {{/ str }}" id="problem5">{{# str }} notwhatlookingfor, theme_gcweb {{/ str }}</label>
-                            </div>
-                            <div class="form-group hide" id="find">
-                                <label for="problem5-detail">{{# str }} describewhatlookingfor, theme_gcweb {{/ str }}</label>
-                                <input type="text" class="form-control full-width" id="problem5-detail">
-                            </div>
-                        </fieldset>
-                        <button type="submit" class="btn btn-primary wb-toggle" data-toggle='{"stateOff": "hide", "stateOn": "show", "selector": ".gc-rprt-prblm-tggl"}'>{{# str }} submit, theme_gcweb {{/ str }}</button>
-                    </form>
-                </div>
-                <div class="gc-rprt-prblm-thnk gc-rprt-prblm-tggl hide">
-                    <h3>{{# str }} thankyou, theme_gcweb {{/ str }}</h3>
-                    <p>{{# str }} enquiries, theme_gcweb {{/ str }}</p>
-                </div>
+        <div class="well">
+            <form method="post" action="{{ actionurl }}" class="gcweb-problemreport-form" data-region="problemreport-form">
+                <input type="hidden" name="sesskey" value="{{ sesskey }}">
+                <input type="hidden" name="contextid" value="{{ contextid }}">
+                <input type="hidden" name="pageurl" value="{{ pageurl }}">
+                <input type="hidden" name="pagetitle" value="{{ pagetitle }}">
+                <fieldset>
+                    <legend><span class="field-name">{{# str }} selectallthatapply, theme_gcweb {{/ str }}</span></legend>
+                    {{#problems}}
+                    <div class="gcweb-problemreport-problem">
+                        <div class="checkbox">
+                            <label for="gcweb-problemreport-{{ key }}"><input type="checkbox" name="problem[{{ key }}]" value="1" id="gcweb-problemreport-{{ key }}">{{{ label }}}</label>
+                        </div>
+                        <div class="form-group gcweb-problemreport-detail">
+                            <label for="gcweb-problemreport-{{ key }}-detail">{{{ detaillabel }}}</label>
+                            <input type="text" class="form-control full-width" name="detail[{{ key }}]" id="gcweb-problemreport-{{ key }}-detail" maxlength="{{ maxlength }}" aria-describedby="gcweb-problemreport-maxlength">
+                        </div>
+                    </div>
+                    {{/problems}}
+                </fieldset>
+                <p id="gcweb-problemreport-maxlength" class="small">{{# str }} maximumchars, core, {{ maxlength }} {{/ str }}</p>
+                <p class="small">{{# str }} problemreport_note, theme_gcweb {{/ str }}</p>
+                <div class="alert alert-danger" role="alert" data-region="problemreport-error" hidden></div>
+                <button type="submit" class="btn btn-primary">{{# str }} submit, theme_gcweb {{/ str }}</button>
+            </form>
+            <div data-region="problemreport-thanks" tabindex="-1" hidden>
+                <h3>{{# str }} thankyou, theme_gcweb {{/ str }}</h3>
+                <p>{{# str }} problemreport_received, theme_gcweb {{/ str }}</p>
             </div>
         </div>
     </details>
+    {{/form}}
 </div>

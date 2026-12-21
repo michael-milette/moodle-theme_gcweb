@@ -24,23 +24,27 @@
 
 namespace theme_gcweb\privacy;
 
-defined('MOODLE_INTERNAL') || die();
+use core_privacy\local\metadata\collection;
 
 /**
- * The WET-BOEW GCWeb theme does not store any data.
+ * Privacy information for the GCWeb theme.
  *
- * @copyright  2018 Andrew Nicols <andrew@nicols.co.uk>
- * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * The theme stores no personal data itself. The "Report a problem on this page" form sends the
+ * report through Moodle's messaging system, or by email to the support email address.
+ *
+ * @package   theme_gcweb
+ * @copyright 2026 His Majesty the King in Right of Canada
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\null_provider {
-
-    /**
-     * Get the language string identifier with the component's language
-     * file to explain why this plugin stores no data.
-     *
-     * @return  string
-     */
-    public static function get_reason() : string {
-        return 'privacy:metadata';
+class provider implements \core_privacy\local\metadata\provider {
+    #[\Override]
+    public static function get_metadata(collection $collection): collection {
+        $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
+        $collection->add_external_location_link('supportemail', [
+            'fullname' => 'privacy:metadata:supportemail:fullname',
+            'pageurl' => 'privacy:metadata:supportemail:pageurl',
+            'details' => 'privacy:metadata:supportemail:details',
+        ], 'privacy:metadata:supportemail');
+        return $collection;
     }
 }

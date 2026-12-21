@@ -197,3 +197,11 @@ form.wetboew .form-control {
 .wetboew .form-control {
     min-height: 37px;
 }
+
+/* "Report a problem on this page" form: show each detail field only when its problem is ticked. */
+.gcweb-problemreport-problem:not(:has(input[type="checkbox"]:checked)) .gcweb-problemreport-detail {
+    display: none;
+}
+.gcweb-problemreport-detail {
+    margin-inline-start: 1.5em;
+}

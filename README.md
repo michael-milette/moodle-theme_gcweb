@@ -32,6 +32,7 @@ GCWeb theme for Moodle LMS
   - [FAQ](#faq)
     - [How do I add text in Inuktitut, Cree or another language written in syllabics?](#how-do-i-add-text-in-inuktitut-cree-or-another-language-written-in-syllabics)
     - [Why doesn't my colour scheme or custom colour show up?](#why-doesnt-my-colour-scheme-or-custom-colour-show-up)
+    - [Where do "Report a problem on this page" reports go?](#where-do-report-a-problem-on-this-page-reports-go)
     - [How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?](#how-do-i-get-rid-of-the-reactive-instances-this-page-has-no-reactive-instances-message-in-the-footer)
     - [How do I remove the "Data retention summary" link from the footer?](#how-do-i-remove-the-data-retention-summary-link-from-the-footer)
     - [How do I remove the "Get the mobile app" link from the footer?](#how-do-i-remove-the-get-the-mobile-app-link-from-the-footer)
@@ -102,6 +103,12 @@ By using this theme, departments and agencies in the Government of Canada can fo
 
 ## What's new?
 
+- The "Report a problem on this page" form now sends reports. Before, it was
+  shown but never sent anything. Reports about course content go to the
+  course's teachers or managers, and other reports go to site support. People
+  who are not signed in are sent to Moodle's "Contact site support" page. See
+  [Where do "Report a problem on this page" reports go?](#where-do-report-a-problem-on-this-page-reports-go)
+  in the FAQ.
 - Existing theme settings are preserved if the initialization flag is missing.
   An explicit reset requires a site administrator and a valid session key.
 - The "Show Profile link" and "Show Sign out link" settings now remove those
@@ -623,6 +630,25 @@ To use Moodle's own interface in one of these languages, see [Language packs](ht
 ### Why doesn't my colour scheme or custom colour show up?
 
 Colours set in the "Raw initial SCSS" setting on the Advanced tab override the colour scheme. For example, `$gcweb-primary: #26374a;` there wins over the accent colour of every scheme. Remove the variable from "Raw initial SCSS" to use the colour scheme, then purge Moodle's caches if the page still looks the same.
+
+### Where do "Report a problem on this page" reports go?
+
+The button appears when **Show Report a problem on this page button** is on (**Site administration > Appearance > GCWeb**, Footer tab). Signed-in people get a short form. Each report goes to one group only:
+
+| Problem | Goes to |
+|---|---|
+| "Something is broken" | Site support. |
+| A content problem on a page that isn't in a course (home page, dashboard, profile and so on) | Site support. |
+| A content problem on a course or activity page | The first group found, in this order: the course teachers, the category teachers, the course managers, the category managers, the site managers. If there is no one, site support. |
+
+- **Site support** is the **Support email** address (**Site administration > Server > Support contact**), or the support user if `$CFG->supportuserid` is set in Moodle's `config.php` file. If neither is set, all site administrators get the report.
+- **Category** means the course's own category first, then each category above it.
+- **Teachers and managers** are people whose role is based on the Teacher or Manager role and has the **Receive "Report a problem on this page" reports for the course** capability (`theme/gcweb:receiveproblemreports`). Non-editing teachers don't receive reports. To stop a role from receiving them, remove the capability in **Site administration > Users > Permissions > Define roles**. People with suspended accounts or suspended enrolments don't receive reports.
+- Teachers, managers, site administrators and the support user get a Moodle notification and, depending on their notification preferences, an email. The support email address gets an email.
+- If someone can't access the course they report on, the report goes to site support.
+- People who are **not signed in** are sent to Moodle's own **Contact site support** page, which sends to the support email address (or the main site administrator if there isn't one). The button is hidden from them if **Support availability** doesn't allow it.
+- Each person can send up to 10 reports an hour.
+- If the **Report a problem URL** setting has an address, the button opens that page instead, for everyone.
 
 ### How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?
 

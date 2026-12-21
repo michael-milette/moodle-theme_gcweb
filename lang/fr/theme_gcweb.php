@@ -32,8 +32,15 @@ defined('MOODLE_INTERNAL') || die();
  *******************************/
 // The name of this plugin.
 $string['pluginname'] = 'GCWeb';
-$string['privacy:metadata'] = 'Le thème GCWeb ne sauvegarde aucune donnée personnelle des utilisateurs.';
+$string['cachedef_problemreports'] = 'Moment où chaque personne a envoyé ses derniers signalements « Signaler un problème sur cette page » (limite le nombre qu\'elle peut envoyer)';
 $string['configtitle'] = 'GCWeb';
+$string['gcweb:receiveproblemreports'] = 'Recevoir les signalements « Signaler un problème sur cette page » du cours';
+$string['messageprovider:problemreport'] = 'Signalements du formulaire « Signaler un problème sur cette page »';
+$string['privacy:metadata:core_message'] = 'Les signalements envoyés avec le formulaire « Signaler un problème sur cette page » sont livrés sous forme de notifications Moodle.';
+$string['privacy:metadata:supportemail'] = 'Si personne ayant un compte ne peut recevoir un signalement « Signaler un problème sur cette page », il est envoyé par courriel à l\'adresse de courriel du soutien.';
+$string['privacy:metadata:supportemail:details'] = 'Les problèmes signalés et les détails saisis.';
+$string['privacy:metadata:supportemail:fullname'] = 'Le nom complet de la personne qui signale le problème, avec un lien vers son profil.';
+$string['privacy:metadata:supportemail:pageurl'] = 'L\'adresse et le titre de la page où se trouve le problème.';
 // Description shown in the Theme Selector.
 $string['choosereadme'] = '
 <div class="clearfix">
@@ -276,10 +283,10 @@ $string['breadcrumbhomesitename'] = 'Nom du site';
 // Footer tab.
 //
 $string['footer'] = 'Bas de page';
-// $string['showproblem'] = '';
-// $string['showproblem_desc'] = '';
-// $string['problembuttonurl'] = '';
-// $string['problembuttonurl_desc'] = '';
+$string['showproblem'] = 'Afficher le bouton Signaler un problème sur cette page';
+$string['showproblem_desc'] = 'Afficher ou masquer le bouton Signaler un problème sur cette page. Les personnes connectées obtiennent un formulaire. Un problème lié au contenu d\'un cours est envoyé à un seul groupe, le premier trouvé&nbsp;: les enseignants du cours, les enseignants de la catégorie, les gestionnaires du cours, les gestionnaires de la catégorie, puis les gestionnaires du site. Pour recevoir les signalements, un rôle doit être basé sur Enseignant ou Gestionnaire et avoir la capacité « Recevoir les signalements Signaler un problème sur cette page du cours ». Les autres problèmes, et les problèmes de contenu que personne ne peut recevoir, sont envoyés au contact de soutien, ou à tous les administrateurs du site si aucun contact de soutien n\'est défini. Les personnes qui ne sont pas connectées sont dirigées vers la page Contacter le soutien du site.';
+$string['problembuttonurl'] = 'URL de Signaler un problème';
+$string['problembuttonurl_desc'] = 'Facultatif. Lier le bouton Signaler un problème à cette adresse au lieu d\'afficher le formulaire intégré, pour tout le monde.<br>Exemple&nbsp;: https://example.com/probleme/';
 $string['footershowmoodlelogo'] = 'Image de marque Moodle';
 $string['footershowmoodlelogo_desc'] = 'Afficher « Fourni par Moodle » au bas de chaque page, et le logo de Moodle dans le pied de page de la page d\'accueil du site.';
 // $string['footershowmoodledocs'] = '';
@@ -357,7 +364,19 @@ $string['describewhatlookingfor'] = 'Décrivez ce que vous recherchez (facultati
 $string['other'] = 'Autre';
 $string['submit'] = 'Soumettre';
 $string['thankyou'] = 'Merci pour votre aide!';
-$string['enquiries'] = 'Vous ne recevrez pas de réponses. Pour des questions, veuillez <a href="https://www.canada.ca/en/contact.html">nous contactez</a>.';
+$string['problemreport_course'] = 'Cours&nbsp;:';
+$string['problemreport_failed'] = 'Votre signalement n\'a pas pu être envoyé. Veuillez réessayer plus tard.';
+$string['problemreport_intro'] = 'Un problème a été signalé avec le formulaire « Signaler un problème sur cette page ».';
+$string['problemreport_noproblem'] = 'Cochez au moins un problème.';
+$string['problemreport_note'] = 'Votre nom est envoyé avec votre signalement. Vous ne recevrez pas de réponse. N\'incluez aucun renseignement personnel.';
+$string['problemreport_page'] = 'Page&nbsp;:';
+$string['problemreport_problems'] = 'Problèmes&nbsp;:';
+$string['problemreport_received'] = 'Votre signalement a été envoyé.';
+$string['problemreport_reportedby'] = 'Signalé par&nbsp;:';
+$string['problemreport_sent'] = 'Merci pour votre aide! Votre signalement a été envoyé.';
+$string['problemreport_small'] = '{$a->name} a signalé un problème sur la page {$a->page}.';
+$string['problemreport_subject'] = '{$a->site} : problème signalé sur la page {$a->page}';
+$string['problemreport_toomany'] = 'Vous avez envoyé trop de signalements au cours de la dernière heure. Veuillez réessayer plus tard.';
 // Footer.
 $string['topofpage'] = 'Haut de la page';
 $string['datemodified'] = 'Date de modification&nbsp;:';

@@ -32,8 +32,15 @@ defined('MOODLE_INTERNAL') || die();
  *******************************/
 // The name of this plugin.
 $string['pluginname'] = 'GCWeb';
-$string['privacy:metadata'] = 'The GCWeb theme does not store any personal data about any user.';
+$string['cachedef_problemreports'] = 'When each person last sent a "Report a problem on this page" report (limits how many they can send)';
 $string['configtitle'] = 'GCWeb';
+$string['gcweb:receiveproblemreports'] = 'Receive "Report a problem on this page" reports for the course';
+$string['messageprovider:problemreport'] = 'Reports from the "Report a problem on this page" form';
+$string['privacy:metadata:core_message'] = 'Reports sent with the "Report a problem on this page" form are delivered as Moodle notifications.';
+$string['privacy:metadata:supportemail'] = 'If no one with an account can receive a "Report a problem on this page" report, it is emailed to the support email address.';
+$string['privacy:metadata:supportemail:details'] = 'The problems reported and the details entered.';
+$string['privacy:metadata:supportemail:fullname'] = 'The full name of the person reporting the problem, with a link to their profile.';
+$string['privacy:metadata:supportemail:pageurl'] = 'The address and title of the page with the problem.';
 // Description shown in the Theme Selector.
 $string['choosereadme'] = '
 <div class="clearfix">
@@ -277,9 +284,9 @@ $string['alerttextdesc'] = 'Text to be displayed in your alert.';
 //
 $string['footer'] = 'Footer';
 $string['showproblem'] = 'Show Report a problem on this page button';
-$string['showproblem_desc'] = 'Show or hide the Report a problem on this page button.';
+$string['showproblem_desc'] = 'Show or hide the Report a problem on this page button. Signed-in people get a form. A problem with the content of a course goes to one group only, the first one found: the course teachers, the category teachers, the course managers, the category managers, then the site managers. To receive reports, a role must be based on Teacher or Manager and have the "Receive Report a problem on this page reports for the course" capability. Other problems, and content problems that no one can receive, go to the support contact, or to all site administrators if no support contact is set. People who are not signed in are sent to the Contact site support page.';
 $string['problembuttonurl'] = 'Report a problem URL';
-$string['problembuttonurl_desc'] = 'URL for the Report a problem button link. If Report a problem button is enable and there is no link, the default embedded form will be used.<br>Example: https://example.com/problem/ .';
+$string['problembuttonurl_desc'] = 'Optional. Link the Report a problem button to this address instead of showing the built-in form, for everyone.<br>Example: https://example.com/problem/';
 $string['footershowmoodlelogo'] = 'Moodle branding';
 $string['footershowmoodlelogo_desc'] = 'Show "Powered by Moodle" at the bottom of every page, and the Moodle logo in the footer of the site home page.';
 $string['footershowmoodledocs'] = 'Moodle Docs link';
@@ -357,7 +364,19 @@ $string['describewhatlookingfor'] = 'Describe what you\'re looking for (optional
 $string['other'] = "Other";
 $string['submit'] = "Submit";
 $string['thankyou'] = "Thank you for your help!";
-$string['enquiries'] = 'You will not receive a reply. For enquiries, please <a href="https://www.canada.ca/en/contact.html">contact us</a>.';
+$string['problemreport_course'] = 'Course:';
+$string['problemreport_failed'] = 'Your report could not be sent. Please try again later.';
+$string['problemreport_intro'] = 'A problem was reported with the "Report a problem on this page" form.';
+$string['problemreport_noproblem'] = 'Select at least one problem.';
+$string['problemreport_note'] = 'Your name is sent with your report. You will not receive a reply. Don\'t include any personal information.';
+$string['problemreport_page'] = 'Page:';
+$string['problemreport_problems'] = 'Problems:';
+$string['problemreport_received'] = 'Your report has been sent.';
+$string['problemreport_reportedby'] = 'Reported by:';
+$string['problemreport_sent'] = 'Thank you for your help! Your report has been sent.';
+$string['problemreport_small'] = '{$a->name} reported a problem on the page {$a->page}.';
+$string['problemreport_subject'] = '{$a->site}: problem reported on the page {$a->page}';
+$string['problemreport_toomany'] = 'You have sent too many reports in the last hour. Please try again later.';
 // Footer.
 $string['topofpage'] = 'Top of Page';
 $string['datemodified'] = 'Date modified:';

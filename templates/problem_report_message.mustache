@@ -1,0 +1,59 @@
+{{!
+    This file is part of the GCWeb theme for Moodle - https://moodle.org/
+
+    GCWeb for Moodle LMS is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    GCWeb for Moodle LMS is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_gcweb/problem_report_message
+
+    Body of a "Report a problem on this page" notification or email.
+    The page title and details come from the person reporting, so they are always escaped.
+
+    Context variables required for this template:
+    * reportername - Full name of the person reporting.
+    * reporterurl - Address of their profile.
+    * pagetitle - Title of the page (plain text).
+    * pageurl - Address of the page.
+    * coursename - Course name, formatted and escaped, or empty outside courses.
+    * courseurl - Address of the course.
+    * problems - List of problems, each with a label (language string) and optional detail (plain text).
+
+    Example context (json):
+    {
+        "reportername": "Sam Student",
+        "reporterurl": "https://example.com/user/profile.php?id=5",
+        "pagetitle": "Course: Introduction to Moodle",
+        "pageurl": "https://example.com/course/view.php?id=2",
+        "coursename": "Introduction to Moodle",
+        "courseurl": "https://example.com/course/view.php?id=2",
+        "problems": [
+            {"label": "Something is broken", "detail": "The video doesn't play."},
+            {"label": "The information is outdated", "detail": ""}
+        ]
+    }
+}}
+<p>{{# str }} problemreport_intro, theme_gcweb {{/ str }}</p>
+<ul>
+    <li>{{# str }} problemreport_page, theme_gcweb {{/ str }} <a href="{{ pageurl }}">{{ pagetitle }}</a></li>
+    {{# coursename }}
+    <li>{{# str }} problemreport_course, theme_gcweb {{/ str }} <a href="{{ courseurl }}">{{{ coursename }}}</a></li>
+    {{/ coursename }}
+    <li>{{# str }} problemreport_reportedby, theme_gcweb {{/ str }} <a href="{{ reporterurl }}">{{ reportername }}</a></li>
+</ul>
+<p>{{# str }} problemreport_problems, theme_gcweb {{/ str }}</p>
+<ul>
+    {{# problems }}
+    <li>{{{ label }}}{{# detail }}<br>{{ detail }}{{/ detail }}</li>
+    {{/ problems }}
+</ul>
