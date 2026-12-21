@@ -86,7 +86,8 @@ final class core_renderer_test extends \advanced_testcase {
         $firstname = $xpath->query('//*[contains(@class, "userbutton")]//*[contains(@class, "userfirstname")]')->item(0);
         $this->assertNotNull($firstname);
         $this->assertSame($USER->firstname, $firstname->textContent);
-        $this->assertStringNotContainsString(fullname($USER), $xpath->query('//*[contains(@class, "userbutton")]')->item(0)->textContent);
+        $userbutton = $xpath->query('//*[contains(@class, "userbutton")]')->item(0);
+        $this->assertStringNotContainsString(fullname($USER), $userbutton->textContent);
     }
 
     /**

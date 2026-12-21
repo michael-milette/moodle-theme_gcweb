@@ -39,10 +39,8 @@ use context_course;
 use pix_icon;
 use theme_config;
 
-defined('MOODLE_INTERNAL') || die;
-
 /**
- * Renderers to align Moodle's HTML with that expected by Bootstrap
+ * Renderers to align Moodle's HTML with that expected by Bootstrap.
  *
  * @package    theme_gcweb
  * @copyright  2016-2026 TNG Consulting Inc. <www.tngconsulting.ca>
@@ -51,7 +49,6 @@ defined('MOODLE_INTERNAL') || die;
  * @author     Ollie Savill
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
 class core_renderer extends \theme_boost\output\core_renderer {
     /** @var page_context|null The GCWeb template context for this page. */
     protected ?page_context $pagecontext = null;
@@ -139,7 +136,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
             return '';
         }
 
-        if ($this->page->course->id != SITEID and !empty($this->page->course->lang)) {
+        if ($this->page->course->id != SITEID && !empty($this->page->course->lang)) {
             // Do not show lang menu if language forced.
             return '';
         }
@@ -393,9 +390,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * @brief Better page titles.
+     * Better page titles.
      *
-     * @return Returns an alternate page title depending on the page.
+     * @return string An alternate page title depending on the page.
      */
     public function pagetitle() {
         $title = '';
@@ -505,13 +502,13 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * @brief Better page headings.
+     * Better page headings.
      *
      * By default the H1 is the page's own name (see page_name()). The cases below cover pages where that isn't
      * the best heading.
      *
-     * @param [string] $title The page title.
-     * @return Returns an alternate page heading (h1) depending on the page layout,type and mode.
+     * @param string $title The page title.
+     * @return string An alternate page heading (h1) depending on the page layout, type and mode.
      */
     public function pageheading($title) {
         global $USER;
@@ -520,7 +517,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $mode = optional_param('mode', '', PARAM_ALPHA);
         if (!isguestuser() && isloggedin()) {
             $profilefullname = ' (' . s($USER->firstname . ' ' . $USER->lastname) . ')';
-            $userid = optional_param('userid', optional_param('user', optional_param('id', $USER->id, PARAM_INT), PARAM_INT), PARAM_INT);
+            $defaultid = optional_param('user', optional_param('id', $USER->id, PARAM_INT), PARAM_INT);
+            $userid = optional_param('userid', $defaultid, PARAM_INT);
         } else {
             $profilefullname = '';
             $userid = 0;
@@ -661,7 +659,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
                         break;
                     case 'course-user': // Activity Report (grade).
                         if ($mode == 'grade') {
-                            $title = get_string('pluginname', 'gradereport_user') . ' - ' . get_string('gradenoun') . $profilefullname;
+                            $title = get_string('pluginname', 'gradereport_user') . ' - ' .
+                                get_string('gradenoun') . $profilefullname;
                         }
                         break;
                 }
@@ -674,7 +673,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 }
 
                 switch ($this->page->pagetype) {
-                    case 'user-preferences': // Preferences
+                    case 'user-preferences': // Preferences.
                         $title = get_string('accountsettings', 'theme_gcweb') . $profilefullname;
                         break;
                     case 'user-editadvanced': // Edit Profile.
@@ -787,6 +786,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
         return '<div data-region="gcweb-main-content">' . $this->unique_main_content_token . '</div>';
     }
 
+    // phpcs:disable Generic.CodeAnalysis.UselessOverridingMethod.Found
     /**
      * Starts streaming content into an element, as core does, but into the GCWeb main content area by default.
      *
@@ -800,11 +800,13 @@ class core_renderer extends \theme_boost\output\core_renderer {
     ) {
         return parent::select_element_for_append($selector, $element);
     }
+    // phpcs:enable Generic.CodeAnalysis.UselessOverridingMethod.Found
 
-    /*
-     * Overriding the custom_menu function ensures the custom menu is
-     * always shown, even if no menu items are configured in the global
-     * theme settings page.
+    /**
+     * Renders the custom menu, ensuring it is always shown even if no menu items are configured globally.
+     *
+     * @param string $custommenuitems Optional custom menu items.
+     * @return string Rendered menu HTML.
      */
     public function custom_menu($custommenuitems = '') {
         global $CFG;
@@ -841,6 +843,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         return $content;
     }
 
+    /**
+     * Returns HTML to display at the top of the body, filtering additional HTML through Moodle filters.
+     *
+     * @return string HTML content.
+     */
     public function standard_top_of_body_html() {
         global $CFG;
         $additionalhtmltopofbody = $CFG->additionalhtmltopofbody;
@@ -854,6 +861,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         return $output;
     }
 
+    /**
+     * Returns HTML to display at the end of the body, filtering additional HTML through Moodle filters.
+     *
+     * @return string HTML content.
+     */
     public function standard_end_of_body_html() {
         global $CFG;
         $additionalhtmlfooter = $CFG->additionalhtmlfooter;

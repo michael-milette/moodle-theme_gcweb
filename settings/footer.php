@@ -58,14 +58,7 @@ $setting = new admin_setting_configtext($name, $title, $description, $default, P
 $setting->set_updatedcallback('theme_reset_all_caches');
 $page->add($setting);
 
-// Show Share button. - TODO: Does not currently work.
-// $name = $themename . '/showshare';
-// $title = get_string('showshare', $themename);
-// $description = get_string('showshare_desc', $themename);
-// $default = 0;
-// $setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-// $setting->set_updatedcallback('theme_reset_all_caches');
-// $page->add($setting);
+// The Share button setting is omitted because the WET share widget does not currently work.
 
 // Show Moodle branding: "Powered by Moodle" and the Moodle logo on the site home page.
 $name = $themename . '/footershowmoodlelogo';

@@ -17,6 +17,8 @@
 /**
  * Main settings file.
  *
+ * Based on theme_boost by MoodleHQ.
+ *
  * @package    theme_gcweb
  * @copyright  2016-2026 TNG Consulting Inc. unless otherwise noted.
  * @author     Michael Milette <www.tngconsulting.ca>
@@ -25,7 +27,6 @@
  * @license    WET-BOEW: https://github.com/wet-boew/wet-boew/blob/master/License-eng.txt MIT License.
  * @license    Government of Canada graphics: Government of Canada https://www.tbs-sct.gc.ca/fip-pcim/index-eng.asp .
  * @license    3rd party software included with WET-BOEW: Held by the respective copyright holders as noted in those files.
- * @credits    theme_boost - MoodleHQ
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -59,7 +60,7 @@ if ($ADMIN->fulltree) {
     };
 
     require(__DIR__ . '/settings/general.php');
-    require(__DIR__ . '/settings/css.php'); // TODO: Settings page is done however the theme does not include in the SCSS information.
+    require(__DIR__ . '/settings/css.php');
     require(__DIR__ . '/settings/frontpage.php');
     require(__DIR__ . '/settings/courselist.php');
     require(__DIR__ . '/settings/profilefields.php');

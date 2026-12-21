@@ -35,15 +35,16 @@ use theme_gcweb\output\page_not_found;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class page_not_found_controller extends \core\route\controller\page_not_found_controller {
+    /** @var router The routing engine (core keeps its copy private). */
+    protected readonly router $gcwebrouter;
+
     /**
      * Constructor.
      *
      * @param router $gcwebrouter The router (core keeps its copy private).
      */
-    public function __construct(
-        /** @var router The routing engine */
-        protected readonly router $gcwebrouter,
-    ) {
+    public function __construct(router $gcwebrouter) {
+        $this->gcwebrouter = $gcwebrouter;
         parent::__construct($gcwebrouter);
     }
 

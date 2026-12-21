@@ -46,7 +46,7 @@ use image_url;
 use single_select;
 
 // Load libraries.
-require_once $CFG->dirroot . '/course/renderer.php';
+require_once($CFG->dirroot . '/course/renderer.php');
 
 /**
  * Course renderer class.
@@ -57,6 +57,7 @@ require_once $CFG->dirroot . '/course/renderer.php';
  * @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_renderer extends \core_course_renderer {
+    /** @var int Number of categories rendered. */
     protected $countcategories = 0;
 
     /** @var int Course summary setting: none. */
@@ -110,7 +111,12 @@ class course_renderer extends \core_course_renderer {
         ]);
     }
 
-    /* Course contacts. */
+    /**
+     * Get the HTML list of course contacts.
+     *
+     * @param core_course_list_element $course The course.
+     * @return string HTML list of contacts.
+     */
     private function getcontacts($course) {
         $content = '';
         if ($course->has_course_contacts()) {
@@ -124,6 +130,12 @@ class course_renderer extends \core_course_renderer {
         return $content;
     }
 
+    /**
+     * Get the formatted link to a course's category.
+     *
+     * @param core_course_list_element $course The course.
+     * @return string HTML link or empty string.
+     */
     private function getcatcontent($course) {
         // Display course category.
         if ($cat = core_course_category::get($course->category, IGNORE_MISSING)) {
@@ -138,23 +150,33 @@ class course_renderer extends \core_course_renderer {
         return $catcontent;
     }
 
+    /**
+     * Get the HTML for a course's enrolment icons.
+     *
+     * @param core_course_list_element $course The course.
+     * @return string HTML span of icons or empty string.
+     */
     private function getpixicons($course) {
         $pixicons = '';
-        // if ($cat = core_course_category::get($course->category, IGNORE_MISSING)) {
         if ($icons = enrol_get_course_info_icons($course)) {
             // Print enrolment icons.
-            foreach ($icons as $pix_icon) {
-                $pixicons .= $this->render($pix_icon);
+            foreach ($icons as $pixicon) {
+                $pixicons .= $this->render($pixicon);
             }
             if (!empty($pixicons)) {
                 $pixicons = html_writer::start_tag('span', ['class' => 'enrolmenticons']) . $pixicons;
                 $pixicons .= html_writer::end_tag('span');
             }
         }
-        // }
         return $pixicons;
     }
 
+    /**
+     * Get the HTML for a course's custom fields.
+     *
+     * @param core_course_list_element $course The course.
+     * @return string HTML container or empty string.
+     */
     private function getcustomfieldcontent($course) {
         // Display custom fields.
         $customfieldcontent = '';
@@ -167,9 +189,16 @@ class course_renderer extends \core_course_renderer {
         return $customfieldcontent;
     }
 
+    /**
+     * Get the learner's completion percentage for a course.
+     *
+     * @param stdClass $course The course record.
+     * @param string $systemcontext The page body ID.
+     * @return int|string Completion percentage, or -1 if disabled.
+     */
     private function getprogress($course, $systemcontext) {
-        // Course completion Progress bar
-        $comppercent = -1; // -1 means disabled.
+        // Course completion progress bar.
+        $comppercent = -1; // Negative value means disabled.
         if ($course->enablecompletion == 1 && isloggedin() && $systemcontext == 'page-site-index') {
             if (\core_completion\progress::get_course_progress_percentage($course)) {
                 $comppc = \core_completion\progress::get_course_progress_percentage($course);
@@ -179,6 +208,12 @@ class course_renderer extends \core_course_renderer {
         return $comppercent;
     }
 
+    /**
+     * Get the URL of the course image, or a generated placeholder image.
+     *
+     * @param stdClass|core_course_list_element $course The course.
+     * @return string|moodle_url Image URL.
+     */
     private function getimgurl($course) {
         // Load image from course image. If none, generate a course image based on the course ID.
         $imgurl = '';
@@ -205,6 +240,13 @@ class course_renderer extends \core_course_renderer {
         return $imgurl;
     }
 
+    /**
+     * Check whether a course has a given tag.
+     *
+     * @param int $courseid The course ID.
+     * @param string $tag The tag name to look for.
+     * @return bool True if the tag is empty or assigned to the course.
+     */
     private function hastag($courseid, $tag) {
         if (empty($tag)) {
             return true;
@@ -215,8 +257,13 @@ class course_renderer extends \core_course_renderer {
         return $found;
     }
 
-    /*
-     * Available courses
+    /**
+     * Render the list of available courses using the configured GCWeb layout.
+     *
+     * @param int $categoryid Category ID.
+     * @param array|null $courses List of courses to display.
+     * @param int|null $totalcount Total number of courses.
+     * @return string HTML output.
      */
     public function view_available_courses($categoryid = 0, $courses = null, $totalcount = null) {
         if (count($courses) == 0) {
@@ -288,7 +335,9 @@ class course_renderer extends \core_course_renderer {
 
             // Learner's progress bar.
             if (($progress = $this->getprogress($course, $systemcontext)) > -1) {
-                $courseinfo['progressbar'] = '<meter value="' . $progress . '" min="0" max="100">' . $progress . '%</meter> <span class="small">' . $progress . '%&nbsp;' . get_string('completed', 'completion') . '</span> ';
+                $courseinfo['progressbar'] = '<meter value="' . $progress . '" min="0" max="100">'
+                    . $progress . '%</meter> <span class="small">' . $progress . '%&nbsp;'
+                    . get_string('completed', 'completion') . '</span> ';
             } else {
                 $courseinfo['progressbar'] = '';
             }
@@ -299,9 +348,21 @@ class course_renderer extends \core_course_renderer {
 
             // Course summary.
             if ($this->summary_length() != self::SUMMARY_NONE) {
-                $coursesummary = file_rewrite_pluginfile_urls($course->summary, 'pluginfile.php', $context->id, 'course', 'summary', null);
+                $coursesummary = file_rewrite_pluginfile_urls(
+                    $course->summary,
+                    'pluginfile.php',
+                    $context->id,
+                    'course',
+                    'summary',
+                    null
+                );
                 // Cleaned like core's course lists: teachers write course summaries.
-                $courseinfo['coursesummary'] = format_text($coursesummary, $course->summaryformat, ['context' => $context], $course->id);
+                $courseinfo['coursesummary'] = format_text(
+                    $coursesummary,
+                    $course->summaryformat,
+                    ['context' => $context],
+                    $course->id
+                );
             } else {
                 $courseinfo['coursesummary'] = '';
             }
@@ -353,7 +414,8 @@ class course_renderer extends \core_course_renderer {
                 ['context' => $context, 'escape' => false]
             ));
             if (empty($this->page->theme->settings->cardbutton)) {
-                $courseinfo['coursetitle'] = '<span class="visually-hidden">' . $courseinfo['caption'] . '</span>' . $courseinfo['coursetitle'];
+                $courseinfo['coursetitle'] = '<span class="visually-hidden">' . $courseinfo['caption']
+                    . '</span>' . $courseinfo['coursetitle'];
             }
 
             // URL of the course or course info if not enrolled.
@@ -370,8 +432,10 @@ class course_renderer extends \core_course_renderer {
 
             $courseinfo['pixicons'] = $this->getpixicons($course);
 
-            $courseinfo['cardheader'] = (empty($this->page->theme->settings->cardheader) ? 0 : $this->page->theme->settings->cardheader);
-            $courseinfo['cardfooter'] = (empty($this->page->theme->settings->cardfooter) ? 0 : $this->page->theme->settings->cardfooter);
+            $courseinfo['cardheader'] = empty($this->page->theme->settings->cardheader)
+                ? 0 : $this->page->theme->settings->cardheader;
+            $courseinfo['cardfooter'] = empty($this->page->theme->settings->cardfooter)
+                ? 0 : $this->page->theme->settings->cardfooter;
 
             $courseinfo['course'] = $course;
 
@@ -391,12 +455,18 @@ class course_renderer extends \core_course_renderer {
                         $content .= '<details>';
                         $content .= '<summary>';
                         $content .= '<h3 class="h4">' . $courseinfo['coursetitle'] . $courseinfo['pixicons'] . '</h3>';
-                        $content .= '<a href="' . $courseinfo['courseurl'] . '" class="btn ' . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa ' . $courseinfo['playicon'] . '" aria-hidden="true"></span> ' . $courseinfo['caption'] . '</a>';
+                        $content .= '<a href="' . $courseinfo['courseurl'] . '" class="btn '
+                            . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa '
+                            . $courseinfo['playicon'] . '" aria-hidden="true"></span> '
+                            . $courseinfo['caption'] . '</a>';
                         $content .= '</summary>';
                         $content .= $extras;
                         $content .= '</details>';
                     } else {
-                        $content .= '<a href="' . $courseinfo['courseurl'] . '"><span class="fa ' . $courseinfo['playicon'] . '" aria-hidden="true"></span> ' . $courseinfo['caption'] . ': ' . $courseinfo['coursetitle'] . '</a>' . $courseinfo['pixicons'];
+                        $content .= '<a href="' . $courseinfo['courseurl'] . '"><span class="fa '
+                            . $courseinfo['playicon'] . '" aria-hidden="true"></span> '
+                            . $courseinfo['caption'] . ': ' . $courseinfo['coursetitle'] . '</a>'
+                            . $courseinfo['pixicons'];
                     }
                     $content .= html_writer::end_tag('li');
                     break;
@@ -415,7 +485,8 @@ class course_renderer extends \core_course_renderer {
                         $extras .= '<td>' . $courseinfo['cardcontacts'] . '</td>';
                     }
                     $content .= html_writer::start_tag('tr', ['class' => $course->visible ? 'coursevisible' : 'coursedimmed']);
-                    $content .= '<td><a href="' . $courseinfo['courseurl'] . '">' . $courseinfo['coursetitle'] . $this->getpixicons($course) . '</a></td>';
+                    $content .= '<td><a href="' . $courseinfo['courseurl'] . '">'
+                        . $courseinfo['coursetitle'] . $this->getpixicons($course) . '</a></td>';
                     $content .= $extras;
                     $content .= html_writer::end_tag('tr');
                     break;
@@ -448,17 +519,26 @@ class course_renderer extends \core_course_renderer {
                     }
 
                     if (!empty($this->page->theme->settings->cardimage)) {
-                        $content .= '<a href="' . $courseinfo['courseurl'] . '"  aria-hidden="true" tabindex="-1"><div class="card-img" style="background-image: url(' . $courseinfo['courseimage'] . ');"></div></a>';
+                        $content .= '<a href="' . $courseinfo['courseurl'] . '"  aria-hidden="true" tabindex="-1">'
+                            . '<div class="card-img" style="background-image: url('
+                            . $courseinfo['courseimage'] . ');"></div></a>';
                         $content .= '<div class="card-img-overlay card-bg">';
                     } else {
                         $content .= '<div class="p-3 bg-dark text-white h-100">';
                     }
 
                     if (empty($this->page->theme->settings->cardbutton)) {
-                        $content .= '<h3 class="card-title h4 text-white"><a href="' . $courseinfo['courseurl'] . '" class="text-white">' . $courseinfo['coursetitle'] . '</a>' . $courseinfo['pixicons'] . '</h3>';
+                        $content .= '<h3 class="card-title h4 text-white"><a href="' . $courseinfo['courseurl']
+                            . '" class="text-white">' . $courseinfo['coursetitle'] . '</a>'
+                            . $courseinfo['pixicons'] . '</h3>';
                     } else {
-                        $content .= '<h3 class="card-title h4 text-white">' . $courseinfo['coursetitle'] . $courseinfo['pixicons'] . '</h3>';
-                        $content .= '<a href="' . $courseinfo['courseurl'] . '" class="btn ' . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa ' . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> ' . $courseinfo['caption'] . ' <span class="visually-hidden">: ' . $courseinfo['coursetitle'] . '</span></a>';
+                        $content .= '<h3 class="card-title h4 text-white">'
+                            . $courseinfo['coursetitle'] . $courseinfo['pixicons'] . '</h3>';
+                        $content .= '<a href="' . $courseinfo['courseurl'] . '" class="btn '
+                            . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa '
+                            . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> '
+                            . $courseinfo['caption'] . ' <span class="visually-hidden">: '
+                            . $courseinfo['coursetitle'] . '</span></a>';
                     }
                     $content .= $extras;
                     $content .= '</div>';
@@ -476,7 +556,13 @@ class course_renderer extends \core_course_renderer {
         return $header . $content . $footer;
     }
 
-    function isvisiblecat($course) {
+    /**
+     * Check whether the course's category and all parent categories are visible.
+     *
+     * @param stdClass|core_course_list_element $course The course.
+     * @return bool True if the category path is visible.
+     */
+    public function isvisiblecat($course) {
         global $DB;
         static $coursecategories;
         // Admin can always see all categories.
@@ -532,11 +618,28 @@ class course_renderer extends \core_course_renderer {
         });
     }
 
-    // This makes it possible to pass parameters by reference instead of by value
-    // so that search_courses() can access the filtered list of courses and totalcount.
+    /**
+     * Render a list of courses in a category.
+     *
+     * Delegates to coursecat_courses_ml() so search_courses() can pass $totalcount by reference.
+     *
+     * @param coursecat_helper $chelper Display options.
+     * @param array $courses Courses to display.
+     * @param int|null $totalcount Total course count.
+     * @return string HTML output.
+     */
     protected function coursecat_courses(coursecat_helper $chelper, $courses, $totalcount = null) {
         return $this->coursecat_courses_ml($chelper, $courses, $totalcount);
     }
+
+    /**
+     * Filter and render a list of courses, updating $totalcount by reference when filtered.
+     *
+     * @param coursecat_helper $chelper Display options.
+     * @param array $courses Courses to display.
+     * @param int|null $totalcount Total course count (updated by reference).
+     * @return string HTML output.
+     */
     protected function coursecat_courses_ml(coursecat_helper $chelper, $courses, &$totalcount = null) {
 
         // Only applicable to Front page.
@@ -628,12 +731,6 @@ class course_renderer extends \core_course_renderer {
                     html_writer::link($viewmoreurl, $viewmoretext),
                     ['class' => 'paging paging-morelink']
                 );
-                // $morelink = html_writer::tag('div', html_writer::tag('a', html_writer::start_tag('i', array(
-                // 'class' => 'fa-graduation-cap' . ' fa fa-fw'
-                // )) . html_writer::end_tag('i') . $viewmoretext, array(
-                // 'href' => $viewmoreurl,
-                // 'class' => 'btn btn-primary coursesmorelink'
-                // )) , array('class' => 'paging paging-morelink'));
             }
         } else if (($totalcount > $CFG->coursesperpage) && $paginationurl && $paginationallowall) {
             // There are more than one page of results and we are in 'view all' mode, suggest to go back to paginated view mode.
@@ -660,7 +757,7 @@ class course_renderer extends \core_course_renderer {
             $content .= $morelink;
         }
 
-        $content .= html_writer::end_tag('div'); // .courses
+        $content .= html_writer::end_tag('div'); // End .courses.
         $content .= '<div class="clearfix"></div>';
         return $content;
     }
@@ -679,11 +776,8 @@ class course_renderer extends \core_course_renderer {
         if (empty($categorycontent)) {
             return '';
         }
-        // echo '<pre>';
-        // $options = \core_course_category::make_categories_list(1);
-        // echo var_dump($options, ENT_QUOTES); die;
 
-        // Start content generation
+        // Start content generation.
         $content = '';
         $attributes = $chelper->get_and_erase_attributes('course_category_tree clearfix');
 
@@ -711,7 +805,7 @@ class course_renderer extends \core_course_renderer {
 
         $content .= html_writer::tag('div', $categorycontent, ['class' => 'content']);
 
-        $content .= html_writer::end_tag('div'); // .course_category_tree
+        $content .= html_writer::end_tag('div'); // End .course_category_tree.
 
         return $content;
     }
@@ -726,19 +820,19 @@ class course_renderer extends \core_course_renderer {
         global $CFG;
         $content = '';
         if (!empty($searchcriteria)) {
-            // print search results
+            // Print search results.
 
             $displayoptions = ['sort' => ['displayname' => 1]];
-            // take the current page and number of results per page from query
+            // Take the current page and number of results per page from query.
             $perpage = optional_param('perpage', 0, PARAM_RAW);
             if ($perpage !== 'all') {
                 $displayoptions['limit'] = ((int)$perpage <= 0) ? $CFG->coursesperpage : (int)$perpage;
                 $page = optional_param('page', 0, PARAM_INT);
                 $displayoptions['offset'] = $displayoptions['limit'] * $page;
             }
-            // options 'paginationurl' and 'paginationallowall' are only used in method coursecat_courses()
+            // Options 'paginationurl' and 'paginationallowall' are only used in method coursecat_courses().
             $displayoptions['paginationurl'] = new moodle_url('/course/search.php', $searchcriteria);
-            $displayoptions['paginationallowall'] = true; // allow adding link 'View all'
+            $displayoptions['paginationallowall'] = true; // Allow adding link 'View all'.
 
             $class = 'course-search-result';
             foreach ($searchcriteria as $key => $value) {
@@ -768,13 +862,13 @@ class course_renderer extends \core_course_renderer {
             }
 
             if (!empty($searchcriteria['search'])) {
-                // print search form only if there was a search by search string, otherwise it is confusing
+                // Print search form only if there was a search by search string, otherwise it is confusing.
                 $content .= $this->box_start('generalbox mdl-align');
                 $content .= $this->course_search_form($searchcriteria['search']);
                 $content .= $this->box_end();
             }
         } else {
-            // just print search form
+            // Just print search form.
             $content .= $this->box_start('generalbox mdl-align');
             $content .= $this->course_search_form();
             $content .= $this->box_end();
@@ -782,6 +876,14 @@ class course_renderer extends \core_course_renderer {
         return $content;
     }
 
+    /**
+     * Render a single course card.
+     *
+     * @param array $courseinfo Prepared course data.
+     * @param int $layout Layout identifier.
+     * @param bool $horizontal True for horizontal layout inside an expandable list.
+     * @return string HTML output.
+     */
     private function coursecard($courseinfo, $layout, bool $horizontal = false) {
         $content = '';
 
@@ -819,7 +921,12 @@ class course_renderer extends \core_course_renderer {
             switch ($courseinfo['cardfooter']) {
                 case 1: // Button.
                     if (!empty($this->page->theme->settings->cardbutton)) {
-                        $cfooter = '<a href="' . $courseinfo['courseurl'] . '" class="btn ' . $this->page->theme->settings->cardbutton . (!$horizontal ? ' w-100 m-0' : ' mt-3') . '"><span class="fa ' . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> ' . $courseinfo['caption'] . ' <span class="visually-hidden">: ' . $courseinfo['coursetitle'] . '</span></a>';
+                        $cfooter = '<a href="' . $courseinfo['courseurl'] . '" class="btn '
+                            . $this->page->theme->settings->cardbutton
+                            . (!$horizontal ? ' w-100 m-0' : ' mt-3') . '"><span class="fa '
+                            . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> '
+                            . $courseinfo['caption'] . ' <span class="visually-hidden">: '
+                            . $courseinfo['coursetitle'] . '</span></a>';
                     }
                     break;
                 case 2: // Custom course fields.
@@ -837,7 +944,11 @@ class course_renderer extends \core_course_renderer {
                     break;
                 case 5: // Progress bar/Button combo.
                     if (!empty($this->page->theme->settings->cardbutton)) {
-                        $cfooter = '<a href="' . $courseinfo['courseurl'] . '" class="btn ' . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa ' . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> ' . $courseinfo['caption'] . ' <span class="visually-hidden">: ' . $courseinfo['coursetitle'] . '</span></a>';
+                        $cfooter = '<a href="' . $courseinfo['courseurl'] . '" class="btn '
+                            . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa '
+                            . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> '
+                            . $courseinfo['caption'] . ' <span class="visually-hidden">: '
+                            . $courseinfo['coursetitle'] . '</span></a>';
                     }
                         $cfooter .= '<p class="cardprogressbar">' . $courseinfo['progressbar'] . '</p>';
                     break;
@@ -845,7 +956,8 @@ class course_renderer extends \core_course_renderer {
             }
             if (!empty($cfooter)) {
                 // If horizontal, the footer goes at the end of the right column instead of below the card.
-                $cfooter = '<div class="card-footer ' . (!$horizontal && $courseinfo['cardfooter'] != 5 ? 'text-center' : '') . '">' . $cfooter . '</div>'; // Card-Footer.
+                $footeralign = !$horizontal && $courseinfo['cardfooter'] != 5 ? 'text-center' : '';
+                $cfooter = '<div class="card-footer ' . $footeralign . '">' . $cfooter . '</div>';
             }
         }
 
@@ -862,7 +974,9 @@ class course_renderer extends \core_course_renderer {
         if (!empty($this->page->theme->settings->cardimage)) {
             if ($layout == 4) {
                 if (!empty($this->page->theme->settings->cardimage)) {
-                    $content .= '<a href="' . $courseinfo['courseurl'] . '"  aria-hidden="true" tabindex="-1"><div class="card-icon-wrap" style="background-image: url(' . $courseinfo['courseimage'] . ');"></a>';
+                    $content .= '<a href="' . $courseinfo['courseurl'] . '"  aria-hidden="true" tabindex="-1">'
+                        . '<div class="card-icon-wrap" style="background-image: url('
+                        . $courseinfo['courseimage'] . ');"></a>';
                 } else {
                     $content .= '<a href="' . $courseinfo['courseurl'] . '" class="card-action d-block">';
                     $content .= '<div class="card-icon-wrap">';
@@ -875,7 +989,9 @@ class course_renderer extends \core_course_renderer {
                 $content .= '</div>';
                 $content .= '</div>';
             } else {
-                $content .= '<a href="' . $courseinfo['courseurl'] . '"  aria-hidden="true" tabindex="-1"><div class="card-img" style="background-image: url(' . $courseinfo['courseimage'] . ');"></div></a>';
+                $content .= '<a href="' . $courseinfo['courseurl'] . '"  aria-hidden="true" tabindex="-1">'
+                    . '<div class="card-img" style="background-image: url('
+                    . $courseinfo['courseimage'] . ');"></div></a>';
             }
         }
 
@@ -926,7 +1042,11 @@ class course_renderer extends \core_course_renderer {
         }
 
         if (!empty($this->page->theme->settings->cardbutton)) {
-            $content .= '<a href="' . $courseinfo['courseurl'] . '" class="btn ' . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa ' . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> ' . $courseinfo['caption'] . ' <span class="visually-hidden">: ' . $courseinfo['coursetitle'] . '</span></a>';
+            $content .= '<a href="' . $courseinfo['courseurl'] . '" class="btn '
+                . $this->page->theme->settings->cardbutton . ' float-end"><span class="fa '
+                . $courseinfo['playicon'] . ' pe-2" aria-hidden="true"></span> '
+                . $courseinfo['caption'] . ' <span class="visually-hidden">: '
+                . $courseinfo['coursetitle'] . '</span></a>';
         }
 
         if (!empty($courseinfo['progressbar'])) {

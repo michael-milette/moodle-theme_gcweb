@@ -27,21 +27,95 @@
 // This line protects the file from being accessed by a URL directly.
 defined('MOODLE_INTERNAL') || die();
 
-/*******************************
- * Plugin specific.
- *******************************/
-// The name of this plugin.
+$string['abouttheme'] = 'À propos';
+$string['accountmenu'] = 'Menu du compte';
+$string['accountsettings'] = 'Paramètres du compte';
+$string['alertdanger'] = 'Danger (rouge)';
+$string['alertenable'] = 'Activer l\'alerte';
+$string['alertenabledesc'] = 'Afficher ou masquer l\'alerte.';
+$string['alertinfo'] = 'Information (bleu)';
+$string['alertsdesc'] = 'Afficher une ou plusieurs alertes selon différents styles. N\'oubliez pas de les désactiver lorsqu\'elles ne sont plus nécessaires.';
+$string['alertsettings'] = 'Alertes';
+$string['alertsheadingsub'] = 'Alertes aux utilisateurs';
+$string['alertsuccess'] = 'Annonce (vert)';
+$string['alerttext'] = 'Texte';
+$string['alerttextdesc'] = 'Texte à afficher dans votre alerte.';
+$string['alerttitle'] = 'Titre';
+$string['alerttitledesc'] = 'Titre de l\'alerte.';
+$string['alerttype'] = 'Type';
+$string['alerttypedesc'] = 'Choisissez le type d\'alerte le mieux adapté pour informer vos utilisateurs.';
+$string['alertwarning'] = 'Avertissement (jaune)';
+$string['alternatelogoen'] = 'Logo de remplacement (anglais)';
+$string['alternatelogoen_desc'] = 'Facultatif. Remplace la signature du gouvernement du Canada en haut de chaque page. Il est aussi utilisé sur les pages en français, sauf s\'il y a un logo de remplacement en français. Laissez vide pour afficher la signature du gouvernement du Canada.<br>Selon le <a href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/communications-gouvernementales/norme-graphique/sites-web-gouvernement-canada-normeggraphique-pfim.html">Programme fédéral de l\'image de marque</a>, les sites Web externes doivent afficher la signature du gouvernement du Canada. Seuls les sites internes, comme les intranets, peuvent afficher une signature ministérielle. La signature doit être bilingue, avec l\'anglais en premier dans ce logo.<br>Le logo est affiché à au plus 40 pixels de hauteur, et l\'en-tête s\'adapte à sa largeur. Le format SVG est recommandé. Au lieu de l\'image, les lecteurs d\'écran lisent les noms indiqués plus bas.';
+$string['alternatelogofr'] = 'Logo de remplacement (français)';
+$string['alternatelogofr_desc'] = 'Facultatif. Remplace la signature du gouvernement du Canada ou le logo de remplacement en anglais sur les pages en français. La signature doit être bilingue, avec le français en premier.';
+$string['alternatelogonameen'] = 'Nom dans le logo de remplacement (anglais)';
+$string['alternatelogonameen_desc'] = 'Le nom de l\'organisation affiché en anglais dans les logos de remplacement, par exemple « <span lang="en">Innovation, Science and Economic Development Canada</span> ». Les lecteurs d\'écran lisent le nom dans la langue de la page, puis dans l\'autre langue officielle. Si les deux noms sont vides, les lecteurs d\'écran lisent le nom du site.';
+$string['alternatelogonamefr'] = 'Nom dans le logo de remplacement (français)';
+$string['alternatelogonamefr_desc'] = 'Le nom de l\'organisation affiché en français dans les logos de remplacement, par exemple « Innovation, Sciences et Développement économique Canada ».';
+$string['alternatelogouturl'] = 'URL de déconnexion alternative';
+$string['alternatelogouturl_desc'] = 'Utilisée seulement pour les utilisateurs qui se sont connectés avec un compte qui n\'est pas un compte manuel ni un compte d\'auto-inscription par courriel.<br>Exemple : https://www.example.com/logout';
+$string['breadcrumbcurrentpage'] = 'Page actuelle dans le fil d\'Ariane';
+$string['breadcrumbcurrentpage_desc'] = 'Afficher la page actuelle comme dernier élément du fil d\'Ariane. Le fil d\'Ariane de Canada.ca ne l\'affiche pas, car le titre de la page l\'indique déjà.';
+$string['breadcrumbhome'] = 'Premier élément du fil d\'Ariane';
+$string['breadcrumbhome_desc'] = 'Ce que montre le premier élément du fil d\'Ariane. Le nom du site et « Accueil » mènent tous deux à la page d\'accueil du site.';
+$string['breadcrumbhomehide'] = 'Rien (ne pas l\'afficher)';
+$string['breadcrumbhomehome'] = '« Accueil »';
+$string['breadcrumbhomesitename'] = 'Nom du site';
 $string['cachedef_problemreports'] = 'Moment où chaque personne a envoyé ses derniers signalements « Signaler un problème sur cette page » (limite le nombre qu\'elle peut envoyer)';
-$string['configtitle'] = 'GCWeb';
-$string['gcweb:receiveproblemreports'] = 'Recevoir les signalements « Signaler un problème sur cette page » du cours';
-$string['messageprovider:problemreport'] = 'Signalements du formulaire « Signaler un problème sur cette page »';
-$string['pluginname'] = 'GCWeb';
-$string['privacy:metadata:core_message'] = 'Les signalements envoyés avec le formulaire « Signaler un problème sur cette page » sont livrés sous forme de notifications Moodle.';
-$string['privacy:metadata:supportemail'] = 'Si personne ayant un compte ne peut recevoir un signalement « Signaler un problème sur cette page », il est envoyé par courriel à l\'adresse de courriel du soutien.';
-$string['privacy:metadata:supportemail:details'] = 'Les problèmes signalés et les détails saisis.';
-$string['privacy:metadata:supportemail:fullname'] = 'Le nom complet de la personne qui signale le problème, avec un lien vers son profil.';
-$string['privacy:metadata:supportemail:pageurl'] = 'L\'adresse et le titre de la page où se trouve le problème.';
-// Description shown in the Theme Selector.
+$string['cardaspect'] = 'Rapport largeur/hauteur de l\'image de cours';
+$string['cardaspect_desc'] = 'Le rapport entre la largeur et la hauteur de l\'image. Choisir le bon rapport permet d\'adapter les images de cours aux cartes de cours de la page d\'accueil, des pages de catégories de cours et du tableau de bord (Vue d\'ensemble des cours, affichage en cartes). Ne s\'applique pas à toutes les dispositions.';
+$string['cardbutton'] = 'Bouton';
+$string['cardbutton_desc'] = 'Afficher le bouton Entrer / En savoir plus. Ne s\'applique pas à toutes les dispositions.';
+$string['cardbuttondanger'] = 'Danger';
+$string['cardbuttondangeroutline'] = 'Danger (contour)';
+$string['cardbuttondark'] = 'Foncé';
+$string['cardbuttondarkoutline'] = 'Foncé (contour)';
+$string['cardbuttondefault'] = 'Par défaut';
+$string['cardbuttondefaultoutline'] = 'Par défaut (contour)';
+$string['cardbuttoninfo'] = 'Information';
+$string['cardbuttoninfooutline'] = 'Information (contour)';
+$string['cardbuttonlight'] = 'Clair';
+$string['cardbuttonlightoutline'] = 'Clair (contour)';
+$string['cardbuttonlink'] = 'Lien';
+$string['cardbuttonnone'] = 'Aucun';
+$string['cardbuttonprimary'] = 'Principal';
+$string['cardbuttonprimaryoutline'] = 'Principal (contour)';
+$string['cardbuttonsecondary'] = 'Secondaire';
+$string['cardbuttonsecondaryoutline'] = 'Secondaire (contour)';
+$string['cardbuttonsuccess'] = 'Succès';
+$string['cardbuttonsuccessoutline'] = 'Succès (contour)';
+$string['cardbuttonwarning'] = 'Avertissement';
+$string['cardbuttonwarningoutline'] = 'Avertissement (contour)';
+$string['cardcategory'] = 'Catégorie';
+$string['cardcategory_desc'] = 'Afficher la catégorie du cours. Ne s\'applique pas aux pages de catégories.';
+$string['cardcontacts'] = 'Contacts de cours';
+$string['cardcontacts_desc'] = 'Afficher les contacts du cours (p. ex. les enseignants). Ne s\'applique pas à toutes les dispositions et n\'apparaît que si des enseignants sont attribués au cours.';
+$string['cardcustomfields'] = 'Champs personnalisés';
+$string['cardcustomfields_desc'] = 'Afficher les champs personnalisés du cours. Ne s\'applique pas à toutes les dispositions et n\'apparaît que si des champs personnalisés existent.';
+$string['cardfooter'] = 'Pied de carte';
+$string['cardfooter_desc'] = 'Ajouter un pied de carte. L\'information choisie apparaît dans le pied de carte plutôt que dans le corps de la carte, mais le champ doit tout de même être activé.';
+$string['cardfooteropt0'] = 'Aucun';
+$string['cardfooteropt1'] = 'Bouton';
+$string['cardfooteropt2'] = 'Champs de cours personnalisés';
+$string['cardfooteropt3'] = 'Contacts';
+$string['cardfooteropt4'] = 'Barre de progression';
+$string['cardfooteropt5'] = 'Barre de progression/Bouton';
+$string['cardheader'] = 'En-tête de carte';
+$string['cardheader_desc'] = 'Ajouter un en-tête de carte. L\'information choisie apparaît dans l\'en-tête plutôt que dans le corps de la carte, mais le champ doit tout de même être activé.';
+$string['cardheaderopt0'] = 'Aucun';
+$string['cardheaderopt1'] = 'Catégorie';
+$string['cardheaderopt2'] = 'Nom du cours';
+$string['cardimage'] = 'Image de cours';
+$string['cardimage_desc'] = 'Afficher l\'image du cours dans les listes de cours. Ne s\'applique pas à toutes les dispositions.';
+$string['cardprogress'] = 'Barre de progression';
+$string['cardprogress_desc'] = 'Afficher la barre de progression si le suivi d\'achèvement est activé et que l\'utilisateur est inscrit au cours. Ne s\'applique pas à toutes les dispositions.';
+$string['cardsummary'] = 'Résumé';
+$string['cardsummary_desc'] = 'Quelle partie du résumé de chaque cours afficher. Court et Moyen affichent les premières lignes des longs résumés, suivies d\'un bouton « Montrer plus » qui révèle le reste. Les lecteurs d\'écran peuvent toujours lire le résumé au complet. Ne s\'applique pas à toutes les dispositions.';
+$string['cardsummaryopt0'] = 'Aucun';
+$string['cardsummaryopt1'] = 'Court (4 lignes)';
+$string['cardsummaryopt2'] = 'Moyen (8 lignes)';
+$string['cardsummaryopt3'] = 'Complet';
 $string['choosereadme'] = '
 <div class="clearfix">
   <div class="well">
@@ -70,22 +144,7 @@ $string['choosereadme'] = '
     <p>Les avis et attributions ci-dessus doivent être inclus dans toutes les copies ou parties du logiciel.</p>
   </div>
 </div>';
-// Block regions available in this theme.
-$string['region-side-pre'] = 'Gauche'; // Actually top right.
-$string['region-side-post'] = 'Droite'; // Actually bottom right.
-$string['region-content-pre'] = 'Haut';
-$string['region-content-post'] = 'Bas';
-
-/********************************************
- * WET-BOEW-Moodle GCWeb Theme Settings.
- ********************************************/
-
- //
-// General tab (Unneeded blocks uses strings from the Boost theme).
-//
-$string['tabgeneral'] = 'Général';
-$string['shownavdrawer'] = 'Afficher l\'index du cours aux étudiants';
-$string['shownavdrawer_desc'] = 'Afficher ou masquer l\'index du cours et son bouton pour les étudiants et les autres utilisateurs qui ne peuvent pas modifier le cours. Les utilisateurs qui peuvent modifier le cours le voient toujours.';
+$string['close'] = 'Fermer';
 $string['colouraccent'] = 'Couleur d\'accent';
 $string['colouraccent_desc'] = 'Couleur des liens, des boutons principaux, de la ligne sous un menu ouvert et de l\'élément actuel dans la navigation de Moodle. Elle sert aussi pour le texte des liens. Son contraste avec le blanc doit donc être d\'au moins 4,5:1.';
 $string['colourappbar'] = 'Couleur de la bande du nom du site';
@@ -101,266 +160,90 @@ $string['colourscheme_desc'] = 'Couleurs de l\'en-tête, des menus, de l\'index 
 $string['colourschemeapplications'] = 'GCWeb pour les applications';
 $string['colourschemecustom'] = 'Couleurs personnalisées';
 $string['colourschemegcds'] = 'Couleurs du Système de design GC';
-
-//
-// Frontpage tab.
-//
-$string['tabfrontpage'] = 'Page d\'accueil';
-$string['showhometitle'] = 'Afficher le titre sur la page d\'accueil';
-$string['showhometitle_desc'] = 'Afficher le titre de la page sur la page d\'accueil. Si cette case n\'est pas cochée, le titre est masqué.';
-$string['hometitle'] = 'Titre personnalisé sur la page d\'accueil';
-$string['hometitle_desc'] = 'Définir un titre personnalisé pour la page d\'accueil. Ne modifie pas la balise title de la page.';
-$string['hidefrontpagelinkstopages'] = 'Masquer les liens vers les pages sur la page d\'accueil';
-$string['hidefrontpagelinkstopages_desc'] = 'Si cette option est activée, les liens vers les pages sur la page d\'accueil sont masqués sauf lorsque le mode édition est activé.';
-$string['hideconditionallyhidden'] = 'Masquer les activités cachées sur la page d\'accueil';
-$string['hideconditionallyhidden_desc'] = 'Les activités sur la page d\'accueil masquées de manière conditionnelle ne sont pas visibles sauf si le mode édition et cette option sont activés.';
-$string['homesecondarynav'] = 'Navigation de la page d\'accueil';
-$string['homesecondarynav_desc'] = 'Qui voit le menu de navigation (Accueil, Paramètres, Participants, etc.) sous le titre de la page d\'accueil. « Administrateurs et gestionnaires seulement » désigne les utilisateurs qui peuvent modifier la page d\'accueil. Ils voient le menu même lorsque le mode édition est désactivé.';
-$string['homesecondarynavalways'] = 'Activé (par défaut dans Moodle)';
-$string['homesecondarynavediting'] = 'Seulement en mode édition';
-$string['homesecondarynavmanagers'] = 'Administrateurs et gestionnaires seulement';
-$string['homesecondarynavnever'] = 'Désactivé (jamais affiché)';
-
-//
-// Course lists tab.
-//
-$string['courselistsettings'] = 'Listes des cours';
-$string['courselistsettings_desc'] = 'Lorsque vous affichez les listes de cours sur la page d\'accueil, dans Tous les cours, dans les catégories et dans les résultats de recherche, vous pouvez choisir les renseignements à afficher, la disposition et les filtres par langue et par étiquette.';
-// Note: If you modify the list of layouts, you must change the language file, settings/general.php,
-// scss/gcweb/_cards.scss, scss/gcweb/_course-list-legacy.scss and classes/output/course_renderer.php.
+$string['configtitle'] = 'GCWeb';
+$string['confirmlogout'] = 'Confirmer la déconnexion';
+$string['confirmlogout_desc'] = 'Demander aux utilisateurs de confirmer avant de se déconnecter.';
+$string['coursecontinue'] = 'Continuer<span class="sr-only"> le cours&nbsp;:</span>';
+$string['courseenter'] = 'Entrer<span class="sr-only"> dans le cours&nbsp;:</span>';
+$string['courseinfo'] = 'En savoir plus<span class="sr-only"> sur le cours&nbsp;:</span>';
 $string['courselistlayout'] = 'Disposition';
-$string['courselistlayout_desc'] = 'Choisissez le style de mise en page pour les listes de cours.';
-$string['courselistlayout-3'] = 'Liste extensible (nom/détails)';
-$string['courselistlayout-2'] = 'Tableau';
 $string['courselistlayout-1'] = 'Cartes – Maçonnerie';
+$string['courselistlayout-2'] = 'Tableau';
+$string['courselistlayout-3'] = 'Liste extensible (nom/détails)';
 $string['courselistlayout0'] = 'Liste de cours Moodle par défaut (améliorée)';
 $string['courselistlayout1'] = 'Cartes';
 $string['courselistlayout2'] = 'Cartes – Superposition (en haut)';
 $string['courselistlayout3'] = 'Cartes – Superposition (en bas)';
 $string['courselistlayout4'] = 'Cartes – Image étroite';
 $string['courselistlayout5'] = 'Cartes – Flèche à gauche du nom du cours';
-$string['cardheader'] = 'En-tête de carte';
-$string['cardheader_desc'] = 'Ajouter un en-tête de carte. L\'information choisie apparaît dans l\'en-tête plutôt que dans le corps de la carte, mais le champ doit tout de même être activé.';
-$string['cardheaderopt0'] = 'Aucun';
-$string['cardheaderopt1'] = 'Catégorie';
-$string['cardheaderopt2'] = 'Nom du cours';
-$string['cardfooter'] = 'Pied de carte';
-$string['cardfooter_desc'] = 'Ajouter un pied de carte. L\'information choisie apparaît dans le pied de carte plutôt que dans le corps de la carte, mais le champ doit tout de même être activé.';
-$string['cardfooteropt0'] = 'Aucun';
-$string['cardfooteropt1'] = 'Bouton';
-$string['cardfooteropt2'] = 'Champs de cours personnalisés';
-$string['cardfooteropt3'] = 'Contacts';
-$string['cardfooteropt4'] = 'Barre de progression';
-$string['cardfooteropt5'] = 'Barre de progression/Bouton';
-$string['cardaspect'] = 'Rapport largeur/hauteur de l\'image de cours';
-$string['cardaspect_desc'] = 'Le rapport entre la largeur et la hauteur de l\'image. Choisir le bon rapport permet d\'adapter les images de cours aux cartes de cours de la page d\'accueil, des pages de catégories de cours et du tableau de bord (Vue d\'ensemble des cours, affichage en cartes). Ne s\'applique pas à toutes les dispositions.';
-$string['cardimage'] = 'Image de cours';
-$string['cardimage_desc'] = 'Afficher l\'image du cours dans les listes de cours. Ne s\'applique pas à toutes les dispositions.';
-$string['cardcategory'] = 'Catégorie';
-$string['cardcategory_desc'] = 'Afficher la catégorie du cours. Ne s\'applique pas aux pages de catégories.';
-$string['cardsummary'] = 'Résumé';
-$string['cardsummary_desc'] = 'Quelle partie du résumé de chaque cours afficher. Court et Moyen affichent les premières lignes des longs résumés, suivies d\'un bouton « Montrer plus » qui révèle le reste. Les lecteurs d\'écran peuvent toujours lire le résumé au complet. Ne s\'applique pas à toutes les dispositions.';
-$string['cardsummaryopt0'] = 'Aucun';
-$string['cardsummaryopt1'] = 'Court (4 lignes)';
-$string['cardsummaryopt2'] = 'Moyen (8 lignes)';
-$string['cardsummaryopt3'] = 'Complet';
-$string['cardcustomfields'] = 'Champs personnalisés';
-$string['cardcustomfields_desc'] = 'Afficher les champs personnalisés du cours. Ne s\'applique pas à toutes les dispositions et n\'apparaît que si des champs personnalisés existent.';
-$string['cardcontacts'] = 'Contacts de cours';
-$string['cardcontacts_desc'] = 'Afficher les contacts du cours (p. ex. les enseignants). Ne s\'applique pas à toutes les dispositions et n\'apparaît que si des enseignants sont attribués au cours.';
-$string['cardprogress'] = 'Barre de progression';
-$string['cardprogress_desc'] = 'Afficher la barre de progression si le suivi d\'achèvement est activé et que l\'utilisateur est inscrit au cours. Ne s\'applique pas à toutes les dispositions.';
-$string['cardbutton'] = 'Bouton';
-$string['cardbutton_desc'] = 'Afficher le bouton Entrer / En savoir plus. Ne s\'applique pas à toutes les dispositions.';
-$string['cardbuttonnone'] = 'Aucun';
-$string['cardbuttonlink'] = 'Lien';
-$string['cardbuttonprimary'] = 'Principal';
-$string['cardbuttonprimaryoutline'] = 'Principal (contour)';
-$string['cardbuttondefault'] = 'Par défaut';
-$string['cardbuttondefaultoutline'] = 'Par défaut (contour)';
-$string['cardbuttonsecondary'] = 'Secondaire';
-$string['cardbuttonsecondaryoutline'] = 'Secondaire (contour)';
-$string['cardbuttonlight'] = 'Clair';
-$string['cardbuttonlightoutline'] = 'Clair (contour)';
-$string['cardbuttoninfo'] = 'Information';
-$string['cardbuttoninfooutline'] = 'Information (contour)';
-$string['cardbuttonsuccess'] = 'Succès';
-$string['cardbuttonsuccessoutline'] = 'Succès (contour)';
-$string['cardbuttonwarning'] = 'Avertissement';
-$string['cardbuttonwarningoutline'] = 'Avertissement (contour)';
-$string['cardbuttondanger'] = 'Danger';
-$string['cardbuttondangeroutline'] = 'Danger (contour)';
-$string['cardbuttondark'] = 'Foncé';
-$string['cardbuttondarkoutline'] = 'Foncé (contour)';
-
-$string['filtercoursesbytag'] = 'Filtrer les cours par étiquette';
-$string['filtercoursesbytag_desc'] = 'Filtrer les listes de cours selon cette étiquette. Par exemple, cela permet de n\'afficher que les cours <em>en vedette</em>. S\'applique uniquement à la <strong>page d\'accueil</strong>.';
+$string['courselistlayout_desc'] = 'Choisissez le style de mise en page pour les listes de cours.';
+$string['courselistsettings'] = 'Listes des cours';
+$string['courselistsettings_desc'] = 'Lorsque vous affichez les listes de cours sur la page d\'accueil, dans Tous les cours, dans les catégories et dans les résultats de recherche, vous pouvez choisir les renseignements à afficher, la disposition et les filtres par langue et par étiquette.';
+$string['coursereview'] = 'Réviser<span class="sr-only"> le cours terminé&nbsp;:</span>';
+$string['datemodified'] = 'Date de modification&nbsp;:';
+$string['describewhatlookingfor'] = 'Décrivez ce que vous recherchez (facultatif)&nbsp;:';
+$string['esckey'] = 'touche Échap';
 $string['filtercoursesbylang'] = 'Filtrer les cours par langue imposée';
 $string['filtercoursesbylang_desc'] = 'Les cours dont la langue imposée, si elle est définie, ne correspond pas à la langue actuelle sont retirés des listes de cours et des résultats de recherche.';
-
-//
-// Advanced tab (the settings use strings from the Boost theme).
-//
-$string['tabadvanced'] = 'Avancé';
-$string['rawscssdisabled'] = 'Désactivé par la mise à niveau du thème GCWeb : ce SCSS empêchait la compilation des styles du thème. Corrigez-le, puis retirez les // au début de chaque ligne.';
-
-//
-// Profile tab (the rest are all built into Moodle).
-//
-$string['tabprofile'] = 'Profil';
-$string['showprofile_heading'] = 'Choisissez les sections et les champs à afficher lorsque les utilisateurs modifient leur profil.';
-$string['showprofilesection_desc'] = 'Afficher toute la section.';
-
-//
-// Header tab.
-//
-$string['header'] = 'En-tête';
-$string['sitetype'] = 'Indicateur de type de site';
-$string['sitetype_desc'] = 'Sélectionnez un type de site pour ajouter une bordure de couleur supérieure à toutes les pages. Par défaut, il n\'y a pas de bordure.';
-$string['alternatelogoen'] = 'Logo de remplacement (anglais)';
-$string['alternatelogoen_desc'] = 'Facultatif. Remplace la signature du gouvernement du Canada en haut de chaque page. Il est aussi utilisé sur les pages en français, sauf s\'il y a un logo de remplacement en français. Laissez vide pour afficher la signature du gouvernement du Canada.<br>Selon le <a href="https://www.canada.ca/fr/secretariat-conseil-tresor/services/communications-gouvernementales/norme-graphique/sites-web-gouvernement-canada-normeggraphique-pfim.html">Programme fédéral de l\'image de marque</a>, les sites Web externes doivent afficher la signature du gouvernement du Canada. Seuls les sites internes, comme les intranets, peuvent afficher une signature ministérielle. La signature doit être bilingue, avec l\'anglais en premier dans ce logo.<br>Le logo est affiché à au plus 40 pixels de hauteur, et l\'en-tête s\'adapte à sa largeur. Le format SVG est recommandé. Au lieu de l\'image, les lecteurs d\'écran lisent les noms indiqués plus bas.';
-$string['alternatelogofr'] = 'Logo de remplacement (français)';
-$string['alternatelogofr_desc'] = 'Facultatif. Remplace la signature du gouvernement du Canada ou le logo de remplacement en anglais sur les pages en français. La signature doit être bilingue, avec le français en premier.';
-$string['alternatelogonameen'] = 'Nom dans le logo de remplacement (anglais)';
-$string['alternatelogonameen_desc'] = 'Le nom de l\'organisation affiché en anglais dans les logos de remplacement, par exemple « <span lang="en">Innovation, Science and Economic Development Canada</span> ». Les lecteurs d\'écran lisent le nom dans la langue de la page, puis dans l\'autre langue officielle. Si les deux noms sont vides, les lecteurs d\'écran lisent le nom du site.';
-$string['alternatelogonamefr'] = 'Nom dans le logo de remplacement (français)';
-$string['alternatelogonamefr_desc'] = 'Le nom de l\'organisation affiché en français dans les logos de remplacement, par exemple « Innovation, Sciences et Développement économique Canada ».';
-$string['sitetype-prod'] = 'Production';
-$string['sitetype-test'] = 'Expérimental';
-$string['sitetype-dev'] = 'Développement';
-$string['sitetype-qa'] = 'Assurance qualité';
-$string['sitetype-staging'] = 'Préproduction';
-$string['titlesitename'] = 'Ajouter le nom du site au titre';
-$string['titlesitename_desc'] = 'Ajouter le nom du site à la balise HTML <em lang="en">title</em> de chaque page.';
-$string['showumprofilelink'] = 'Afficher le lien de profil';
-$string['showumprofilelink_desc'] = 'Afficher ou masquer le lien de profil dans le menu utilisateur.';
-$string['showumlogoutlink'] = 'Afficher le lien <em>Se déconnecter</em>';
-$string['showumlogoutlink_desc'] = 'Afficher ou masquer le lien Se déconnecter dans le menu de l\'utilisateur.';
-$string['showsignon'] = 'Afficher le bouton <em>Se connecter</em>';
-$string['showsignon_desc'] = 'Afficher ou masquer le bouton Se connecter dans l\'en-tête.';
-$string['showregister'] = 'Afficher le bouton <em>S\'inscrire</em>';
-$string['showregister_desc'] = 'Afficher ou masquer le bouton S\'inscrire dans l\'en-tête. Le bouton n\'apparaît que si les visiteurs peuvent créer un compte, c\'est-à-dire lorsque l\'<strong>auto-inscription</strong> est activée dans les paramètres d\'authentification du site. Masquer le bouton n\'empêche pas la création de comptes. Pour l\'empêcher, réglez l\'<strong>auto-inscription</strong> à <em>Désactiver</em>.';
-$string['showaccountsettings'] = 'Afficher le bouton <em>Paramètres du compte</em>';
-$string['showaccountsettings_desc'] = 'Afficher ou masquer le bouton Paramètres du compte dans l\'en-tête.';
-$string['showsearch'] = 'Afficher la recherche de cours';
-$string['showsearch_desc'] = 'Afficher ou masquer le champ de recherche de cours dans l\'en-tête.';
-$string['primarynavitems'] = 'Éléments du menu principal de Moodle';
-$string['primarynavitems_desc'] = 'Choisissez lesquels des liens que Moodle ajoute au début du menu principal sont affichés. Ce paramètre ne modifie pas le menu personnalisé : les liens que vous y avez ajoutés restent, même s\'ils portent le même nom. Les pages elles-mêmes ne sont pas désactivées. Le calendrier n\'est affiché qu\'aux invités. Si vous masquez Administration du site, les administrateurs peuvent toujours y accéder à /admin/ ou par un lien du menu personnalisé. Dans les cours, les paramètres du tiroir de navigation peuvent aussi masquer certains de ces liens.';
-$string['mainmenumore'] = 'Menu « Plus » du menu principal';
-$string['mainmenumore_desc'] = 'Lorsque le menu principal contient plus d\'éléments que ce qui tient sur une seule ligne, déplacer les éléments en trop dans un menu « Plus » à la fin du menu, comme le fait Moodle. Si ce paramètre est désactivé, les éléments en trop dépassent le bord droit de la page.';
-$string['showhomebreadcrumbs'] = 'Fil d\'Ariane sur la page d\'accueil';
-$string['showhomebreadcrumbs_desc'] = 'Activer le fil d\'Ariane sur la page d\'accueil.';
-$string['prebreadcrumbs'] = 'Début du fil d\'Ariane';
-$string['prebreadcrumbs_desc'] = 'Ajouter des éléments facultatifs avant le fil d\'Ariane du site. Utile si ce site est une sous-section d\'un site Web.<br>Exemple&nbsp;: &lt;li&gt;&lt;a href="https://example.com/"&gt;Exemple&lt;/a&gt;&lt;/li&gt;';
-$string['breadcrumbcurrentpage'] = 'Page actuelle dans le fil d\'Ariane';
-$string['breadcrumbcurrentpage_desc'] = 'Afficher la page actuelle comme dernier élément du fil d\'Ariane. Le fil d\'Ariane de Canada.ca ne l\'affiche pas, car le titre de la page l\'indique déjà.';
-$string['breadcrumbhome'] = 'Premier élément du fil d\'Ariane';
-$string['breadcrumbhome_desc'] = 'Ce que montre le premier élément du fil d\'Ariane. Le nom du site et « Accueil » mènent tous deux à la page d\'accueil du site.';
-$string['breadcrumbhomehide'] = 'Rien (ne pas l\'afficher)';
-$string['breadcrumbhomehome'] = '« Accueil »';
-$string['breadcrumbhomesitename'] = 'Nom du site';
-
-//
-// Alerts tab.
-//
-$string['alertsettings'] = 'Alertes';
-$string['alertsheadingsub'] = 'Alertes aux utilisateurs';
-$string['alertsdesc'] = 'Afficher une ou plusieurs alertes selon différents styles. N\'oubliez pas de les désactiver lorsqu\'elles ne sont plus nécessaires.';
-$string['alertenable'] = 'Activer l\'alerte';
-$string['alertenabledesc'] = 'Afficher ou masquer l\'alerte.';
-$string['alerttype'] = 'Type';
-$string['alerttypedesc'] = 'Choisissez le type d\'alerte le mieux adapté pour informer vos utilisateurs.';
-$string['alertsuccess'] = 'Annonce (vert)';
-$string['alertinfo'] = 'Information (bleu)';
-$string['alertwarning'] = 'Avertissement (jaune)';
-$string['alertdanger'] = 'Danger (rouge)';
-$string['alerttitle'] = 'Titre';
-$string['alerttitledesc'] = 'Titre de l\'alerte.';
-$string['alerttext'] = 'Texte';
-$string['alerttextdesc'] = 'Texte à afficher dans votre alerte.';
-
-//
-// Footer tab.
-//
+$string['filtercoursesbytag'] = 'Filtrer les cours par étiquette';
+$string['filtercoursesbytag_desc'] = 'Filtrer les listes de cours selon cette étiquette. Par exemple, cela permet de n\'afficher que les cours <em>en vedette</em>. S\'applique uniquement à la <strong>page d\'accueil</strong>.';
 $string['footer'] = 'Pied de page';
-$string['showproblem'] = 'Afficher le bouton Signaler un problème sur cette page';
-$string['showproblem_desc'] = 'Afficher ou masquer le bouton Signaler un problème sur cette page. Les personnes connectées obtiennent un formulaire. Un problème lié au contenu d\'un cours est envoyé à un seul groupe, le premier trouvé&nbsp;: les enseignants du cours, les enseignants de la catégorie, les gestionnaires du cours, les gestionnaires de la catégorie, puis les gestionnaires du site. Pour recevoir les signalements, un rôle doit être basé sur Enseignant ou Gestionnaire et avoir la capacité « Recevoir les signalements Signaler un problème sur cette page du cours ». Les autres problèmes, et les problèmes de contenu que personne ne peut recevoir, sont envoyés au contact de soutien, ou à tous les administrateurs du site si aucun contact de soutien n\'est défini. Les personnes qui ne sont pas connectées sont dirigées vers la page Contacter le soutien du site.';
-$string['problembuttonurl'] = 'URL de Signaler un problème';
-$string['problembuttonurl_desc'] = 'Facultatif. Lier le bouton Signaler un problème à cette adresse au lieu d\'afficher le formulaire intégré, pour tout le monde.<br>Exemple&nbsp;: https://example.com/probleme/';
-$string['footershowmoodlelogo'] = 'Image de marque Moodle';
-$string['footershowmoodlelogo_desc'] = 'Afficher « Fourni par Moodle » au bas de chaque page, et le logo de Moodle dans le pied de page de la page d\'accueil du site.';
-$string['footershowmoodledocs'] = 'Lien Documentation Moodle';
-$string['footershowmoodledocs_desc'] = 'Afficher le lien vers la documentation Moodle dans le pied de page. Ne s\'applique pas aux étudiants.';
 $string['footershowhomelink'] = 'Lien d\'accueil';
 $string['footershowhomelink_desc'] = 'Afficher dans le pied de page un lien vers la page d\'accueil du site (ou vers le cours, sur les pages de cours). Il n\'est pas affiché sur la page d\'accueil du site elle-même.';
 $string['footershowlogininfo'] = 'Lien d\'information de connexion';
 $string['footershowlogininfo_desc'] = 'Afficher le lien Se connecter ou Se déconnecter dans le pied de page.';
+$string['footershowmoodledocs'] = 'Lien Documentation Moodle';
+$string['footershowmoodledocs_desc'] = 'Afficher le lien vers la documentation Moodle dans le pied de page. Ne s\'applique pas aux étudiants.';
+$string['footershowmoodlelogo'] = 'Image de marque Moodle';
+$string['footershowmoodlelogo_desc'] = 'Afficher « Fourni par Moodle » au bas de chaque page, et le logo de Moodle dans le pied de page de la page d\'accueil du site.';
 $string['footershowsupportlink'] = 'Lien Contacter l\'assistance du site';
 $string['footershowsupportlink_desc'] = 'Afficher le lien « Contacter l\'assistance du site » dans le pied de page. Moodle ne l\'affiche qu\'aux utilisateurs permis par le paramètre <strong>Disponibilité de l\'assistance</strong> (Administration du site > Serveur > Contact d\'assistance).';
-$string['servicesandsupporturl'] = 'Lien Services et assistance';
-$string['servicesandsupporturl_desc'] = 'Adresse du lien « Services et assistance » dans le pied de page. Seuls les administrateurs du site voient ce lien. Laissez vide pour retirer le lien. Par défaut, c\'est la page de contact du responsable du thème. Ce paramètre remplace le paramètre <strong>Lien services et assistance</strong> de Moodle (Administration du site > Serveur > Contact d\'assistance).';
-$string['footnote'] = 'Note de bas de page';
-$string['footnote_desc'] = 'Affiché au bas de chaque page. Par exemple&nbsp;: droit d\'auteur, politique de confidentialité, conditions d\'utilisation, numéro de téléphone. Exemple&nbsp;: &lt;li&gt;&lt;a href="https://example.com/page?id=4"&gt;Avis&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Droit d\'auteur 2001.&lt;/li&gt;.';
 $string['footertext'] = 'Pied de page';
 $string['footertextdesc'] = 'Ajouter du contenu facultatif dans le pied de page.';
-
-//
-// Login tab.
-//
-$string['tablogin'] = 'Connexion';
-$string['confirmlogout'] = 'Confirmer la déconnexion';
-$string['confirmlogout_desc'] = 'Demander aux utilisateurs de confirmer avant de se déconnecter.';
-$string['alternatelogouturl'] = 'URL de déconnexion alternative';
-$string['alternatelogouturl_desc'] = 'Utilisée seulement pour les utilisateurs qui se sont connectés avec un compte qui n\'est pas un compte manuel ni un compte d\'auto-inscription par courriel.<br>Exemple : https://www.example.com/logout';
-
-//
-// About tab.
-//
-$string['abouttheme'] = 'À propos';
-
-/**************************************
- * Visible to everyone.
- **************************************/
-// Accessibility links
-$string['skiptomain'] = 'Passer au contenu principal';
-$string['skiptoabout'] = 'Passer à «&nbsp;À propos&nbsp;»';
-$string['skiptosectnav'] = 'Passer au menu de la section';
-// Language toggle.
-$string['languageselection'] = 'Sélection de la langue';
-// ALT text for Government of Canada logo.
+$string['footnote'] = 'Note de bas de page';
+$string['footnote_desc'] = 'Affiché au bas de chaque page. Par exemple&nbsp;: droit d\'auteur, politique de confidentialité, conditions d\'utilisation, numéro de téléphone. Exemple&nbsp;: &lt;li&gt;&lt;a href="https://example.com/page?id=4"&gt;Avis&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Droit d\'auteur 2001.&lt;/li&gt;.';
+$string['footnoteheading'] = 'À propos de cette application Web';
+$string['gcweb:receiveproblemreports'] = 'Recevoir les signalements « Signaler un problème sur cette page » du cours';
 $string['governmentofcanada'] = 'Gouvernement du Canada / <span lang="en">Government of Canada</span>';
-// Search form.
-$string['searchandmenus'] = 'Menu et recherche';
-$string['searchwebsite'] = 'Rechercher le site Web';
-$string['searchplaceholder'] = 'Rechercher les cours';
-$string['search'] = 'Rechercher';
-// Custom menu.
-$string['mainmenu'] = 'Menu de navigation principal';
-$string['youarehere'] = 'Vous êtes ici&nbsp;:';
-$string['menu'] = 'Menu';
-// TODO: Identify.
-$string['esckey'] = 'touche Échap';
-$string['close'] = 'Fermer';
-// User menu.
-$string['accountmenu'] = 'Menu du compte';
-// Account buttons.
-$string['register'] = 'S\'inscrire';
-$string['accountsettings'] = 'Paramètres du compte';
-$string['signon'] = 'Se connecter';
-$string['signout'] = 'Se déconnecter';
-// Report a problem on the page.
-$string['reportaproblem'] = 'Signaler un problème sur cette page';
-$string['selectallthatapply'] = 'Veuillez cocher toutes les réponses pertinentes :';
-$string['somethingisbroken'] = 'Quelque chose ne fonctionne pas';
-$string['providemoredetail'] = 'Fournir plus de détails (facultatif)&nbsp;:';
-$string['spellinggrammarmistakes'] = 'Il y a des erreurs d\'orthographe ou de grammaire';
-$string['informationwrong'] = 'L\'information est erronée';
+$string['header'] = 'En-tête';
+$string['hideconditionallyhidden'] = 'Masquer les activités cachées sur la page d\'accueil';
+$string['hideconditionallyhidden_desc'] = 'Les activités sur la page d\'accueil masquées de manière conditionnelle ne sont pas visibles sauf si le mode édition et cette option sont activés.';
+$string['hidefrontpagelinkstopages'] = 'Masquer les liens vers les pages sur la page d\'accueil';
+$string['hidefrontpagelinkstopages_desc'] = 'Si cette option est activée, les liens vers les pages sur la page d\'accueil sont masqués sauf lorsque le mode édition est activé.';
+$string['homesecondarynav'] = 'Navigation de la page d\'accueil';
+$string['homesecondarynav_desc'] = 'Qui voit le menu de navigation (Accueil, Paramètres, Participants, etc.) sous le titre de la page d\'accueil. « Administrateurs et gestionnaires seulement » désigne les utilisateurs qui peuvent modifier la page d\'accueil. Ils voient le menu même lorsque le mode édition est désactivé.';
+$string['homesecondarynavalways'] = 'Activé (par défaut dans Moodle)';
+$string['homesecondarynavediting'] = 'Seulement en mode édition';
+$string['homesecondarynavmanagers'] = 'Administrateurs et gestionnaires seulement';
+$string['homesecondarynavnever'] = 'Désactivé (jamais affiché)';
+$string['hometitle'] = 'Titre personnalisé sur la page d\'accueil';
+$string['hometitle_desc'] = 'Définir un titre personnalisé pour la page d\'accueil. Ne modifie pas la balise title de la page.';
 $string['informationoutdated'] = 'L\'information n\'est plus à jour';
+$string['informationwrong'] = 'L\'information est erronée';
+$string['languageselection'] = 'Sélection de la langue';
+$string['mainmenu'] = 'Menu de navigation principal';
+$string['mainmenumore'] = 'Menu « Plus » du menu principal';
+$string['mainmenumore_desc'] = 'Lorsque le menu principal contient plus d\'éléments que ce qui tient sur une seule ligne, déplacer les éléments en trop dans un menu « Plus » à la fin du menu, comme le fait Moodle. Si ce paramètre est désactivé, les éléments en trop dépassent le bord droit de la page.';
+$string['maintenancetitle'] = 'Entretien du système';
+$string['menu'] = 'Menu';
+$string['messageprovider:problemreport'] = 'Signalements du formulaire « Signaler un problème sur cette page »';
 $string['notwhatlookingfor'] = 'Je ne trouve pas ce que je cherche';
-$string['describewhatlookingfor'] = 'Décrivez ce que vous recherchez (facultatif)&nbsp;:';
 $string['other'] = 'Autre';
-$string['submit'] = 'Soumettre';
-$string['thankyou'] = 'Merci pour votre aide!';
+$string['pagenotfound'] = 'Page non trouvée';
+$string['pagenotfoundmessage'] = 'Nous sommes désolés que vous ayez abouti ici. Il arrive parfois qu\'une page ait été déplacée ou supprimée, mais nous espérons pouvoir vous aider à trouver ce que vous cherchez. Assurez-vous que l\'adresse Web (URL) est exacte.';
+$string['pagenotfoundreturn'] = 'Retournez au site {$a}';
+$string['pluginname'] = 'GCWeb';
+$string['prebreadcrumbs'] = 'Début du fil d\'Ariane';
+$string['prebreadcrumbs_desc'] = 'Ajouter des éléments facultatifs avant le fil d\'Ariane du site. Utile si ce site est une sous-section d\'un site Web.<br>Exemple&nbsp;: &lt;li&gt;&lt;a href="https://example.com/"&gt;Exemple&lt;/a&gt;&lt;/li&gt;';
+$string['primarynavitems'] = 'Éléments du menu principal de Moodle';
+$string['primarynavitems_desc'] = 'Choisissez lesquels des liens que Moodle ajoute au début du menu principal sont affichés. Ce paramètre ne modifie pas le menu personnalisé : les liens que vous y avez ajoutés restent, même s\'ils portent le même nom. Les pages elles-mêmes ne sont pas désactivées. Le calendrier n\'est affiché qu\'aux invités. Si vous masquez Administration du site, les administrateurs peuvent toujours y accéder à /admin/ ou par un lien du menu personnalisé. Dans les cours, les paramètres du tiroir de navigation peuvent aussi masquer certains de ces liens.';
+$string['privacy:metadata:core_message'] = 'Les signalements envoyés avec le formulaire « Signaler un problème sur cette page » sont livrés sous forme de notifications Moodle.';
+$string['privacy:metadata:supportemail'] = 'Si personne ayant un compte ne peut recevoir un signalement « Signaler un problème sur cette page », il est envoyé par courriel à l\'adresse de courriel du soutien.';
+$string['privacy:metadata:supportemail:details'] = 'Les problèmes signalés et les détails saisis.';
+$string['privacy:metadata:supportemail:fullname'] = 'Le nom complet de la personne qui signale le problème, avec un lien vers son profil.';
+$string['privacy:metadata:supportemail:pageurl'] = 'L\'adresse et le titre de la page où se trouve le problème.';
+$string['problembuttonurl'] = 'URL de Signaler un problème';
+$string['problembuttonurl_desc'] = 'Facultatif. Lier le bouton Signaler un problème à cette adresse au lieu d\'afficher le formulaire intégré, pour tout le monde.<br>Exemple&nbsp;: https://example.com/probleme/';
 $string['problemreport_course'] = 'Cours&nbsp;:';
 $string['problemreport_failed'] = 'Votre signalement n\'a pas pu être envoyé. Veuillez réessayer plus tard.';
 $string['problemreport_intro'] = 'Un problème a été signalé avec le formulaire « Signaler un problème sur cette page ».';
@@ -374,25 +257,58 @@ $string['problemreport_sent'] = 'Merci pour votre aide! Votre signalement a ét�
 $string['problemreport_small'] = '{$a->name} a signalé un problème sur la page {$a->page}.';
 $string['problemreport_subject'] = '{$a->site} : problème signalé sur la page {$a->page}';
 $string['problemreport_toomany'] = 'Vous avez envoyé trop de signalements au cours de la dernière heure. Veuillez réessayer plus tard.';
-// Footer.
-$string['topofpage'] = 'Haut de la page';
-$string['datemodified'] = 'Date de modification&nbsp;:';
-$string['symbol'] = 'Symbole du gouvernement du Canada';
-$string['footnoteheading'] = 'À propos de cette application Web';
-// Buttons for course listings.
-$string['courseinfo'] = 'En savoir plus<span class="sr-only"> sur le cours&nbsp;:</span>';
-$string['courseenter'] = 'Entrer<span class="sr-only"> dans le cours&nbsp;:</span>';
-$string['coursecontinue'] = 'Continuer<span class="sr-only"> le cours&nbsp;:</span>';
-$string['coursereview'] = 'Réviser<span class="sr-only"> le cours terminé&nbsp;:</span>';
-// 404 Error: Page not found.
-$string['pagenotfound'] = 'Page non trouvée';
-$string['pagenotfoundmessage'] = 'Nous sommes désolés que vous ayez abouti ici. Il arrive parfois qu\'une page ait été déplacée ou supprimée, mais nous espérons pouvoir vous aider à trouver ce que vous cherchez. Assurez-vous que l\'adresse Web (URL) est exacte.';
-$string['pagenotfoundreturn'] = 'Retournez au site {$a}';
-// Maintenance page.
-$string['maintenancetitle'] = 'Entretien du système';
-
+$string['providemoredetail'] = 'Fournir plus de détails (facultatif)&nbsp;:';
+$string['rawscssdisabled'] = 'Désactivé par la mise à niveau du thème GCWeb : ce SCSS empêchait la compilation des styles du thème. Corrigez-le, puis retirez les // au début de chaque ligne.';
+$string['region-content-post'] = 'Bas';
+$string['region-content-pre'] = 'Haut';
+$string['region-side-post'] = 'Droite';
+$string['region-side-pre'] = 'Gauche';
+$string['register'] = 'S\'inscrire';
+$string['reportaproblem'] = 'Signaler un problème sur cette page';
+$string['search'] = 'Rechercher';
+$string['searchandmenus'] = 'Menu et recherche';
+$string['searchplaceholder'] = 'Rechercher les cours';
+$string['searchwebsite'] = 'Rechercher le site Web';
+$string['selectallthatapply'] = 'Veuillez cocher toutes les réponses pertinentes :';
+$string['servicesandsupporturl'] = 'Lien Services et assistance';
+$string['servicesandsupporturl_desc'] = 'Adresse du lien « Services et assistance » dans le pied de page. Seuls les administrateurs du site voient ce lien. Laissez vide pour retirer le lien. Par défaut, c\'est la page de contact du responsable du thème. Ce paramètre remplace le paramètre <strong>Lien services et assistance</strong> de Moodle (Administration du site > Serveur > Contact d\'assistance).';
+$string['showaccountsettings'] = 'Afficher le bouton <em>Paramètres du compte</em>';
+$string['showaccountsettings_desc'] = 'Afficher ou masquer le bouton Paramètres du compte dans l\'en-tête.';
+$string['showhomebreadcrumbs'] = 'Fil d\'Ariane sur la page d\'accueil';
+$string['showhomebreadcrumbs_desc'] = 'Activer le fil d\'Ariane sur la page d\'accueil.';
+$string['showhometitle'] = 'Afficher le titre sur la page d\'accueil';
+$string['showhometitle_desc'] = 'Afficher le titre de la page sur la page d\'accueil. Si cette case n\'est pas cochée, le titre est masqué.';
+$string['shownavdrawer'] = 'Afficher l\'index du cours aux étudiants';
+$string['shownavdrawer_desc'] = 'Afficher ou masquer l\'index du cours et son bouton pour les étudiants et les autres utilisateurs qui ne peuvent pas modifier le cours. Les utilisateurs qui peuvent modifier le cours le voient toujours.';
+$string['showproblem'] = 'Afficher le bouton Signaler un problème sur cette page';
+$string['showproblem_desc'] = 'Afficher ou masquer le bouton Signaler un problème sur cette page. Les personnes connectées obtiennent un formulaire. Un problème lié au contenu d\'un cours est envoyé à un seul groupe, le premier trouvé&nbsp;: les enseignants du cours, les enseignants de la catégorie, les gestionnaires du cours, les gestionnaires de la catégorie, puis les gestionnaires du site. Pour recevoir les signalements, un rôle doit être basé sur Enseignant ou Gestionnaire et avoir la capacité « Recevoir les signalements Signaler un problème sur cette page du cours ». Les autres problèmes, et les problèmes de contenu que personne ne peut recevoir, sont envoyés au contact de soutien, ou à tous les administrateurs du site si aucun contact de soutien n\'est défini. Les personnes qui ne sont pas connectées sont dirigées vers la page Contacter le soutien du site.';
+$string['showprofile_heading'] = 'Choisissez les sections et les champs à afficher lorsque les utilisateurs modifient leur profil.';
+$string['showprofilesection_desc'] = 'Afficher toute la section.';
+$string['showregister'] = 'Afficher le bouton <em>S\'inscrire</em>';
+$string['showregister_desc'] = 'Afficher ou masquer le bouton S\'inscrire dans l\'en-tête. Le bouton n\'apparaît que si les visiteurs peuvent créer un compte, c\'est-à-dire lorsque l\'<strong>auto-inscription</strong> est activée dans les paramètres d\'authentification du site. Masquer le bouton n\'empêche pas la création de comptes. Pour l\'empêcher, réglez l\'<strong>auto-inscription</strong> à <em>Désactiver</em>.';
+$string['showsearch'] = 'Afficher la recherche de cours';
+$string['showsearch_desc'] = 'Afficher ou masquer le champ de recherche de cours dans l\'en-tête.';
+$string['showsignon'] = 'Afficher le bouton <em>Se connecter</em>';
+$string['showsignon_desc'] = 'Afficher ou masquer le bouton Se connecter dans l\'en-tête.';
+$string['showumlogoutlink'] = 'Afficher le lien <em>Se déconnecter</em>';
+$string['showumlogoutlink_desc'] = 'Afficher ou masquer le lien Se déconnecter dans le menu de l\'utilisateur.';
+$string['showumprofilelink'] = 'Afficher le lien de profil';
+$string['showumprofilelink_desc'] = 'Afficher ou masquer le lien de profil dans le menu utilisateur.';
+$string['signon'] = 'Se connecter';
+$string['signout'] = 'Se déconnecter';
+$string['sitetype'] = 'Indicateur de type de site';
+$string['sitetype-dev'] = 'Développement';
+$string['sitetype-prod'] = 'Production';
+$string['sitetype-qa'] = 'Assurance qualité';
+$string['sitetype-staging'] = 'Préproduction';
+$string['sitetype-test'] = 'Expérimental';
+$string['sitetype_desc'] = 'Sélectionnez un type de site pour ajouter une bordure de couleur supérieure à toutes les pages. Par défaut, il n\'y a pas de bordure.';
+$string['skiptoabout'] = 'Passer à «&nbsp;À propos&nbsp;»';
+$string['skiptomain'] = 'Passer au contenu principal';
+$string['skiptosectnav'] = 'Passer au menu de la section';
+$string['somethingisbroken'] = 'Quelque chose ne fonctionne pas';
+$string['spellinggrammarmistakes'] = 'Il y a des erreurs d\'orthographe ou de grammaire';
 $string['styleguide'] = 'Style guide';
-
 $string['styleguidehtml'] = '
 <div class="alert alert-warning">
    <p>This page is still in development. Content is not rendered accurately.</p>
@@ -529,3 +445,15 @@ $string['styleguidehtml'] = '
     </div>
 </div>
 ';
+$string['submit'] = 'Soumettre';
+$string['symbol'] = 'Symbole du gouvernement du Canada';
+$string['tabadvanced'] = 'Avancé';
+$string['tabfrontpage'] = 'Page d\'accueil';
+$string['tabgeneral'] = 'Général';
+$string['tablogin'] = 'Connexion';
+$string['tabprofile'] = 'Profil';
+$string['thankyou'] = 'Merci pour votre aide!';
+$string['titlesitename'] = 'Ajouter le nom du site au titre';
+$string['titlesitename_desc'] = 'Ajouter le nom du site à la balise HTML <em lang="en">title</em> de chaque page.';
+$string['topofpage'] = 'Haut de la page';
+$string['youarehere'] = 'Vous êtes ici&nbsp;:';
