@@ -26,6 +26,7 @@
 namespace theme_gcweb;
 
 use core\output\theme_config;
+use theme_gcweb\local\colour_scheme;
 use theme_gcweb\local\raw_scss;
 
 /**
@@ -71,5 +72,56 @@ final class scss_test extends \advanced_testcase {
 
         // The theme now compiles, so running it again changes nothing.
         $this->assertSame([], raw_scss::disable_broken());
+    }
+
+    /**
+     * Dark mode custom properties are compiled and key text/background pairs meet WCAG 2.2 AA contrast.
+     */
+    public function test_dark_mode_css_and_contrast(): void {
+        $this->resetAfterTest();
+        $css = theme_config::load('gcweb')->get_css_content_debug('scss', null, null);
+
+        $this->assertMatchesRegularExpression('/\[data-bs-theme=["\']?dark["\']?\]\s*\{[^}]*--gcweb-body-bg:/s', $css);
+        $this->assertMatchesRegularExpression('/\[data-bs-theme=["\']?dark["\']?\]\s*\{[^}]*--gcweb-link-color:/s', $css);
+
+        $darkscss = file_get_contents(__DIR__ . '/../scss/gcweb/_dark.scss');
+        preg_match_all('/"([a-z0-9-]+)":\s*(#[0-9a-fA-F]{6})/', $darkscss, $matches, PREG_SET_ORDER);
+        $roles = [];
+        foreach ($matches as $m) {
+            $roles[$m[1]] = $m[2];
+        }
+
+        $pairs = [
+            ['body-color', 'body-bg'],
+            ['body-color', 'content-bg'],
+            ['body-color', 'surface-bg'],
+            ['muted-color', 'body-bg'],
+            ['muted-color', 'surface-bg'],
+            ['link-color', 'body-bg'],
+            ['link-color', 'surface-bg'],
+            ['link-hover-color', 'body-bg'],
+            ['link-visited-color', 'body-bg'],
+            ['link-visited-color', 'surface-bg'],
+            ['appbar-color', 'appbar-bg'],
+            ['appbar-account-color', 'appbar-account-bg'],
+            ['menu-color', 'menu-bg'],
+            ['submenu-color', 'submenu-bg'],
+            ['courseindex-color', 'courseindex-bg'],
+            ['courseindex-current-color', 'courseindex-current-bg'],
+            ['on-dark', 'primary'],
+            ['text-dark', 'success-bg'],
+            ['text-dark', 'info-bg'],
+            ['text-dark', 'warning-bg'],
+            ['text-dark', 'danger-bg'],
+        ];
+
+        foreach ($pairs as [$fg, $bg]) {
+            $ratio = colour_scheme::contrast_ratio($roles[$fg], $roles[$bg]);
+            $this->assertGreaterThanOrEqual(
+                colour_scheme::MIN_TEXT_CONTRAST,
+                $ratio,
+                "Dark mode contrast for {$fg} ({$roles[$fg]}) on {$bg} ({$roles[$bg]}) is {$ratio}:1."
+            );
+        }
     }
 }

@@ -1,0 +1,360 @@
+// This file is part of the GCWeb theme for Moodle - https://moodle.org/
+//
+// GCWeb for Moodle LMS is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// GCWeb for Moodle LMS is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+//
+// Interim dark mode palette and WET/GCWeb dark-surface overrides.
+//
+// Built to work with Moodle 5.3 Boost's experimental colour modes (theme_boost | enablecolourmodes),
+// which set data-bs-theme="dark" on <html>. When the GC Design System publishes official dark-mode
+// colour tokens, update $gcweb-colors-dark below to plug them in.
+//
+// @package   theme_gcweb
+// @copyright 2026 His Majesty the King in Right of Canada
+// @author    Michael Milette
+// @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+// Colour-mode switcher button in the GCWeb application bar (shown only when theme_boost | enablecolourmodes is on).
+header .app-list-account li.gcweb-colourmode {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 4px;
+
+    .colourmodemenu .btn.dropdown-toggle,
+    .colourmodemenu .btn.dropdown-toggle:not([href]) {
+        background-color: transparent;
+        border: 0;
+        box-shadow: none;
+        color: gcweb-color(appbar-color);
+        cursor: pointer;
+        padding: 6px 8px;
+        line-height: 1.2;
+
+        &:hover,
+        &:focus,
+        &:focus-visible,
+        &:active,
+        &.show {
+            background-color: gcweb-color(appbar-btn-active-bg);
+            border: 0;
+            box-shadow: none;
+            color: gcweb-color(on-dark);
+        }
+    }
+}
+
+// Interim dark colour role overrides, aligned with Moodle 5.3 Boost's dark surfaces (#1d2125 / #282c31 / #15181b).
+// Every text/background pair meets WCAG 2.2 AA (>= 4.5:1 for normal text).
+$gcweb-colors-dark: (
+    "body-color": #e6e8eb,
+    "body-bg": #1d2125,
+    "content-bg": #1d2125,
+    "surface-bg": #282c31,
+    "text-dark": #f0f2f5,
+    "on-dark": #ffffff,
+    "muted-color": #b0b7bf,
+    "link-color": #7ab8ff,
+    "link-hover-color": #a8d1ff,
+    "link-visited-color": #c6a0f6,
+    "focus-ring-color": #7ab8ff,
+    "focus-outline-color": #7ab8ff,
+    "heading-bar": #d9434e,
+    "appbar-bg": #15181b,
+    "appbar-color": #f0f2f5,
+    "appbar-account-bg": #2b6cb0,
+    "appbar-account-color": #ffffff,
+    "appbar-account-active-color": #ffffff,
+    "appbar-btn-bg": #282c31,
+    "appbar-btn-active-bg": #343a40,
+    "appbar-search-bg": #282c31,
+    "appbar-mobile-bg": #15181b,
+    "menu-bg": #22262b,
+    "menu-border": #3a4048,
+    "menu-top-border": #495057,
+    "menu-divider": #3a4048,
+    "menu-color": #e6e8eb,
+    "menu-hover-bg": #323840,
+    "submenu-bg": #282c31,
+    "submenu-border": #495057,
+    "submenu-color": #e6e8eb,
+    "submenu-more-bg": #323840,
+    "mobilemenu-header-bg": #15181b,
+    "mobilemenu-bg": #22262b,
+    "mobilemenu-info-bg": #282c31,
+    "mobilemenu-info-border": #3a4048,
+    "search-btn-bg": #2b6cb0,
+    "search-btn-hover-bg": #3b82ce,
+    "popover-icon-color": #f0f2f5,
+    "popover-hover-bg": #323840,
+    "dropdown-hover-bg": #323840,
+    "editswitch-bg": #2b6cb0,
+    "editswitch-light-bg": #323840,
+    "editswitch-hover-bg": #3b82ce,
+    "editswitch-disabled-bg": #3a4048,
+    "notification-hover-bg": #323840,
+    "notification-hover-border": #495057,
+    "preference-off-bg": #5c2b29,
+    "preference-on-bg": #1e4620,
+    "primary": #2b6cb0,
+    "btn-border": #5a626e,
+    "btn-default-bg": #323840,
+    "btn-default-hover-bg": #3e4550,
+    "btn-primary-hover-bg": #3b82ce,
+    "btn-success-bg": #1e6f38,
+    "btn-success-hover-bg": #268646,
+    "btn-info-bg": #1f6f8b,
+    "btn-info-hover-bg": #2889ab,
+    "btn-warning-bg": #996500,
+    "btn-warning-border": #b87a00,
+    "btn-warning-hover-bg": #b37700,
+    "btn-danger-bg": #a82424,
+    "btn-danger-hover-bg": #c42d2d,
+    "btn-secondary-border": #5a626e,
+    "btn-secondary-focus-bg": #3e4550,
+    "btn-secondary-focus-border": #7ab8ff,
+    "modchooser-color": #e6e8eb,
+    "modchooser-bg": #282c31,
+    "next-activity-bg": #282c31,
+    "next-activity-hover-bg": #323840,
+    "activity-hover-bg": #2e343c,
+    "section-border": #3a4048,
+    "section-top-border": #3a4048,
+    "activity-nav-border": #3a4048,
+    "dashboard-card-bg": #282c31,
+    "courseindex-bg": #1b222c,
+    "courseindex-border": #3a4048,
+    "courseindex-color": #e6e8eb,
+    "courseindex-hover-bg": #263140,
+    "courseindex-focus-color": #7ab8ff,
+    "courseindex-current-bg": #2b6cb0,
+    "courseindex-current-color": #ffffff,
+    "courseindex-complete-bg": #1e4620,
+    "label-default-bg": #3a4048,
+    "label-primary-bg": #2b6cb0,
+    "label-success-bg": #1e6f38,
+    "label-info-bg": #1f6f8b,
+    "label-warning-bg": #996500,
+    "label-danger-bg": #a82424,
+    "success-color": #6fd38a,
+    "success-bg": #14331d,
+    "info-color": #7cc8f0,
+    "info-bg": #132d3d,
+    "warning-color": #f5c962,
+    "warning-bg": #382a0d,
+    "danger-color": #f28b82,
+    "danger-bg": #3d1818,
+    "badge-success-bg": #1e6f38,
+    "badge-warning-bg": #996500,
+    "badge-info-bg": #1f6f8b,
+    "badge-danger-bg": #a82424,
+    "alert-success-border": #3fb950,
+    "alert-warning-border": #d29922,
+    "alert-info-border": #58a6ff,
+    "alert-danger-border": #f85149,
+    "backup-stage-color": #b0b7bf,
+    "plugin-version-color": #b0b7bf,
+    "well-bg": #282c31,
+    "table-stripe-bg": #24282e,
+    "table-hover-bg": #2e343c,
+    "policy-link-color": #7ab8ff,
+    "policy-button-visited": #f5c962,
+) !default;
+
+[data-bs-theme="dark"] {
+    @each $role, $value in $gcweb-colors-dark {
+        --gcweb-#{$role}: #{$value};
+    }
+
+    // Remap Bootstrap and Moodle Design System link, focus, and active tokens compiled from light defaults.
+    --bs-link-color: #{gcweb-color(link-color)};
+    --bs-link-color-rgb: 122, 184, 255;
+    --bs-link-hover-color: #{gcweb-color(link-hover-color)};
+    --bs-link-hover-color-rgb: 168, 209, 255;
+    --bs-focus-ring-color: rgba(122, 184, 255, 0.75);
+    --mds-text-link-primary-default: #{gcweb-color(link-color)};
+    --mds-text-link-primary-hover: #{gcweb-color(link-hover-color)};
+    --mds-text-link-primary-disabled: #{gcweb-color(muted-color)};
+    --mds-border-interactive-primary-default: #{gcweb-color(link-color)};
+    --mds-focus-default: #{gcweb-color(focus-ring-color)};
+
+    // Brighten visited content links (WET's default #7834bc is too dark on dark surfaces).
+    a:visited:not(.btn):not(.nav-link):not(.mds-nav-pill):not(.dropdown-item):not(.item):not(.app-name) {
+        color: gcweb-color(link-visited-color);
+    }
+
+    // Override Boost dark.scss's #page-header link underline rule for the site name and main/sub-menus.
+    #page-header .app-bar .app-name,
+    #page-header .app-bar .app-name:visited,
+    #page-header .app-bar .app-name:hover,
+    #page-header .app-bar .app-name:focus {
+        color: gcweb-color(appbar-color);
+        text-decoration: none !important;
+    }
+
+    #page-header #wb-sm .menu > li > a,
+    #page-header #wb-sm .menu > li > a:visited,
+    #page-header #wb-sm .sm.open li a,
+    #page-header #wb-sm .sm.open li a:visited,
+    #page-header #wb-sm .sm.open li summary,
+    #page-header #wb-sm .sm.open .slflnk a,
+    #page-header #wb-sm .sm.open .slflnk a:visited {
+        text-decoration: none;
+    }
+
+    // Bootstrap nav and nav-tabs compile --bs-nav-link-color from the light $link-color; remap for dark mode.
+    .nav {
+        --bs-nav-link-color: #{gcweb-color(link-color)};
+        --bs-nav-link-hover-color: #{gcweb-color(link-hover-color)};
+    }
+
+    .nav-tabs .nav-link:not(.active),
+    .nav-tabs .nav-link:not(.active):visited {
+        color: gcweb-color(link-color);
+    }
+
+    .nav-tabs .nav-link:not(.active):hover,
+    .nav-tabs .nav-link:not(.active):focus,
+    .nav > li > a:hover,
+    .nav > li > a:focus {
+        background-color: gcweb-color(menu-hover-bg);
+        color: gcweb-color(link-hover-color);
+        border-color: gcweb-color(section-border);
+    }
+
+    .nav-tabs .nav-link.active,
+    .nav-tabs .nav-item.show .nav-link {
+        color: gcweb-color(text-dark);
+        background-color: gcweb-color(surface-bg);
+        border-color: gcweb-color(section-border) gcweb-color(section-border) gcweb-color(surface-bg);
+    }
+
+    // Secondary navigation pills (.mds-nav-pill) and active state.
+    .secondary-navigation .mds-nav-pill,
+    .secondary-navigation .mds-nav-pill:visited {
+        color: gcweb-color(body-color);
+    }
+
+    .secondary-navigation .mds-nav-pill--selected,
+    .secondary-navigation .mds-nav-pill--selected:visited {
+        background-color: gcweb-color(primary);
+        color: gcweb-color(on-dark);
+    }
+
+    .secondary-navigation .navigation .nav-tabs .nav-link.active,
+    .moremenu .nav-link.active {
+        color: gcweb-color(link-color);
+        border-bottom-color: gcweb-color(link-color);
+    }
+
+    // High-contrast focus outlines on dark surfaces.
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    .btn:focus-visible,
+    .form-control:focus,
+    .form-select:focus,
+    .dropdown-toggle:focus-visible,
+    .breadcrumb-item a:focus,
+    .aalink:focus,
+    .activityinstance > a:focus {
+        outline: 2px solid gcweb-color(focus-ring-color);
+        outline-offset: 2px;
+    }
+
+    // Override vendored WET/GCWeb light colours in framework/ without editing framework/.
+    #wb-bnr {
+        background-color: gcweb-color(body-bg);
+    }
+
+    // Keep Government of Canada signature, wordmark, and dark-text alternate logos readable
+    // while preserving the red Canadian flag.
+    #wb-bnr .brand img,
+    #wb-info .brand img {
+        background-color: #ffffff;
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+
+    #wb-srch input#wb-srch-q {
+        background-color: gcweb-color(surface-bg);
+        color: gcweb-color(body-color);
+        border-color: gcweb-color(btn-border);
+
+        &::placeholder {
+            color: gcweb-color(muted-color);
+        }
+    }
+
+    #wb-bc {
+        background-color: gcweb-color(body-bg);
+        color: gcweb-color(body-color);
+
+        li {
+            color: gcweb-color(body-color);
+        }
+    }
+
+    #wb-info {
+        background-color: gcweb-color(appbar-bg);
+        color: gcweb-color(body-color);
+
+        .landscape {
+            background-color: gcweb-color(menu-bg);
+        }
+
+        .brand {
+            background-color: gcweb-color(appbar-bg);
+            border-top: 1px solid gcweb-color(menu-border);
+
+            a {
+                color: gcweb-color(link-color);
+            }
+        }
+    }
+
+    .well,
+    .panel,
+    .panel-default {
+        background-color: gcweb-color(well-bg);
+        border-color: gcweb-color(section-border);
+        color: gcweb-color(body-color);
+    }
+
+    .panel-default > .panel-heading,
+    .panel-footer {
+        background-color: gcweb-color(menu-bg);
+        border-color: gcweb-color(section-border);
+        color: gcweb-color(body-color);
+    }
+
+    details {
+        border-color: gcweb-color(section-border);
+
+        summary {
+            color: gcweb-color(link-color);
+        }
+    }
+
+    hr {
+        border-color: gcweb-color(section-border);
+    }
+
+    .btn-default {
+        color: gcweb-color(text-dark);
+        border-color: gcweb-color(btn-border);
+    }
+
+    .alert {
+        color: gcweb-color(text-dark);
+    }
+}

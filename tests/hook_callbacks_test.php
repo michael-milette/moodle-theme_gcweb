@@ -63,13 +63,13 @@ final class hook_callbacks_test extends \advanced_testcase {
     }
 
     /**
-     * GCWeb pages stay light when a user chooses Boost's dark mode.
+     * GCWeb pages keep the colour mode the user chose when Boost's colour modes are enabled.
      */
-    public function test_gcweb_pages_stay_light(): void {
+    public function test_gcweb_pages_keep_colour_mode(): void {
         $attributes = $this->get_html_attributes('gcweb');
 
-        $this->assertStringContainsString('data-bs-theme="light"', $attributes);
-        $this->assertStringContainsString('data-colourmode="light"', $attributes);
+        $this->assertStringContainsString('data-bs-theme="dark"', $attributes);
+        $this->assertStringContainsString('data-colourmode="dark"', $attributes);
     }
 
     /**

@@ -33,6 +33,7 @@ $gcweb-muted-color: #6f6f6f !default; // Small text inside the smallest heading.
 // Links and focus.
 $gcweb-link-color: #284162 !default; // Links (WET and Canada.ca link colour).
 $gcweb-link-hover-color: #0535d2 !default; // Links on hover and focus.
+$gcweb-link-visited-color: #7834bc !default; // Visited links (WET default).
 $gcweb-focus-ring-color: #0535d2 !default; // Focus ring on dropdown toggles.
 $gcweb-focus-outline-color: #284162 !default; // Focus outline on light buttons.
 $gcweb-completion-focus-border: #6eb5f3 !default; // Border of a focused activity completion button.
@@ -184,6 +185,7 @@ $gcweb-colors: (
     "muted-color": $gcweb-muted-color,
     "link-color": $gcweb-link-color,
     "link-hover-color": $gcweb-link-hover-color,
+    "link-visited-color": $gcweb-link-visited-color,
     "focus-ring-color": $gcweb-focus-ring-color,
     "focus-outline-color": $gcweb-focus-outline-color,
     "completion-focus-border": $gcweb-completion-focus-border,

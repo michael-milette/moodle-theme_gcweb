@@ -24,18 +24,7 @@
 
 // Every colour role becomes a CSS custom property, for example --gcweb-link-color.
 // Rules use these properties (through gcweb-color()) rather than fixed values.
-//
-// Dark mode: the GC Design System has not defined a dark palette yet, so the theme has none.
-// When it does, add a dark value for each role and set the properties again when Moodle's
-// colour modes (theme_boost) put data-bs-theme="dark" on the html element:
-//
-//     [data-bs-theme="dark"] {
-//         @each $role, $value in $gcweb-colors-dark {
-//             --gcweb-#{$role}: #{$value};
-//         }
-//     }
-//
-// No rule needs to change. Shadows and see-through overlays still use fixed rgba() values.
+// Dark-mode overrides for these properties live in scss/gcweb/_dark.scss under [data-bs-theme="dark"].
 :root {
     @each $role, $value in $gcweb-colors {
         --gcweb-#{$role}: #{$value};

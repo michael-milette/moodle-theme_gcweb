@@ -80,6 +80,9 @@
                             {{#output.edit_switch}}
                             <li class="nav-item gcweb-editswitch" title="{{#str}} editmode, core {{/str}}">{{{ . }}}</li>
                             {{/output.edit_switch}}
+                            {{#colourmodemenu}}
+                            <li class="nav-item gcweb-colourmode" title="{{ colourmodetitle }}">{{{ . }}}</li>
+                            {{/colourmodemenu}}
                             <li class="nav-item navbar-plugin-output">{{{ output.navbar_plugin_output }}}</li>
                             {{#showaccountsettings}}{{! usermenu }}
                             <li class="nav-item align-items-center hidden-xs">{{{ output.user_menu }}}</li>

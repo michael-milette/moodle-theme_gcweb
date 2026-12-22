@@ -113,6 +113,14 @@ class page_context {
             'primarynav' => $hasnavbar ? $this->navigation->primary_items() : [],
             'mainmenumore' => $hasnavbar && $this->main_menu_more(),
             'skiptocourseindex' => $this->navigation->course_index_open(),
+            'colourmodemenu' => \theme_boost\colour_mode::render_menu($this->output),
+            'colourmodetitle' => \theme_boost\colour_mode::is_enabled()
+                ? get_string(
+                    'colourmodeselected',
+                    'theme_boost',
+                    get_string('colourmode:' . \theme_boost\colour_mode::get_current_mode(), 'theme_boost')
+                )
+                : '',
         ] + $this->account_links();
 
         return $this->header;
