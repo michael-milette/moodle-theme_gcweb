@@ -24,6 +24,7 @@
 // Page text and backgrounds.
 $gcweb-body-color: #333 !default; // Body text.
 $gcweb-body-bg: #fff !default; // Page background.
+$gcweb-content-bg: #fff !default; // Main content area (#region-main) background.
 $gcweb-surface-bg: #fff !default; // Panels that sit on the page, such as the block drawer and the current course index item.
 $gcweb-text-dark: #000 !default; // Dark text on pale backgrounds (labels, alerts, notifications).
 $gcweb-on-dark: #fff !default; // Text, icons and outlines on dark or coloured backgrounds.
@@ -176,6 +177,7 @@ $gcweb-policy-button-visited: #f6a21d !default; // Policy acceptance prompt butt
 $gcweb-colors: (
     "body-color": $gcweb-body-color,
     "body-bg": $gcweb-body-bg,
+    "content-bg": $gcweb-content-bg,
     "surface-bg": $gcweb-surface-bg,
     "text-dark": $gcweb-text-dark,
     "on-dark": $gcweb-on-dark,

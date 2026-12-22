@@ -62,6 +62,10 @@ body {
     background-color: gcweb-color(body-bg);
 }
 
+#region-main {
+    background-color: gcweb-color(content-bg);
+}
+
 /* Site type indicator. */
 body.sitetype-test {
     border-top: 5px solid gcweb-color(sitetype-test);
