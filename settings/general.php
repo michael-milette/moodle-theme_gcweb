@@ -38,6 +38,23 @@ if (empty(get_config($themename, 'init')) || $resettheme) {
     }
 }
 
+// Blocks left out of the "Add a block" list: Navigation, Administration and Courses, like Boost.
+$name = $themename . '/unaddableblocks';
+$title = get_string('unaddableblocks', 'theme_boost');
+$description = get_string('unaddableblocks_desc', 'theme_boost');
+$default = 'navigation,settings,course_list';
+$setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_TEXT);
+$page->add($setting);
+
+// Show the course index to students. Users who can edit the course always see it.
+$name = $themename . '/shownavdrawer';
+$title = get_string('shownavdrawer', $themename);
+$description = get_string('shownavdrawer_desc', $themename);
+$default = 1;
+$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
+$setting->set_updatedcallback('theme_reset_all_caches');
+$page->add($setting);
+
 // Colour scheme: GCWeb for Applications, GC Design System colours or custom colours.
 $name = $themename . '/colourscheme';
 $title = get_string('colourscheme', $themename);
@@ -61,23 +78,6 @@ foreach (\theme_gcweb\local\colour_scheme::CUSTOM_COLOURS as $colourname => $col
     // Moodle only reads dependencies from the top settings page, which here is the tabs page.
     $settings->hide_if($name, $themename . '/colourscheme', 'neq', \theme_gcweb\local\colour_scheme::CUSTOM);
 }
-
-// Blocks left out of the "Add a block" list: Navigation, Administration and Courses, like Boost.
-$name = $themename . '/unaddableblocks';
-$title = get_string('unaddableblocks', 'theme_boost');
-$description = get_string('unaddableblocks_desc', 'theme_boost');
-$default = 'navigation,settings,course_list';
-$setting = new admin_setting_configtext($name, $title, $description, $default, PARAM_TEXT);
-$page->add($setting);
-
-// Show the course index to students. Users who can edit the course always see it.
-$name = $themename . '/shownavdrawer';
-$title = get_string('shownavdrawer', $themename);
-$description = get_string('shownavdrawer_desc', $themename);
-$default = 1;
-$setting = new admin_setting_configcheckbox($name, $title, $description, $default);
-$setting->set_updatedcallback('theme_reset_all_caches');
-$page->add($setting);
 
 // Add the page after defining all the settings!
 $settings->add($page);
