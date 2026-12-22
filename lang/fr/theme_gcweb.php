@@ -29,7 +29,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['abouttheme'] = 'À propos';
 $string['accountmenu'] = 'Menu du compte';
-$string['accountsettings'] = 'Paramètres du compte';
+$string['accountsettings'] = 'Mon profil';
 $string['alertdanger'] = 'Danger (rouge)';
 $string['alertenable'] = 'Activer l\'alerte';
 $string['alertenabledesc'] = 'Afficher ou masquer l\'alerte.';
