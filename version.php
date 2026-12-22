@@ -40,4 +40,8 @@ $plugin->component = 'theme_gcweb';
 $plugin->maturity = MATURITY_ALPHA;
 
 // This is the named version.
-$plugin->release = '4.0.30'; // Based on WET-BOEW GCWeb v4.0.30.
+// Based on GCWeb v4.0.30 but supports component from version 4.0.30.
+$plugin->release = '5.0.0 RC1';
+
+// Support only for the 5.3 branch.
+$plugin->supported = [503, 503];
