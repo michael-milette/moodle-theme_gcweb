@@ -75,4 +75,88 @@ final class course_renderer_test extends \advanced_testcase {
             'Cards' => [1],
         ];
     }
+
+    /**
+     * All course list layouts (-3 to 5) render courses, summaries and contacts cleanly.
+     *
+     * @param int $layout Course list layout setting.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('all_layouts_provider')]
+    public function test_all_layouts_render_course_details(int $layout): void {
+        global $OUTPUT, $PAGE;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('courselistlayout', $layout, 'theme_gcweb');
+        set_config('cardcategory', 1, 'theme_gcweb');
+        set_config('cardcontacts', 1, 'theme_gcweb');
+        set_config('cardsummary', 1, 'theme_gcweb');
+
+        $generator = $this->getDataGenerator();
+        $teacher = $generator->create_user(['firstname' => 'Ada', 'lastname' => 'Lovelace']);
+        $course = $generator->create_course([
+            'fullname' => 'Preloaded course',
+            'summary' => 'Course summary text.',
+        ]);
+        $generator->enrol_user($teacher->id, $course->id, 'editingteacher');
+
+        $PAGE->set_url('/');
+        $PAGE->set_pagelayout('frontpage');
+        $PAGE->set_pagetype('site-index');
+        $PAGE->force_theme('gcweb');
+        $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        $html = $PAGE->get_renderer('core', 'course')->frontpage_available_courses();
+
+        $this->assertStringContainsString('Preloaded course', $html);
+        $this->assertStringContainsString('Ada Lovelace', $html);
+        if (!in_array($layout, [2, 3], true)) {
+            $this->assertStringContainsString('Course summary text.', $html);
+        }
+    }
+
+    /**
+     * Every valid course list layout identifier.
+     *
+     * @return array
+     */
+    public static function all_layouts_provider(): array {
+        return [
+            'Expandable list' => [-3],
+            'Table' => [-2],
+            'Masonry' => [-1],
+            'Moodle list' => [0],
+            'Cards' => [1],
+            'Overlay top' => [2],
+            'Overlay bottom' => [3],
+            'Skinny image' => [4],
+            'Arrow left' => [5],
+        ];
+    }
+
+    /**
+     * "Filter courses by tag" keeps only courses with the matching tag (case-insensitive) on the front page.
+     */
+    public function test_filter_courses_by_tag(): void {
+        global $OUTPUT, $PAGE;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('courselistlayout', 1, 'theme_gcweb');
+        set_config('filtercoursesbytag', 'Featured', 'theme_gcweb');
+
+        $generator = $this->getDataGenerator();
+        $featured = $generator->create_course(['fullname' => 'Featured course']);
+        $generator->create_course(['fullname' => 'Regular course']);
+        \core_tag_tag::set_item_tags('core', 'course', $featured->id, \context_course::instance($featured->id), ['featured']);
+
+        $PAGE->set_url('/');
+        $PAGE->set_pagelayout('frontpage');
+        $PAGE->set_pagetype('site-index');
+        $PAGE->force_theme('gcweb');
+        $OUTPUT = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        $html = $PAGE->get_renderer('core', 'course')->frontpage_available_courses();
+
+        $this->assertStringContainsString('Featured course', $html);
+        $this->assertStringNotContainsString('Regular course', $html);
+    }
 }

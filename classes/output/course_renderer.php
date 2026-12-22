@@ -199,9 +199,9 @@ class course_renderer extends \core_course_renderer {
     private function getprogress($course, $systemcontext) {
         // Course completion progress bar.
         $comppercent = -1; // Negative value means disabled.
-        if ($course->enablecompletion == 1 && isloggedin() && $systemcontext == 'page-site-index') {
-            if (\core_completion\progress::get_course_progress_percentage($course)) {
-                $comppc = \core_completion\progress::get_course_progress_percentage($course);
+        if (!empty($course->enablecompletion) && isloggedin() && $systemcontext == 'page-site-index') {
+            $comppc = \core_completion\progress::get_course_progress_percentage($course);
+            if (!empty($comppc)) {
                 $comppercent = number_format($comppc, 0);
             }
         }
@@ -217,7 +217,6 @@ class course_renderer extends \core_course_renderer {
     private function getimgurl($course) {
         // Load image from course image. If none, generate a course image based on the course ID.
         $imgurl = '';
-        $context = context_course::instance($course->id);
         if ($course instanceof stdClass) {
             $course = new \core_course_list_element($course);
         }
@@ -241,20 +240,27 @@ class course_renderer extends \core_course_renderer {
     }
 
     /**
-     * Check whether a course has a given tag.
+     * Keep only courses that have the given tag, loading tags for all listed courses in one query.
      *
-     * @param int $courseid The course ID.
-     * @param string $tag The tag name to look for.
-     * @return bool True if the tag is empty or assigned to the course.
+     * @param array $courses Course records or core_course_list_element objects.
+     * @param string $tag Tag name to match (case-insensitive).
+     * @return array Filtered courses.
      */
-    private function hastag($courseid, $tag) {
-        if (empty($tag)) {
-            return true;
+    protected function filter_by_tag(array $courses, string $tag): array {
+        if (empty($courses) || empty($tag)) {
+            return $courses;
         }
-        $tags = \core_tag_tag::get_item_tags_array('core', 'course', $courseid);
-        $tags = ($tags) ? array_values($tags) : [];
-        $found = in_array(strtolower($tag), array_map('strtolower', $tags));
-        return $found;
+        $target = strtolower($tag);
+        $ids = array_map(fn($course) => $course->id, $courses);
+        $itemtags = \core_tag_tag::get_items_tags('core', 'course', $ids);
+        return array_filter($courses, function ($course) use ($target, $itemtags): bool {
+            foreach ($itemtags[$course->id] ?? [] as $coursetag) {
+                if (strtolower($coursetag->get_display_name()) === $target) {
+                    return true;
+                }
+            }
+            return false;
+        });
     }
 
     /**
@@ -325,25 +331,30 @@ class course_renderer extends \core_course_renderer {
                 break;
         }
 
-        $acourseids = array_keys($courses);
-        // Read all the full course records in one query rather than one per course.
-        $courserecords = $DB->get_records_list('course', 'id', $acourseids);
-        foreach ($acourseids as $courseids) {
-            $course = $courserecords[$courseids] ?? get_course($courseids);
+        // Load completion flags in one query when the progress bar can be shown, so reusing
+        // core_course_list_element objects does not trigger per-course DB reads for enablecompletion.
+        $completioncourses = [];
+        if (isloggedin() && $systemcontext == 'page-site-index') {
+            $acourseids = array_map(fn($course) => $course->id, $courses);
+            $completioncourses = $DB->get_records_list('course', 'id', $acourseids, '', 'id, enablecompletion, cacherev');
+        }
+
+        foreach ($courses as $course) {
+            if (!($course instanceof core_course_list_element)) {
+                $course = new core_course_list_element($course);
+            }
 
             $context = context_course::instance($course->id);
 
             // Learner's progress bar.
-            if (($progress = $this->getprogress($course, $systemcontext)) > -1) {
+            $completioncourse = $completioncourses[$course->id] ?? null;
+            if ($completioncourse !== null && ($progress = $this->getprogress($completioncourse, $systemcontext)) > -1) {
                 $courseinfo['progressbar'] = '<meter value="' . $progress . '" min="0" max="100">'
                     . $progress . '%</meter> <span class="small">' . $progress . '%&nbsp;'
                     . get_string('completed', 'completion') . '</span> ';
             } else {
+                $progress = -1;
                 $courseinfo['progressbar'] = '';
-            }
-
-            if ($course instanceof stdClass) {
-                $course = new core_course_list_element($course);
             }
 
             // Course summary.
@@ -646,12 +657,10 @@ class course_renderer extends \core_course_renderer {
         $recount = false;
         $filtertag = $this->page->theme->settings->filtercoursesbytag;
         if ($this->page->bodyid == 'page-site-index' && !empty($filtertag)) {
-            // Filter out courses if it doesn't contain the tag we are looking for.
-            foreach ($courses as $key => $course) {
-                if (!$this->hastag($course->id, $filtertag)) {
-                    unset($courses[$key]);
-                    $recount = true;
-                }
+            $filtered = $this->filter_by_tag($courses, $filtertag);
+            if (count($filtered) != count($courses)) {
+                $courses = $filtered;
+                $recount = true;
             }
         }
 
