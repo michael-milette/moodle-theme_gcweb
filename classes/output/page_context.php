@@ -89,7 +89,10 @@ class page_context {
             return $this->header;
         }
 
-        $hasnavbar = empty($this->page->layout_options['nonavbar']);
+        $shownavbar = empty($this->page->layout_options['nonavbar']);
+        $primarynav = $shownavbar ? $this->navigation->primary_items() : [];
+        $custommenu = $shownavbar ? trim($this->output->custom_menu()) : '';
+        $hasnavbar = $shownavbar && (!empty($primarynav) || $custommenu !== '');
         $this->header = [
             'output' => $this->output,
             'wwwroot' => $CFG->wwwroot,
@@ -110,7 +113,8 @@ class page_context {
             'navbar' => $this->output->navbar(),
             'pageheadingbutton' => $this->output->page_heading_button(),
             'courseheader' => $this->output->course_header(),
-            'primarynav' => $hasnavbar ? $this->navigation->primary_items() : [],
+            'primarynav' => $primarynav,
+            'custommenu' => $custommenu,
             'mainmenumore' => $hasnavbar && $this->main_menu_more(),
             'skiptocourseindex' => $this->navigation->course_index_open(),
             'colourmodemenu' => \theme_boost\colour_mode::render_menu($this->output),

@@ -362,6 +362,28 @@ final class navigation_test extends \advanced_testcase {
     }
 
     /**
+     * The main menu bar (#wb-sm) is omitted when both primary navigation and the custom menu are empty.
+     */
+    public function test_empty_main_menu_is_omitted(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('primarynavitems', '', 'theme_gcweb');
+        set_config('custommenuitems', '');
+
+        $output = $this->setup_page(get_site(), 'frontpage');
+        $header = $output->page_context()->header();
+        $this->assertFalse($header['hasnavbar']);
+        $this->assertStringNotContainsString('id="wb-sm"', $output->full_header());
+
+        // Adding a custom menu item brings the menu bar back even with no primary nav items.
+        set_config('custommenuitems', "Help|https://example.com\n");
+        $output = $this->setup_page(get_site(), 'frontpage');
+        $header = $output->page_context()->header();
+        $this->assertTrue($header['hasnavbar']);
+        $this->assertStringContainsString('id="wb-sm"', $output->full_header());
+    }
+
+    /**
      * The block drawer and its button only show when there are blocks, and the drawer starts open unless the user closed it.
      */
     public function test_columns_layout_renders_block_drawer(): void {
