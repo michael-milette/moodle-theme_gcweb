@@ -76,3 +76,20 @@ if ($ADMIN->fulltree) {
         set_config('init', 1, $themename);
     }
 }
+
+// Add a link to Configurable Reports (for the site home course) under Site administration > Reports when enabled.
+$enabledblocks = core_plugin_manager::instance()->get_enabled_plugins('block');
+if (
+    !empty($enabledblocks['configurable_reports'])
+    && !empty(get_config('block_configurable_reports', 'version'))
+) {
+    $ADMIN->add(
+        'reports',
+        new admin_externalpage(
+            'theme_gcweb_configurablereports',
+            get_string('pluginname', 'block_configurable_reports'),
+            new moodle_url('/blocks/configurable_reports/managereport.php', ['courseid' => SITEID]),
+            'block/configurable_reports:managereports'
+        )
+    );
+}
