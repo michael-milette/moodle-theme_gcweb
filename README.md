@@ -40,6 +40,8 @@ GCWeb theme for Moodle LMS
     - [How do I add text in Inuktitut, Cree or another language written in syllabics?](#how-do-i-add-text-in-inuktitut-cree-or-another-language-written-in-syllabics)
     - [Why doesn't my colour scheme or custom colour show up?](#why-doesnt-my-colour-scheme-or-custom-colour-show-up)
     - [Where do "Report a problem on this page" reports go?](#where-do-report-a-problem-on-this-page-reports-go)
+      - [In one sentence](#in-one-sentence)
+      - [Good to know](#good-to-know)
     - [How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?](#how-do-i-get-rid-of-the-reactive-instances-this-page-has-no-reactive-instances-message-in-the-footer)
     - [How do I remove the "Data retention summary" link from the footer?](#how-do-i-remove-the-data-retention-summary-link-from-the-footer)
     - [How do I remove the "Get the mobile app" link from the footer?](#how-do-i-remove-the-get-the-mobile-app-link-from-the-footer)
@@ -246,22 +248,60 @@ Colours set in the "Raw initial SCSS" setting on the Advanced tab override the c
 
 ### Where do "Report a problem on this page" reports go?
 
-The button appears when **Show Report a problem on this page button** is on (**Site administration > Appearance > GCWeb**, Footer tab). Signed-in people get a short form. Each report goes to one group only:
+The button appears when **Show Report a problem on this page button** is turned on (**Site administration > Appearance > GCWeb**, Footer tab). If you enter a web address in the **Report a problem URL** setting, the button simply opens that page for everyone instead of using the built-in form.
 
-| Problem | Goes to |
+Otherwise, a content problem inside a course goes to **one** group: the closest teachers, or if there are none, the closest managers. Everything else goes to site support.
+
+| Who is reporting | Where the report goes |
 | --- | --- |
-| "Something is broken" | Site support. |
-| A content problem on a page that isn't in a course (home page, dashboard, profile and so on) | Site support. |
-| A content problem on a course or activity page | The first group found, in this order: the course teachers, the category teachers, the course managers, the category managers, the site managers. If there is no one, site support. |
+| Someone who is not signed in | Moodle's own **Contact site support** page, which sends to the support email address (or the main site administrator if none is set). The button is hidden from visitors if **Support availability** (**Site administration > Server > Support contact**) does not allow them to use it. |
+| A signed-in user reporting **"Something is broken"** | Site support. |
+| A signed-in user reporting a **content problem outside a course** (home page, dashboard, profile, etc.) | Site support. |
+| A signed-in user reporting a **content problem inside a course or activity** | The first group found, in this order: 1. course teachers, 2. category teachers, 3. course managers, 4. category managers, 5. site managers, 6. site support. If the person cannot access the course they report on, it goes straight to site support. |
 
-- **Site support** is the **Support email** address (**Site administration > Server > Support contact**), or the support user if `$CFG->supportuserid` is set in Moodle's `config.php` file. If neither is set, all site administrators get the report.
-- **Category** means the course's own category first, then each category above it.
-- **Teachers and managers** are people whose role is based on the Teacher or Manager role and has the **Receive "Report a problem on this page" reports for the course** capability (`theme/gcweb:receiveproblemreports`). Non-editing teachers don't receive reports. To stop a role from receiving them, remove the capability in **Site administration > Users > Permissions > Define roles**. People with suspended accounts or suspended enrolments don't receive reports.
-- Teachers, managers, site administrators and the support user get a Moodle notification and, depending on their notification preferences, an email. The support email address gets an email.
-- If someone can't access the course they report on, the report goes to site support.
-- People who are **not signed in** are sent to Moodle's own **Contact site support** page, which sends to the support email address (or the main site administrator if there isn't one). The button is hidden from them if **Support availability** doesn't allow it.
-- Each person can send up to 10 reports an hour.
-- If the **Report a problem URL** setting has an address, the button opens that page instead, for everyone.
+```mermaid
+flowchart TD
+    A([Someone reports a problem on a page]) --> B{Are they<br>signed in?}
+    B -- No --> G([Moodle's own<br>Contact site support form])
+    B -- Yes --> C{What kind<br>of problem?}
+    C -- Something is broken --> S
+    C -- A content problem --> D{Is the page<br>inside a course?}
+    D -- No --> S
+    D -- Yes --> T1{Course has<br>teachers?}
+    T1 -- Yes --> R1([Course teachers])
+    T1 -- No --> T2{Category has<br>teachers?}
+    T2 -- Yes --> R2([Category teachers])
+    T2 -- No --> T3{Course has<br>managers?}
+    T3 -- Yes --> R3([Course managers])
+    T3 -- No --> T4{Category has<br>managers?}
+    T4 -- Yes --> R4([Category managers])
+    T4 -- No --> T5{Site has<br>managers?}
+    T5 -- No --> S
+    T5 -- Yes --> R5([Site managers])
+    S{{Site support}} --> H{Is a support email<br>address set?}
+    H -- Yes --> SE([Support email address])
+    H -- No --> AD([All site administrators])
+    G --> GH{Is a support email<br>address set?}
+    GH -- Yes --> GSE([Support email address])
+    GH -- No --> MA([Main site administrator])
+
+    classDef person fill:#e6f2e6,stroke:#2b8000,color:#000
+    classDef question fill:#eef3fa,stroke:#26374a,color:#000
+    classDef support fill:#fff4d6,stroke:#b8860b,color:#000
+    class R1,R2,R3,R4,R5,SE,GSE,AD,MA person
+    class B,C,D,T1,T2,T3,T4,T5,H,GH question
+    class S,G support
+```
+
+#### Good to know
+
+- **Content problems** are spelling or grammar mistakes, wrong information, outdated information, and "I can't find what I'm looking for".
+- **Category** means the course's own category first, then each parent category above it.
+- **Who counts as a teacher or manager:** any role based on the Teacher or Manager archetype that has the **Receive "Report a problem on this page" reports for the course** capability (`theme/gcweb:receiveproblemreports`). Non-editing teachers and people with suspended accounts or suspended enrolments do not receive reports. To stop a role from receiving them, remove the capability in **Site administration > Users > Permissions > Define roles**.
+- **Site support** is the **Support email** address (**Site administration > Server > Support contact**), or the support user if `$CFG->supportuserid` is set in `config.php`. If neither is set, all site administrators receive the report (Moodle 5.3 requires a support email address, so this fallback is rare).
+- **How reports are delivered:** teachers, managers, site administrators, and the support user receive a Moodle notification (and an email if their notification preferences allow it). The support email address receives an email.
+- **Multiple problems checked:** each selected problem goes to the right group, and nobody receives the same report twice.
+- **Limits and privacy:** each person can send up to 10 reports per hour. The person reporting does not get a reply, and the form asks them not to include personal information.
 
 ### How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?
 
