@@ -170,6 +170,12 @@ $gcweb-colors-dark: (
     "policy-button-visited": #f5c962,
 ) !default;
 
+// Show light-mode SVG logos by default and swap to white dark-mode SVGs under [data-bs-theme="dark"].
+#wb-bnr .brand img.gcweb-logo-dark,
+#wb-info .brand img.gcweb-logo-dark {
+    display: none;
+}
+
 [data-bs-theme="dark"] {
     @each $role, $value in $gcweb-colors-dark {
         --gcweb-#{$role}: #{$value};
@@ -238,19 +244,25 @@ $gcweb-colors-dark: (
         border-color: gcweb-color(section-border) gcweb-color(section-border) gcweb-color(surface-bg);
     }
 
-    // Secondary navigation pills (.mds-nav-pill) and active state.
-    .secondary-navigation .mds-nav-pill,
-    .secondary-navigation .mds-nav-pill:visited {
-        color: gcweb-color(body-color);
+    // Keep secondary navigation's own dark palette in dark mode instead of inheriting .nav-tabs overrides above.
+    .secondary-navigation .navigation .nav-tabs .nav-link:not(.active),
+    .secondary-navigation .navigation .nav-tabs .nav-link:not(.active):visited {
+        color: gcweb-color(secondarynav-color);
     }
 
-    .secondary-navigation .mds-nav-pill--selected,
-    .secondary-navigation .mds-nav-pill--selected:visited {
-        background-color: gcweb-color(primary);
-        color: gcweb-color(on-dark);
+    .secondary-navigation .navigation .nav-tabs .nav-link:not(.active):hover,
+    .secondary-navigation .navigation .nav-tabs .nav-link:not(.active):focus {
+        background-color: gcweb-color(secondarynav-hover-bg);
+        color: gcweb-color(secondarynav-color);
+        border-color: transparent;
     }
 
-    .secondary-navigation .navigation .nav-tabs .nav-link.active,
+    .secondary-navigation .navigation .nav-tabs .nav-link.active {
+        background-color: gcweb-color(secondarynav-active-bg);
+        color: gcweb-color(secondarynav-active-color);
+        border-color: transparent;
+    }
+
     .moremenu .nav-link.active {
         color: gcweb-color(link-color);
         border-bottom-color: gcweb-color(link-color);
@@ -276,23 +288,53 @@ $gcweb-colors-dark: (
         background-color: gcweb-color(body-bg);
     }
 
-    // Keep Government of Canada signature, wordmark, and dark-text alternate logos readable
-    // while preserving the red Canadian flag.
-    #wb-bnr .brand img,
-    #wb-info .brand img {
+    #wb-bnr .brand img.gcweb-logo-light,
+    #wb-info .brand img.gcweb-logo-light {
+        display: none;
+    }
+
+    #wb-bnr .brand img.gcweb-logo-dark {
+        display: block;
+    }
+
+    #wb-info .brand img.gcweb-logo-dark {
+        display: inline-block;
+    }
+
+    // Keep uploaded dark-text alternate logos readable on the dark header.
+    #wb-bnr .brand img.gcweb-alternatelogo {
         background-color: #ffffff;
         padding: 4px 8px;
         border-radius: 4px;
     }
 
+    // WET sets "color: #5c5c5c !important" on every [placeholder] element and its placeholder pseudo-elements.
+    // Override both so typed text is white and placeholders stay readable on dark surfaces.
+    input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+    textarea,
+    select,
+    .form-control,
+    .form-control:focus,
+    .form-select,
+    .custom-select,
+    input[placeholder],
+    textarea[placeholder],
+    [placeholder] {
+        color: gcweb-color(on-dark) !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder,
+    .form-control::placeholder,
+    .form-control::-webkit-input-placeholder,
+    .form-control::-moz-placeholder {
+        color: gcweb-color(muted-color) !important;
+        opacity: 1;
+    }
+
     #wb-srch input#wb-srch-q {
         background-color: gcweb-color(surface-bg);
-        color: gcweb-color(body-color);
         border-color: gcweb-color(btn-border);
-
-        &::placeholder {
-            color: gcweb-color(muted-color);
-        }
     }
 
     #wb-bc {
@@ -356,5 +398,9 @@ $gcweb-colors-dark: (
 
     .alert {
         color: gcweb-color(text-dark);
+    }
+
+    .bg-primary[class*="bg-opacity-"] .text-primary {
+        color: gcweb-color(link-color) !important;
     }
 }

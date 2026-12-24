@@ -38,8 +38,17 @@
 .icons-collapse-expand + h4,
 .icons-collapse-expand + h5,
 .icons-collapse-expand + h6,
-.ftoggler > h3 {
+.ftoggler > h3,
+.alert-heading > h1,
+.alert-heading > h2,
+.alert-heading > h3,
+.alert-heading > h4,
+.alert-heading > h5,
+.alert-heading > h6 {
     margin-top: 0;
+}
+.alert-heading .icon {
+    min-width: 0;
 }
 
 /* Adjust position of move activity icon when editing a course. */
@@ -479,7 +488,7 @@ ol.breadcrumb {
     display: flex;
     margin-left: 0;
 }
-/* Secondary navigation pills: the theme's spacing and text size for the design system tokens,
+/* Secondary navigation pills: the theme's spacing, colours and text size for the design system tokens,
    and WET's Bootstrap 3 ".nav > li > a" block layout is undone. */
 .secondary-navigation {
     --mds-spacing-xxs: 4px;
@@ -488,18 +497,55 @@ ol.breadcrumb {
     --mds-border-radius-md: 8px;
     --mds-font-size-paragraph-small: 16px;
     --mds-line-height-paragraph-xs: 20px;
+    --mds-bg-nav-pill-hover: #{gcweb-color(secondarynav-hover-bg)};
+    --mds-bg-nav-pill-pressed: #{gcweb-color(secondarynav-hover-bg)};
+    --mds-bg-nav-pill-selected: #{gcweb-color(secondarynav-active-bg)};
+    --mds-focus-default: #{gcweb-color(secondarynav-focus-color)};
+}
+.secondary-navigation .navigation {
+    background-color: gcweb-color(secondarynav-bg);
+    border-bottom-color: gcweb-color(secondarynav-bg);
 }
 .secondary-navigation .nav > li > .mds-nav-pill {
     display: inline-flex;
     padding: var(--mds-spacing-xs) var(--mds-spacing-sm);
 }
-.secondary-navigation .nav > li > .mds-nav-pill:hover,
-.secondary-navigation .nav > li > .mds-nav-pill:focus {
-    background-color: var(--mds-bg-nav-pill-hover);
+.secondary-navigation .nav > li > .mds-nav-pill,
+.secondary-navigation .nav > li > .mds-nav-pill:visited,
+.secondary-navigation .navigation .nav-tabs .nav-link,
+.secondary-navigation .navigation .nav-tabs .nav-link:visited {
+    color: gcweb-color(secondarynav-color);
 }
+.secondary-navigation .nav > li > .mds-nav-pill:hover,
+.secondary-navigation .nav > li > .mds-nav-pill:focus,
+.secondary-navigation .navigation .nav-tabs .nav-link:hover,
+.secondary-navigation .navigation .nav-tabs .nav-link:focus {
+    background-color: gcweb-color(secondarynav-hover-bg);
+    color: gcweb-color(secondarynav-color);
+}
+.secondary-navigation .nav > li > .mds-nav-pill--selected,
+.secondary-navigation .nav > li > .mds-nav-pill--selected:visited,
 .secondary-navigation .nav > li > .mds-nav-pill--selected:hover,
-.secondary-navigation .nav > li > .mds-nav-pill--selected:focus {
-    background-color: var(--mds-bg-nav-pill-selected);
+.secondary-navigation .nav > li > .mds-nav-pill--selected:focus,
+.secondary-navigation .nav > li > .mds-nav-pill.active,
+.secondary-navigation .nav > li > .mds-nav-pill.active:visited,
+.secondary-navigation .nav > li > .mds-nav-pill.active:hover,
+.secondary-navigation .nav > li > .mds-nav-pill.active:focus,
+.secondary-navigation .navigation .nav-tabs .nav-link.active,
+.secondary-navigation .navigation .nav-tabs .nav-link.active:visited,
+.secondary-navigation .navigation .nav-tabs .nav-link.active:hover,
+.secondary-navigation .navigation .nav-tabs .nav-link.active:focus {
+    background-color: gcweb-color(secondarynav-active-bg);
+    color: gcweb-color(secondarynav-active-color);
+}
+.secondary-navigation .nav > li > .mds-nav-pill.active::before {
+    background-color: gcweb-color(secondarynav-active-color);
+}
+.secondary-navigation .nav > li > .mds-nav-pill:focus-visible,
+.secondary-navigation .navigation .nav-tabs .nav-link:focus-visible {
+    outline: 2px solid gcweb-color(secondarynav-focus-color);
+    outline-offset: 2px;
+    box-shadow: none;
 }
 .form-check-input {
     position: static;

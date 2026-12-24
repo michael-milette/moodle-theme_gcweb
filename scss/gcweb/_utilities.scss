@@ -150,9 +150,11 @@ th.col-xl-auto {
  * such as the Style guide and About tabs, are page content, so they keep the normal h3 look (_typography.scss).
  */
 #adminsettings .formsettingheading h3 {
+    border-bottom: 0;
+}
+#adminsettings .formsettingheading h3:not(.h1):not(.h2):not(.h4):not(.h5):not(.h6) {
     font-size: 1.659rem;
     line-height: 1.25;
-    border-bottom: 0;
 }
 
 /* Greyed-out text */
@@ -204,9 +206,12 @@ a.dimmed_text:visited,
 .text-primary {
     color: gcweb-color(primary) !important;
 }
-.bg-primary {
+.bg-primary:not([class*="bg-opacity-"]) {
     color: gcweb-color(on-dark) !important;
     background-color: gcweb-color(primary) !important;
+}
+.bg-primary[class*="bg-opacity-"] {
+    background-color: color-mix(in srgb, gcweb-color(primary) calc(var(--bs-bg-opacity, 1) * 100%), transparent) !important;
 }
 .text-success {
     color: gcweb-color(success-color) !important;

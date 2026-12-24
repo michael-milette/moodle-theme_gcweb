@@ -141,6 +141,14 @@ $gcweb-courseindex-current-bg: #fff !default; // Current page in the course inde
 $gcweb-courseindex-current-color: #26374a !default; // Text of the current page in the course index.
 $gcweb-courseindex-complete-bg: #278400 !default; // Completed activity circle.
 
+// Secondary navigation (course, activity, admin and user page tabs).
+$gcweb-secondarynav-bg: #26374a !default; // Secondary navigation bar.
+$gcweb-secondarynav-color: #fff !default; // Links in the secondary navigation bar.
+$gcweb-secondarynav-hover-bg: rgba(255, 255, 255, 0.14) !default; // Secondary navigation item on hover or focus.
+$gcweb-secondarynav-focus-color: #fff !default; // Focus outline in the secondary navigation bar.
+$gcweb-secondarynav-active-bg: #fff !default; // Selected item in the secondary navigation bar.
+$gcweb-secondarynav-active-color: #26374a !default; // Text of the selected item in the secondary navigation bar.
+
 // Labels, states and alerts (Bootstrap 3).
 $gcweb-label-default-bg: #eee !default; // .label-default.
 $gcweb-label-primary-bg: #e8f2f4 !default; // .label-primary.
@@ -265,6 +273,12 @@ $gcweb-colors: (
     "courseindex-current-bg": $gcweb-courseindex-current-bg,
     "courseindex-current-color": $gcweb-courseindex-current-color,
     "courseindex-complete-bg": $gcweb-courseindex-complete-bg,
+    "secondarynav-bg": $gcweb-secondarynav-bg,
+    "secondarynav-color": $gcweb-secondarynav-color,
+    "secondarynav-hover-bg": $gcweb-secondarynav-hover-bg,
+    "secondarynav-focus-color": $gcweb-secondarynav-focus-color,
+    "secondarynav-active-bg": $gcweb-secondarynav-active-bg,
+    "secondarynav-active-color": $gcweb-secondarynav-active-color,
     "label-default-bg": $gcweb-label-default-bg,
     "label-primary-bg": $gcweb-label-primary-bg,
     "label-success-bg": $gcweb-label-success-bg,

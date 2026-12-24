@@ -100,6 +100,14 @@ class page_context {
             'lang' => $this->lang(),
             'langmenu' => $this->lang_menu(),
             'alternatelogo' => $this->alternate_logo(),
+            'siglogo' => $this->output->image_url(
+                $this->lang() === 'fr' ? 'sig-blk-fr' : 'sig-blk-en',
+                'theme_gcweb'
+            )->out(false),
+            'siglogodark' => $this->output->image_url(
+                $this->lang() === 'fr' ? 'sig-dark-fr' : 'sig-dark-en',
+                'theme_gcweb'
+            )->out(false),
             'sitename' => format_string(
                 $SITE->fullname,
                 true,
@@ -186,6 +194,8 @@ class page_context {
             'showlogininfo' => !empty($this->config->footershowlogininfo),
             'footnote' => format_text($this->config->footnote ?? '', FORMAT_HTML, ['noclean' => true, 'context' => $context]),
             'footertext' => format_text($this->config->footertext ?? '', FORMAT_HTML, ['noclean' => true, 'context' => $context]),
+            'wmmslogo' => $this->output->image_url('wmms-blk', 'theme_gcweb')->out(false),
+            'wmmslogodark' => $this->output->image_url('wmms-dark', 'theme_gcweb')->out(false),
         ] + $blocks;
 
         return $this->layout;
