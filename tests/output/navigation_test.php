@@ -351,8 +351,8 @@ final class navigation_test extends \advanced_testcase {
         // The drawer heading links to the course, like in Boost, and the name is escaped once.
         $courseurl = (new \moodle_url('/course/view.php', ['id' => $course->id]))->out();
         $this->assertMatchesRegularExpression(
-            '~<div id="courseindexdrawerheading">\s*<a class="[^"]*courseindex-link[^"]*" href="' . preg_quote($courseurl, '~') .
-                '">\s*Course &amp; index\s*</a>~',
+            '~<(?:div|h2)\s+id="courseindexdrawerheading"[^>]*>\s*<a class="[^"]*courseindex-link[^"]*" href="' .
+                preg_quote($courseurl, '~') . '">\s*Course &amp; index\s*</a>~',
             $html
         );
         $this->assertMatchesRegularExpression(

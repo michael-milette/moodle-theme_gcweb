@@ -688,7 +688,8 @@ class course_renderer extends \core_course_renderer {
 
         // Default Moodle course display.
         $courselistlayout = optional_param('layout', $this->page->theme->settings->courselistlayout, PARAM_INT);
-        if (empty($courselistlayout)) { // The courselistlayout = 0.
+        if (empty($courselistlayout)) {
+            // The courselistlayout = 0.
             $content = parent::coursecat_courses($chelper, $courses, $totalcount);
             return $content;
         }
@@ -972,10 +973,12 @@ class course_renderer extends \core_course_renderer {
 
         // Card header.
         // If horizontal, put the header to the left instead of above.
-        if ($horizontal) { // Start of left column.
+        if ($horizontal) {
+            // Start of left column.
             $content .= '<div class="col-lg-12 col-xl-4">';
         }
-        if (!empty($cheader)) { // Header.
+        if (!empty($cheader)) {
+            // Header.
             $content .= '<div class="card-header ' . (!$horizontal ? 'text-center' : '') . '">' . $cheader . '</div>';
         }
 

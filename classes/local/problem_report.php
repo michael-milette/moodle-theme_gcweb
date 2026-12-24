@@ -80,7 +80,7 @@ class problem_report {
      * @param context $context Context of the page with the problem.
      * @param url $pageurl Address of the page with the problem.
      * @param string $pagetitle Title of the page with the problem (plain text).
-     * @param array<string, string> $problems Problem types and their optional details. Unknown types are ignored.
+     * @param string[] $problems Problem types and their optional details. Unknown types are ignored.
      */
     public function __construct(
         /** @var stdClass The user reporting the problem. */
@@ -242,7 +242,7 @@ class problem_report {
      * preferences say so. The support email address gets an email.
      *
      * @param stdClass $user The person receiving the report.
-     * @param array<string, string> $problems The problems they receive, type => details.
+     * @param string[] $problems The problems they receive, type => details.
      * @return bool Whether it was sent.
      */
     protected function send_to(stdClass $user, array $problems): bool {
@@ -289,7 +289,7 @@ class problem_report {
     /**
      * Context for the theme_gcweb/problem_report_message template.
      *
-     * @param array<string, string> $problems The problems to list, type => details.
+     * @param string[] $problems The problems to list, type => details.
      * @return array
      */
     protected function message_data(array $problems): array {

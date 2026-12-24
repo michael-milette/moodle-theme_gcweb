@@ -126,7 +126,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
     /**
      * Returns language menu or '', this method also checks forcing of languages in courses.
-     * This function calls {@link core_renderer::render_single_select()} to actually display the language menu.
+     * This function calls {@see core_renderer::render_single_select()} to actually display the language menu.
      * @return string The lang menu HTML or empty string
      */
     public function wet_lang_menu() {
@@ -396,7 +396,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
      */
     public function pagetitle() {
         $title = '';
-        if ($this->page->pagetype == 'site-index') { // Front page.
+        if ($this->page->pagetype == 'site-index') {
+            // Front page.
             if (empty($hometitle = get_config('theme_gcweb', 'hometitle'))) {
                 $title = get_string('home');
             } else {
@@ -404,13 +405,16 @@ class core_renderer extends \theme_boost\output\core_renderer {
             }
         } else if ($this->page->pagelayout == 'coursecategory') {
             $id = optional_param('categoryid', 0, PARAM_INT);
-            if ($id) { // Category specific.
+            if ($id) {
+                // Category specific.
                 $title = \core_course_category::get($id, MUST_EXIST, true)->name;
                 $title = get_string('coursecategory') . ' : ' . format_string($title, false);
-            } else { // All courses / Categories.
+            } else {
+                // All courses / Categories.
                 $title = get_string('fulllistofcourses');
             }
-        } else { // All other pages.
+        } else {
+            // All other pages.
             $title = $this->page->title;
         }
         if (!empty(get_config('theme_gcweb', 'titlesitename'))) {
@@ -592,10 +596,12 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 break;
             case 'coursecategory':
                 $id = optional_param('categoryid', 0, PARAM_INT);
-                if ($id) { // Category specific.
+                if ($id) {
+                    // Category specific.
                     $title = \core_course_category::get($id, MUST_EXIST, true)->name;
                     $title = format_string($title, false);
-                } else { // All courses.
+                } else {
+                    // All courses.
                     $title = get_string('fulllistofcourses');
                 }
                 break;
