@@ -2,14 +2,16 @@
 
 All notable changes to the GCWeb theme for Moodle LMS (`theme_gcweb`) are documented in this file.
 
-## Moodle 5.3 LTS upgrade (version 2026122000)
+## Moodle 5.3 LTS upgrade (version 2026122400)
 
 ### Added
 
 - **Colour schemes (`theme_gcweb/colourscheme`):** New General tab setting with three choices:
-  - **GCWeb for Applications** (default): keeps the Government of Canada Web template for applications look.
-  - **GC Design System colours**: lighter header, menu (with thick top border, no item dividers, and floating card dropdowns), and white course index while keeping GCWeb layout and WET compatibility.
-  - **Custom colours**: 4 colour pickers (site name band, menu band, course index, and accent) with automatic WCAG 2.2 AA (>= 4.5:1) text colour selection and save-time validation for the accent colour.
+  - **GCWeb for Applications** (`gcweb`, default): keeps the Government of Canada Web template for applications look.
+  - **GC Design System colours** (`gcds`): lighter header, menu (with thick top border, no item dividers, and floating card dropdowns), account buttons (**My profile**, **Sign out**, **Sign in**, **Register**) placed on the right below the navigation line, and white course index while keeping GCWeb layout and WET compatibility.
+  - **Custom colours** (`custom`): 4 colour pickers (site name band, menu band, course index, and accent) with automatic WCAG 2.2 AA (>= 4.5:1) text colour selection and save-time validation for the accent colour.
+- **Experimental colour mode settings (General tab):** Added an **Experimental** section at the end of GCWeb's General tab mirroring Boost's `enablecolourmodes` and `defaultcolourmode` settings so admins can configure colour modes directly in GCWeb.
+- **URL mode switching for testing (`classes/local/url_mode.php`):** When Moodle's `allowthemechangeonurl` setting is enabled, accepts `?subtheme=gcweb|gcds|custom` (invalid falls back to `gcweb`) and `?colour=light|dark|auto|off` (invalid falls back to `off`), saving per-user session cookies (`theme_gcweb_subtheme` and `theme_gcweb_colour`) without modifying database settings.
 - **Interim dark mode (`scss/gcweb/_dark.scss`):** Works with Moodle 5.3 Boost's experimental colour modes (`theme_boost | enablecolourmodes`). Adds Boost's light/dark/system switcher to the GCWeb application bar and defines all dark `--gcweb-*` custom properties in one `$gcweb-colors-dark` map so official GC Design System dark tokens can be plugged in once published.
 - **Built-in "Report a problem on this page" submission:** Previously, the button worked when a custom URL was entered in theme settings, but the built-in form never sent reports. The built-in form now submits through Moodle's router (`/theme_gcweb/report-problem`, with automatic `/r.php` fallback when the router is not configured), routes course content reports to the first matching Teacher/Manager group with `theme/gcweb:receiveproblemreports` (and other reports to site support or site admins), rate-limits to 10 reports per hour, and redirects signed-out visitors to Moodle's Contact site support page.
 - **Alternate logos (Header tab):** New `alternatelogoen`, `alternatelogofr`, `alternatelogonameen`, and `alternatelogonamefr` settings for internal/intranet sites to replace the Government of Canada signature with bilingual departmental logos (up to 40px tall, SVG recommended) and accessible screen-reader names.
