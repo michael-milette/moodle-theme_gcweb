@@ -40,7 +40,6 @@ GCWeb theme for Moodle LMS
     - [How do I add text in Inuktitut, Cree or another language written in syllabics?](#how-do-i-add-text-in-inuktitut-cree-or-another-language-written-in-syllabics)
     - [Why doesn't my colour scheme or custom colour show up?](#why-doesnt-my-colour-scheme-or-custom-colour-show-up)
     - [Where do "Report a problem on this page" reports go?](#where-do-report-a-problem-on-this-page-reports-go)
-      - [In one sentence](#in-one-sentence)
       - [Good to know](#good-to-know)
     - [How do I get rid of the "Reactive instances: This page has no reactive instances." message in the footer?](#how-do-i-get-rid-of-the-reactive-instances-this-page-has-no-reactive-instances-message-in-the-footer)
     - [How do I remove the "Data retention summary" link from the footer?](#how-do-i-remove-the-data-retention-summary-link-from-the-footer)
@@ -117,7 +116,8 @@ This release upgrades the GCWeb theme to **Moodle 5.3 LTS** and brings new colou
 ### Look, feel and colour options
 
 - **New colour schemes (General tab):** Choose between **GCWeb for Applications** (default — keeps the existing look on upgrade), **GC Design System colours** (a lighter look with white header/menu bands, floating dropdown menus, and a white course index while keeping WET compatibility), or **Custom colours** (pick 4 colours for an intranet with automatic accessible text contrast).
-- **Interim dark mode:** Works with Moodle's experimental colour modes (**Site administration > Appearance > Themes > Boost > Experimental > Enable colour modes**). When enabled, signed-in users get a light/dark/system switcher in the top bar. Dark colours live in one file so official GC Design System dark colours can be plugged in once published.
+- **Interim dark mode:** Controlled from the **Experimental** section at the bottom of the GCWeb **General** tab (or Boost's **Experimental** tab). When enabled, signed-in users get a light/dark/system switcher in the top bar. Dark colours live in one file so official GC Design System dark colours can be plugged in once published.
+- **URL switching for testing:** When Moodle's **Allow theme changes in the URL** (`allowthemechangeonurl`) setting is enabled, you can switch modes for your current browser session using `?subtheme=gcweb|gcds|custom` (invalid values default to `gcweb`) and `?colour=light|dark|auto|off` (invalid values default to `off`). Selections are saved in cookies and do not modify database settings.
 - **Modernized typography and icons:** Uses 16 px base text (in `rem` so browser text-size preferences work), a clean heading scale with a short GC Design System red underline on main headings, and updated Moodle 5.3 icons (with darker high-contrast copies where needed).
 - **Self-hosted fonts:** Lato, Noto Sans, and Noto Sans Canadian Aboriginal (supporting Indigenous syllabics such as Inuktitut and Cree) are served directly from your Moodle site so pages look the same offline and behind firewalls.
 - **Updated branding and wording:** The theme is now named **GCWeb** in Moodle, uses Canada.ca button wording (*Sign in*, *Sign out*, *Register* / *Se connecter*, *Se déconnecter*, *S'inscrire*), and keeps leading zeros in dates (for example `2022-10-05`, configurable via `$CFG->nofixday = false;` in `config.php`).

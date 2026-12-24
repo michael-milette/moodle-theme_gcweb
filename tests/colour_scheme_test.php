@@ -141,7 +141,7 @@ final class colour_scheme_test extends \advanced_testcase {
      */
     public function test_get_scss(): void {
         $this->assertSame('', colour_scheme::get_scss((object) []));
-        $this->assertSame('', colour_scheme::get_scss((object) ['colourscheme' => colour_scheme::APPLICATIONS]));
+        $this->assertSame('', colour_scheme::get_scss((object) ['colourscheme' => colour_scheme::GCWEB]));
 
         $scss = colour_scheme::get_scss((object) [
             'colourscheme' => colour_scheme::CUSTOM,
@@ -156,7 +156,7 @@ final class colour_scheme_test extends \advanced_testcase {
     }
 
     /**
-     * Each colour scheme compiles, and "Raw initial SCSS" still overrides its colours.
+     * Each colour scheme compiles, runtime subtheme overrides are emitted, and "Raw initial SCSS" still overrides.
      */
     public function test_schemes_compile(): void {
         $this->resetAfterTest();
@@ -168,8 +168,12 @@ final class colour_scheme_test extends \advanced_testcase {
         // A thick line above the main menu and no lines between its items.
         $this->assertStringContainsString('border-top: 3px solid var(--gcweb-menu-top-border)', $css);
         $this->assertStringContainsString('--gcweb-menu-divider: transparent', $css);
-        // Dropdown menus are cards.
-        $this->assertStringContainsString('#wb-sm .menu .sm.open::before', $css);
+        // Dropdown menus are cards under [data-gcweb-subtheme="gcds"].
+        $this->assertStringContainsString('[data-gcweb-subtheme="gcds"] #wb-sm .menu .sm.open::before', $css);
+        // Runtime subtheme overrides are included for ?subtheme= switching.
+        $this->assertStringContainsString('[data-gcweb-subtheme-override="gcweb"]:not([data-bs-theme="dark"])', $css);
+        $this->assertStringContainsString('[data-gcweb-subtheme-override="gcds"]:not([data-bs-theme="dark"])', $css);
+        $this->assertStringContainsString('[data-gcweb-subtheme-override="custom"]:not([data-bs-theme="dark"])', $css);
 
         set_config('colourscheme', colour_scheme::CUSTOM, 'theme_gcweb');
         set_config('colourappbar', '#004c3f', 'theme_gcweb');
@@ -177,7 +181,6 @@ final class colour_scheme_test extends \advanced_testcase {
         $css = theme_config::load('gcweb')->get_css_content_debug('scss', null, null);
         $this->assertStringContainsString('--gcweb-appbar-bg: #004c3f', $css);
         $this->assertStringContainsString('--gcweb-primary: #123456', $css);
-        $this->assertStringNotContainsString('#wb-sm .menu .sm.open::before', $css);
     }
 
     /**

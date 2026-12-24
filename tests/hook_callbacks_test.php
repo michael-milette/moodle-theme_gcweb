@@ -34,6 +34,7 @@ namespace theme_gcweb;
  * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(hook_callbacks::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\theme_gcweb\local\url_mode::class)]
 final class hook_callbacks_test extends \advanced_testcase {
     /**
      * Turn on Boost's colour modes and choose dark mode for the admin user.
@@ -44,6 +45,18 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->setAdminUser();
         set_config('enablecolourmodes', 1, 'theme_boost');
         set_user_preference(\theme_boost\colour_mode::PREFERENCE, \theme_boost\colour_mode::DARK);
+        unset($_COOKIE[\theme_gcweb\local\url_mode::COOKIE_SUBTHEME]);
+        unset($_COOKIE[\theme_gcweb\local\url_mode::COOKIE_COLOUR]);
+    }
+
+    /**
+     * Clean up superglobals after each test.
+     */
+    protected function tearDown(): void {
+        unset($_GET['subtheme'], $_GET['colour']);
+        unset($_COOKIE[\theme_gcweb\local\url_mode::COOKIE_SUBTHEME]);
+        unset($_COOKIE[\theme_gcweb\local\url_mode::COOKIE_COLOUR]);
+        parent::tearDown();
     }
 
     /**
@@ -90,5 +103,108 @@ final class hook_callbacks_test extends \advanced_testcase {
         $attributes = $this->get_html_attributes('gcweb');
 
         $this->assertStringNotContainsString('data-bs-theme', $attributes);
+        $this->assertStringContainsString('data-gcweb-subtheme="gcweb"', $attributes);
+    }
+
+    /**
+     * URL parameters subtheme and colour are ignored when allowthemechangeonurl is disabled.
+     */
+    public function test_url_mode_ignored_when_disabled(): void {
+        set_config('allowthemechangeonurl', 0);
+        set_config('colourscheme', 'gcweb', 'theme_gcweb');
+        $_GET['subtheme'] = 'gcds';
+        $_GET['colour'] = 'light';
+
+        \theme_gcweb\local\url_mode::process_request();
+
+        $this->assertArrayNotHasKey(\theme_gcweb\local\url_mode::COOKIE_SUBTHEME, $_COOKIE);
+        $this->assertArrayNotHasKey(\theme_gcweb\local\url_mode::COOKIE_COLOUR, $_COOKIE);
+        $attributes = $this->get_html_attributes('gcweb');
+        $this->assertStringContainsString('data-gcweb-subtheme="gcweb"', $attributes);
+        $this->assertStringNotContainsString('data-gcweb-subtheme-override', $attributes);
+        $this->assertStringContainsString('data-bs-theme="dark"', $attributes);
+    }
+
+    /**
+     * URL parameter subtheme switches the subtheme via cookie without changing the DB setting.
+     *
+     * @param string $param Value passed in ?subtheme=.
+     * @param string $expected Resolved subtheme value.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('subtheme_provider')]
+    public function test_url_subtheme_override(string $param, string $expected): void {
+        set_config('allowthemechangeonurl', 1);
+        set_config('colourscheme', 'gcds', 'theme_gcweb');
+        $_GET['subtheme'] = $param;
+
+        \theme_gcweb\local\url_mode::process_request();
+
+        $this->assertSame($expected, $_COOKIE[\theme_gcweb\local\url_mode::COOKIE_SUBTHEME]);
+        // Database setting must not be modified.
+        $this->assertSame('gcds', get_config('theme_gcweb', 'colourscheme'));
+
+        $attributes = $this->get_html_attributes('gcweb');
+        $this->assertStringContainsString('data-gcweb-subtheme="' . $expected . '"', $attributes);
+        $this->assertStringContainsString('data-gcweb-subtheme-override="' . $expected . '"', $attributes);
+    }
+
+    /**
+     * Subtheme URL parameter cases.
+     *
+     * @return array
+     */
+    public static function subtheme_provider(): array {
+        return [
+            'gcweb' => ['gcweb', 'gcweb'],
+            'gcds' => ['gcds', 'gcds'],
+            'custom' => ['custom', 'custom'],
+            'invalid falls back to gcweb' => ['bogus', 'gcweb'],
+            'empty falls back to gcweb' => ['', 'gcweb'],
+        ];
+    }
+
+    /**
+     * URL parameter colour switches colour mode via cookie without changing DB settings.
+     *
+     * @param string $param Value passed in ?colour=.
+     * @param string $expectedcookie Saved cookie value.
+     * @param string $expectedbstheme Expected data-bs-theme attribute.
+     * @param string $expectedcolourmode Expected data-colourmode attribute.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('colour_provider')]
+    public function test_url_colour_override(
+        string $param,
+        string $expectedcookie,
+        string $expectedbstheme,
+        string $expectedcolourmode,
+    ): void {
+        set_config('allowthemechangeonurl', 1);
+        set_config('enablecolourmodes', 0, 'theme_boost');
+        $_GET['colour'] = $param;
+
+        \theme_gcweb\local\url_mode::process_request();
+
+        $this->assertSame($expectedcookie, $_COOKIE[\theme_gcweb\local\url_mode::COOKIE_COLOUR]);
+        // Database setting must not be modified.
+        $this->assertEquals(0, get_config('theme_boost', 'enablecolourmodes'));
+
+        $attributes = $this->get_html_attributes('gcweb');
+        $this->assertStringContainsString('data-bs-theme="' . $expectedbstheme . '"', $attributes);
+        $this->assertStringContainsString('data-colourmode="' . $expectedcolourmode . '"', $attributes);
+    }
+
+    /**
+     * Colour URL parameter cases.
+     *
+     * @return array
+     */
+    public static function colour_provider(): array {
+        return [
+            'light' => ['light', 'light', 'light', 'light'],
+            'dark' => ['dark', 'dark', 'dark', 'dark'],
+            'auto' => ['auto', 'auto', 'light', 'auto'],
+            'off' => ['off', 'off', 'light', 'light'],
+            'invalid falls back to off' => ['neon', 'off', 'light', 'light'],
+        ];
     }
 }

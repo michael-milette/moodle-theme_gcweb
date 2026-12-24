@@ -84,5 +84,14 @@ function xmldb_theme_gcweb_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121902, 'theme', 'gcweb');
     }
 
+    if ($oldversion < 2026122400) {
+        // Rename the default colour scheme value from 'applications' to 'gcweb'.
+        if (get_config('theme_gcweb', 'colourscheme') === 'applications') {
+            set_config('colourscheme', 'gcweb', 'theme_gcweb');
+        }
+
+        upgrade_plugin_savepoint(true, 2026122400, 'theme', 'gcweb');
+    }
+
     return true;
 }

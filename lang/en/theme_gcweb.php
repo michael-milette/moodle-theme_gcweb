@@ -183,6 +183,7 @@ $string['coursereview'] = 'Review<span class="sr-only"> the completed course:</s
 $string['datemodified'] = 'Date modified:';
 $string['describewhatlookingfor'] = 'Describe what you\'re looking for (optional):';
 $string['esckey'] = 'escape key';
+$string['experimental'] = 'Experimental';
 $string['filtercoursesbylang'] = 'Filter courses by language';
 $string['filtercoursesbylang_desc'] = 'Courses whose forced language, if set, does not match the current language will be filtered out from course listings and search results.';
 $string['filtercoursesbytag'] = 'Filter courses by tag';

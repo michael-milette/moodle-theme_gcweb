@@ -40,6 +40,8 @@ function theme_gcweb_page_init(moodle_page $page) {
         $CFG->nofixday = true;
     }
 
+    \theme_gcweb\local\url_mode::process_request();
+
     if (file_exists($CFG->dirroot . "/local/accessibilitytool/lib.php")) {
         require_once($CFG->dirroot . "/local/accessibilitytool/lib.php");
         local_accessibilitytool_page_init($page);
@@ -151,6 +153,9 @@ function theme_gcweb_get_extra_scss($theme) {
     if (!empty($customcss)) {
         $customcss .= ' displaynone {display: none;}';
     }
+
+    // Runtime CSS custom-property overrides for per-user ?subtheme= switching.
+    $customcss .= "\n" . \theme_gcweb\local\colour_scheme::get_override_scss($theme->settings);
 
     return $customcss;
 }

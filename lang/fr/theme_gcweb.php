@@ -183,6 +183,7 @@ $string['coursereview'] = 'Réviser<span class="sr-only"> le cours terminé&nbsp
 $string['datemodified'] = 'Date de modification&nbsp;:';
 $string['describewhatlookingfor'] = 'Décrivez ce que vous recherchez (facultatif)&nbsp;:';
 $string['esckey'] = 'touche Échap';
+$string['experimental'] = 'Expérimental';
 $string['filtercoursesbylang'] = 'Filtrer les cours par langue imposée';
 $string['filtercoursesbylang_desc'] = 'Les cours dont la langue imposée, si elle est définie, ne correspond pas à la langue actuelle sont retirés des listes de cours et des résultats de recherche.';
 $string['filtercoursesbytag'] = 'Filtrer les cours par étiquette';

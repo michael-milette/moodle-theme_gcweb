@@ -32,7 +32,7 @@ $page = new admin_settingpage($themename . '_general', get_string('tabgeneral', 
 if (empty(get_config($themename, 'init')) || $resettheme) {
     $setdefault('unaddableblocks', 'navigation,settings,course_list'); // Same as Boost.
     $setdefault('shownavdrawer', 1); // Yes.
-    $setdefault('colourscheme', \theme_gcweb\local\colour_scheme::APPLICATIONS);
+    $setdefault('colourscheme', \theme_gcweb\local\colour_scheme::GCWEB);
     foreach (\theme_gcweb\local\colour_scheme::CUSTOM_COLOURS as $colourname => $colourdefault) {
         $setdefault($colourname, $colourdefault);
     }
@@ -59,7 +59,7 @@ $page->add($setting);
 $name = $themename . '/colourscheme';
 $title = get_string('colourscheme', $themename);
 $description = get_string('colourscheme_desc', $themename, get_string('rawscsspre', 'theme_boost'));
-$default = \theme_gcweb\local\colour_scheme::APPLICATIONS;
+$default = \theme_gcweb\local\colour_scheme::GCWEB;
 $choices = \theme_gcweb\local\colour_scheme::get_choices();
 $setting = new admin_setting_configselect($name, $title, $description, $default, $choices);
 $setting->set_updatedcallback('theme_reset_all_caches');
@@ -78,6 +78,29 @@ foreach (\theme_gcweb\local\colour_scheme::CUSTOM_COLOURS as $colourname => $col
     // Moodle only reads dependencies from the top settings page, which here is the tabs page.
     $settings->hide_if($name, $themename . '/colourscheme', 'neq', \theme_gcweb\local\colour_scheme::CUSTOM);
 }
+
+// Experimental section: mirrors Boost's Experimental Settings tab so admins can configure colour modes here.
+$name = $themename . '/experimentalheading';
+$title = get_string('experimental', $themename);
+$setting = new admin_setting_heading($name, $title, '');
+$page->add($setting);
+
+$name = 'theme_boost/enablecolourmodes';
+$title = get_string('enablecolourmodes', 'theme_boost');
+$description = get_string('enablecolourmodes_desc', 'theme_boost');
+$setting = new admin_setting_configcheckbox($name, $title, $description, 0);
+$page->add($setting);
+
+$name = 'theme_boost/defaultcolourmode';
+$title = get_string('defaultcolourmode', 'theme_boost');
+$description = get_string('defaultcolourmode_desc', 'theme_boost');
+$choices = [];
+foreach (\theme_boost\colour_mode::get_modes() as $mode) {
+    $choices[$mode] = get_string('colourmode:' . $mode, 'theme_boost');
+}
+$setting = new admin_setting_configselect($name, $title, $description, \theme_boost\colour_mode::LIGHT, $choices);
+$page->add($setting);
+$settings->hide_if('theme_boost/defaultcolourmode', 'theme_boost/enablecolourmodes', 'notchecked');
 
 // Add the page after defining all the settings!
 $settings->add($page);

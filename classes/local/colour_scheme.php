@@ -35,7 +35,7 @@ namespace theme_gcweb\local;
  */
 class colour_scheme {
     /** @var string GCWeb for Applications (default). */
-    const APPLICATIONS = 'applications';
+    const GCWEB = 'gcweb';
 
     /** @var string GC Design System colours. */
     const GCDS = 'gcds';
@@ -59,6 +59,53 @@ class colour_scheme {
 
     /** @var string[] Text colours to choose from on custom colours, best looking first. */
     const TEXT_COLOURS = ['#ffffff', '#333333', '#000000'];
+
+    /**
+     * GCWeb for Applications default colours (matching scss/gcweb/_variables.scss).
+     * Used when switching back to the gcweb subtheme via URL/cookie override on a site set to gcds or custom.
+     *
+     * @var string[] Colour role => colour.
+     */
+    const GCWEB_COLOURS = [
+        'appbar-bg' => '#38414d',
+        'appbar-color' => '#ffffff',
+        'appbar-account-bg' => '#ffffff',
+        'appbar-account-color' => '#335075',
+        'appbar-account-active-color' => '#ffffff',
+        'appbar-btn-bg' => '#335075',
+        'appbar-btn-active-bg' => '#243850',
+        'appbar-search-bg' => '#243850',
+        'menu-bg' => '#e1e4e7',
+        'menu-border' => '#d3d4d8',
+        'menu-top-border' => '#d3d4d8',
+        'menu-divider' => '#d3d4d8',
+        'menu-color' => '#335075',
+        'menu-hover-bg' => '#eeeff1',
+        'submenu-bg' => '#c9cfd4',
+        'submenu-border' => '#243850',
+        'submenu-color' => '#444444',
+        'submenu-more-bg' => '#b1b9c0',
+        'appbar-mobile-bg' => '#e1e4e7',
+        'mobilemenu-header-bg' => '#2e5274',
+        'mobilemenu-bg' => '#0e4164',
+        'mobilemenu-info-bg' => '#193451',
+        'mobilemenu-info-border' => '#061e38',
+        'search-btn-bg' => '#26374a',
+        'search-btn-hover-bg' => '#444444',
+        'courseindex-bg' => '#26374a',
+        'courseindex-border' => 'transparent',
+        'courseindex-color' => '#ffffff',
+        'courseindex-hover-bg' => 'rgba(255, 255, 255, 0.1)',
+        'courseindex-focus-color' => '#ffffff',
+        'courseindex-current-bg' => '#ffffff',
+        'courseindex-current-color' => '#26374a',
+        'primary' => '#2572b4',
+        'btn-primary-hover-bg' => '#1c578a',
+        'link-color' => '#284162',
+        'link-hover-color' => '#0535d2',
+        'focus-ring-color' => '#0535d2',
+        'focus-outline-color' => '#284162',
+    ];
 
     /**
      * GC Design System colours, from https://design-system.canada.ca/assets/gcds/gcds.css (v1.8.0, 2026-12-19).
@@ -133,7 +180,7 @@ class colour_scheme {
      */
     public static function get_choices(): array {
         return [
-            self::APPLICATIONS => get_string('colourschemeapplications', 'theme_gcweb'),
+            self::GCWEB => get_string('colourschemeapplications', 'theme_gcweb'),
             self::GCDS => get_string('colourschemegcds', 'theme_gcweb'),
             self::CUSTOM => get_string('colourschemecustom', 'theme_gcweb'),
         ];
@@ -146,28 +193,38 @@ class colour_scheme {
      * @return string[] Colour role => colour. Empty for GCWeb for Applications.
      */
     public static function get_colours(\stdClass $settings): array {
-        $scheme = $settings->colourscheme ?? self::APPLICATIONS;
+        $scheme = $settings->colourscheme ?? self::GCWEB;
         if ($scheme === self::GCDS) {
             return self::GCDS_COLOURS;
         }
         if ($scheme === self::CUSTOM) {
-            $colours = [];
-            foreach (self::CUSTOM_COLOURS as $name => $default) {
-                $colour = self::normalise($settings->$name ?? '');
-                $colours[$name] = $colour ?? $default;
-            }
-            // A saved accent that is too light for links on white falls back to the default.
-            if (self::contrast_ratio($colours['colouraccent'], '#ffffff') < self::MIN_TEXT_CONTRAST) {
-                $colours['colouraccent'] = self::CUSTOM_COLOURS['colouraccent'];
-            }
-            return self::get_custom_colours(
-                $colours['colourappbar'],
-                $colours['colourmenu'],
-                $colours['colourcourseindex'],
-                $colours['colouraccent']
-            );
+            return self::get_custom_colours_from_settings($settings);
         }
         return [];
+    }
+
+    /**
+     * Resolve custom colour roles from saved theme settings, falling back to safe defaults.
+     *
+     * @param \stdClass $settings The theme settings.
+     * @return string[] Colour role => colour.
+     */
+    protected static function get_custom_colours_from_settings(\stdClass $settings): array {
+        $colours = [];
+        foreach (self::CUSTOM_COLOURS as $name => $default) {
+            $colour = self::normalise($settings->$name ?? '');
+            $colours[$name] = $colour ?? $default;
+        }
+        // A saved accent that is too light for links on white falls back to the default.
+        if (self::contrast_ratio($colours['colouraccent'], '#ffffff') < self::MIN_TEXT_CONTRAST) {
+            $colours['colouraccent'] = self::CUSTOM_COLOURS['colouraccent'];
+        }
+        return self::get_custom_colours(
+            $colours['colourappbar'],
+            $colours['colourmenu'],
+            $colours['colourcourseindex'],
+            $colours['colouraccent']
+        );
     }
 
     /**
@@ -242,6 +299,78 @@ class colour_scheme {
         $scss = '';
         foreach ($values as $name => $value) {
             $scss .= '$gcweb-' . $name . ': ' . $value . " !default;\n";
+        }
+        return $scss;
+    }
+
+    /**
+     * Runtime CSS custom-property overrides for per-user subtheme switching (?subtheme=gcweb|gcds|custom).
+     *
+     * Scoped to [data-gcweb-subtheme-override="..."]:not([data-bs-theme="dark"]) so:
+     * - Normal site operation without a cookie override is untouched (and scsspre overrides still win).
+     * - Dark mode ([data-bs-theme="dark"]) always takes precedence over light subtheme colours.
+     *
+     * @param \stdClass $settings The theme settings.
+     * @return string CSS rules.
+     */
+    public static function get_override_scss(\stdClass $settings): string {
+        $schemes = [
+            self::GCWEB => self::GCWEB_COLOURS,
+            self::GCDS => self::GCDS_COLOURS,
+            self::CUSTOM => self::get_custom_colours_from_settings($settings) + [
+                'menu-top-border' => self::shade(
+                    self::normalise($settings->colourmenu ?? '') ?? self::CUSTOM_COLOURS['colourmenu'],
+                    self::text_colour(self::normalise($settings->colourmenu ?? '') ?? self::CUSTOM_COLOURS['colourmenu']),
+                    15
+                ),
+                'menu-divider' => self::shade(
+                    self::normalise($settings->colourmenu ?? '') ?? self::CUSTOM_COLOURS['colourmenu'],
+                    self::text_colour(self::normalise($settings->colourmenu ?? '') ?? self::CUSTOM_COLOURS['colourmenu']),
+                    15
+                ),
+                'focus-ring-color' => self::GCWEB_COLOURS['focus-ring-color'],
+                'focus-outline-color' => self::GCWEB_COLOURS['focus-outline-color'],
+            ],
+        ];
+
+        $scss = '';
+        foreach ($schemes as $scheme => $roles) {
+            $scss .= "[data-gcweb-subtheme-override=\"{$scheme}\"]:not([data-bs-theme=\"dark\"]) {\n";
+            foreach ($roles as $role => $value) {
+                $scss .= "    --gcweb-{$role}: {$value};\n";
+            }
+            $primary = $roles['primary'];
+            $primaryhover = $roles['btn-primary-hover-bg'];
+            $link = $roles['link-color'];
+            $linkhover = $roles['link-hover-color'];
+            $focus = $roles['focus-ring-color'] ?? self::GCWEB_COLOURS['focus-ring-color'];
+            $primaryrgb = implode(', ', self::rgb($primary));
+            $linkrgb = implode(', ', self::rgb($link));
+            $linkhoverrgb = implode(', ', self::rgb($linkhover));
+
+            $scss .= "    --bs-primary: {$primary};\n";
+            $scss .= "    --bs-primary-rgb: {$primaryrgb};\n";
+            $scss .= "    --bs-link-color: {$link};\n";
+            $scss .= "    --bs-link-color-rgb: {$linkrgb};\n";
+            $scss .= "    --bs-link-hover-color: {$linkhover};\n";
+            $scss .= "    --bs-link-hover-color-rgb: {$linkhoverrgb};\n";
+            $scss .= "    --mds-bg-interactive-primary-default: {$primary};\n";
+            $scss .= "    --mds-bg-interactive-primary-hover: {$primaryhover};\n";
+            $scss .= '    --mds-bg-interactive-primary-active: ' . self::mix('#000000', $primary, 40) . ";\n";
+            $scss .= '    --mds-bg-interactive-primary-disabled: ' . self::mix('#ffffff', $primary, 60) . ";\n";
+            $scss .= '    --mds-bg-interactive-primary-default-light: ' . self::mix('#ffffff', $primary, 90) . ";\n";
+            $scss .= "    --mds-border-interactive-primary-active: {$primaryhover};\n";
+            $scss .= '    --mds-border-interactive-primary-disabled: ' . self::mix('#ffffff', $primary, 50) . ";\n";
+            $scss .= "    --mds-bg-feedback-primary-default: {$primary};\n";
+            $scss .= '    --mds-bg-feedback-primary-subtle: ' . self::mix('#ffffff', $primary, 80) . ";\n";
+            $scss .= '    --mds-bg-feedback-primary-light: ' . self::mix('#ffffff', $primary, 90) . ";\n";
+            $scss .= '    --mds-border-feedback-primary: ' . self::mix('#ffffff', $primary, 60) . ";\n";
+            $scss .= '    --mds-text-feedback-primary: ' . self::mix('#000000', $primary, 60) . ";\n";
+            $scss .= "    --mds-text-link-primary-default: {$link};\n";
+            $scss .= "    --mds-text-link-primary-hover: {$linkhover};\n";
+            $scss .= '    --mds-text-link-primary-disabled: ' . self::mix('#ffffff', $link, 50) . ";\n";
+            $scss .= "    --mds-focus-default: {$focus};\n";
+            $scss .= "}\n";
         }
         return $scss;
     }

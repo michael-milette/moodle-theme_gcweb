@@ -27,7 +27,21 @@ defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
     [
+        'hook' => \core\hook\after_config::class,
+        'callback' => [\theme_gcweb\hook_callbacks::class, 'after_config'],
+    ],
+    [
         'hook' => \core\hook\di_configuration::class,
         'callback' => [\theme_gcweb\hook_callbacks::class, 'provide_di_configuration'],
+    ],
+    [
+        'hook' => \core\hook\output\before_html_attributes::class,
+        'callback' => [\theme_gcweb\hook_callbacks::class, 'before_html_attributes'],
+        'priority' => 0,
+    ],
+    [
+        'hook' => \core\hook\output\before_standard_head_html_generation::class,
+        'callback' => [\theme_gcweb\hook_callbacks::class, 'before_standard_head_html_generation'],
+        'priority' => 0,
     ],
 ];

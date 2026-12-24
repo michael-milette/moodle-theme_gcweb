@@ -60,6 +60,28 @@ final class upgrade_test extends \advanced_testcase {
     }
 
     /**
+     * Renaming the default colour scheme value migrates 'applications' to 'gcweb' and leaves others untouched.
+     */
+    public function test_colourscheme_applications_migrated_to_gcweb(): void {
+        global $CFG;
+        require_once($CFG->libdir . '/upgradelib.php');
+        require_once(__DIR__ . '/../db/upgrade.php');
+
+        $this->resetAfterTest();
+        set_config('version', 2026122000, 'theme_gcweb');
+        set_config('colourscheme', 'applications', 'theme_gcweb');
+
+        xmldb_theme_gcweb_upgrade(2026122000);
+
+        $this->assertSame('gcweb', get_config('theme_gcweb', 'colourscheme'));
+
+        set_config('version', 2026122000, 'theme_gcweb');
+        set_config('colourscheme', 'gcds', 'theme_gcweb');
+        xmldb_theme_gcweb_upgrade(2026122000);
+        $this->assertSame('gcds', get_config('theme_gcweb', 'colourscheme'));
+    }
+
+    /**
      * Combinations of the retired theme setting and Moodle's setting.
      *
      * @return array
