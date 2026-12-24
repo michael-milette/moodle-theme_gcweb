@@ -93,8 +93,6 @@ class page_context {
         $primarynav = $shownavbar ? $this->navigation->primary_items() : [];
         $custommenu = $shownavbar ? trim($this->output->custom_menu()) : '';
         $hasnavbar = $shownavbar && (!empty($primarynav) || $custommenu !== '');
-        $colouroverride = \theme_gcweb\local\url_mode::get_colour_override();
-        $colouroff = $colouroverride === \theme_gcweb\local\url_mode::COLOUR_OFF;
         $activesubtheme = \theme_gcweb\local\url_mode::get_active_subtheme($this->config);
         $this->header = [
             'output' => $this->output,
@@ -129,8 +127,8 @@ class page_context {
             'custommenu' => $custommenu,
             'mainmenumore' => $hasnavbar && $this->main_menu_more(),
             'skiptocourseindex' => $this->navigation->course_index_open(),
-            'colourmodemenu' => $colouroff ? '' : \theme_boost\colour_mode::render_menu($this->output),
-            'colourmodetitle' => (!$colouroff && \theme_boost\colour_mode::is_enabled())
+            'colourmodemenu' => \theme_boost\colour_mode::render_menu($this->output),
+            'colourmodetitle' => \theme_boost\colour_mode::is_enabled()
                 ? get_string(
                     'colourmodeselected',
                     'theme_boost',

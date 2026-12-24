@@ -88,13 +88,6 @@ class hook_callbacks {
             return;
         }
 
-        if ($colouroverride === url_mode::COLOUR_OFF) {
-            // Keep light mode even if Boost's enablecolourmodes is on and its auto-resolver script runs.
-            $hook->add_attribute('data-bs-theme', colour_mode::LIGHT);
-            $hook->add_attribute('data-colourmode', colour_mode::LIGHT);
-            return;
-        }
-
         $hook->add_attribute(
             'data-bs-theme',
             $colouroverride === colour_mode::AUTO ? colour_mode::LIGHT : $colouroverride

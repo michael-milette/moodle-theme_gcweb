@@ -167,30 +167,38 @@ final class hook_callbacks_test extends \advanced_testcase {
      * URL parameter colour switches colour mode via cookie without changing DB settings.
      *
      * @param string $param Value passed in ?colour=.
-     * @param string $expectedcookie Saved cookie value.
-     * @param string $expectedbstheme Expected data-bs-theme attribute.
-     * @param string $expectedcolourmode Expected data-colourmode attribute.
+     * @param string|null $expectedcookie Saved cookie value, or null when deleted.
+     * @param string|null $expectedbstheme Expected data-bs-theme attribute, or null when omitted.
+     * @param string|null $expectedcolourmode Expected data-colourmode attribute, or null when omitted.
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('colour_provider')]
     public function test_url_colour_override(
         string $param,
-        string $expectedcookie,
-        string $expectedbstheme,
-        string $expectedcolourmode,
+        ?string $expectedcookie,
+        ?string $expectedbstheme,
+        ?string $expectedcolourmode,
     ): void {
         set_config('allowthemechangeonurl', 1);
         set_config('enablecolourmodes', 0, 'theme_boost');
+        // Pre-seed a cookie so ?colour=off and invalid values prove they delete it.
+        $_COOKIE[\theme_gcweb\local\url_mode::COOKIE_COLOUR] = 'dark';
         $_GET['colour'] = $param;
 
         \theme_gcweb\local\url_mode::process_request();
 
-        $this->assertSame($expectedcookie, $_COOKIE[\theme_gcweb\local\url_mode::COOKIE_COLOUR]);
         // Database setting must not be modified.
         $this->assertEquals(0, get_config('theme_boost', 'enablecolourmodes'));
 
         $attributes = $this->get_html_attributes('gcweb');
-        $this->assertStringContainsString('data-bs-theme="' . $expectedbstheme . '"', $attributes);
-        $this->assertStringContainsString('data-colourmode="' . $expectedcolourmode . '"', $attributes);
+        if ($expectedcookie === null) {
+            $this->assertArrayNotHasKey(\theme_gcweb\local\url_mode::COOKIE_COLOUR, $_COOKIE);
+            $this->assertStringNotContainsString('data-bs-theme', $attributes);
+            $this->assertStringNotContainsString('data-colourmode', $attributes);
+        } else {
+            $this->assertSame($expectedcookie, $_COOKIE[\theme_gcweb\local\url_mode::COOKIE_COLOUR]);
+            $this->assertStringContainsString('data-bs-theme="' . $expectedbstheme . '"', $attributes);
+            $this->assertStringContainsString('data-colourmode="' . $expectedcolourmode . '"', $attributes);
+        }
     }
 
     /**
@@ -203,8 +211,26 @@ final class hook_callbacks_test extends \advanced_testcase {
             'light' => ['light', 'light', 'light', 'light'],
             'dark' => ['dark', 'dark', 'dark', 'dark'],
             'auto' => ['auto', 'auto', 'light', 'auto'],
-            'off' => ['off', 'off', 'light', 'light'],
-            'invalid falls back to off' => ['neon', 'off', 'light', 'light'],
+            'off deletes cookie' => ['off', null, null, null],
+            'invalid deletes cookie' => ['neon', null, null, null],
         ];
+    }
+
+    /**
+     * Clearing the colour override with ?colour=off falls back to the database setting and user preference.
+     */
+    public function test_url_colour_off_reverts_to_database_setting(): void {
+        set_config('allowthemechangeonurl', 1);
+        set_config('enablecolourmodes', 1, 'theme_boost');
+        $_COOKIE[\theme_gcweb\local\url_mode::COOKIE_COLOUR] = 'light';
+        $_GET['colour'] = 'off';
+
+        \theme_gcweb\local\url_mode::process_request();
+
+        $this->assertArrayNotHasKey(\theme_gcweb\local\url_mode::COOKIE_COLOUR, $_COOKIE);
+        // Reverts to the admin user's saved dark preference from setUp().
+        $attributes = $this->get_html_attributes('gcweb');
+        $this->assertStringContainsString('data-bs-theme="dark"', $attributes);
+        $this->assertStringContainsString('data-colourmode="dark"', $attributes);
     }
 }

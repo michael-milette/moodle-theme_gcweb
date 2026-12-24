@@ -85,7 +85,11 @@ class url_mode {
 
         if (array_key_exists('colour', $_GET)) {
             $colour = self::normalise_colour($_GET['colour']);
-            self::write_cookie(self::COOKIE_COLOUR, $colour);
+            if ($colour === self::COLOUR_OFF) {
+                self::delete_cookie(self::COOKIE_COLOUR);
+            } else {
+                self::write_cookie(self::COOKIE_COLOUR, $colour);
+            }
         }
     }
 
@@ -153,13 +157,14 @@ class url_mode {
     /**
      * The active per-user colour mode cookie override, or null if none applies.
      *
-     * @return string|null One of VALID_COLOURS, or null when no override is set.
+     * @return string|null One of light, dark or auto, or null when no override is active.
      */
     public static function get_colour_override(): ?string {
         if (!self::is_enabled() || !array_key_exists(self::COOKIE_COLOUR, $_COOKIE)) {
             return null;
         }
-        return self::normalise_colour($_COOKIE[self::COOKIE_COLOUR]);
+        $colour = self::normalise_colour($_COOKIE[self::COOKIE_COLOUR]);
+        return $colour === self::COLOUR_OFF ? null : $colour;
     }
 
     /**
@@ -175,6 +180,27 @@ class url_mode {
         if (!headers_sent()) {
             setcookie($name, $value, [
                 'expires' => 0,
+                'path' => $CFG->sessioncookiepath ?? '/',
+                'domain' => $CFG->sessioncookiedomain ?? '',
+                'secure' => is_moodle_cookie_secure(),
+                'httponly' => false,
+                'samesite' => 'Lax',
+            ]);
+        }
+    }
+
+    /**
+     * Delete a cookie from the browser and remove it from $_COOKIE for this request.
+     *
+     * @param string $name Cookie name.
+     */
+    protected static function delete_cookie(string $name): void {
+        global $CFG;
+
+        unset($_COOKIE[$name]);
+        if (!headers_sent()) {
+            setcookie($name, '', [
+                'expires' => time() - DAYSECS,
                 'path' => $CFG->sessioncookiepath ?? '/',
                 'domain' => $CFG->sessioncookiedomain ?? '',
                 'secure' => is_moodle_cookie_secure(),
