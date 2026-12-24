@@ -88,6 +88,7 @@
                             {{#showaccountsettings}}{{! usermenu }}
                             <li class="nav-item align-items-center hidden-xs">{{{ output.user_menu }}}</li>
                             {{/showaccountsettings}}
+                            {{^accountbuttonsbelow}}
                             {{^loggedin}}
                                 {{#showregister}}
                                 <li class="nav-item hidden-xs"><a class="btn registrer" href="{{{ registerurl }}}">{{# str }} register, theme_gcweb {{/ str }}</a></li>
@@ -104,6 +105,7 @@
                                 <li class="hidden-xs"><a class="btn signout" href="{{{ signouturl }}}" title="{{# str }} signout, theme_gcweb {{/ str }}"><span class="glyphicon glyphicon-off" aria-hidden="true"></span><span class="gcweb-btn-text"> {{# str }} signout, theme_gcweb {{/ str }}</span></a></li>
                                 {{/signouturl}}
                             {{/loggedin}}
+                            {{/accountbuttonsbelow}}
                         </ul>
                     </nav>
                 </div>
@@ -173,7 +175,7 @@
         <nav id="wb-sm" data-trgt="mb-pnl" class="wb-menu visible-md visible-lg" typeof="SiteNavigationElement">
             <div class="pnl-strt container nvbar">
                 <h2>{{# str }} mainmenu, theme_gcweb {{/ str }}</h2>
-                <div class="row">
+                <div class="row{{#accountbuttonsbelow}} gcweb-has-nav-account{{/accountbuttonsbelow}}">
                     <ul class="list-inline menu" role="menubar">
                         {{! Moodle primary navigation, then the custom menu (Main menu - Mega Menu). }}
                         {{#primarynav}}
@@ -181,6 +183,26 @@
                         {{/primarynav}}
                         {{{ custommenu }}}
                     </ul>
+                    {{#accountbuttonsbelow}}
+                    <ul class="app-list-account gcweb-nav-account list-unstyled hidden-print">
+                        {{^loggedin}}
+                            {{#showregister}}
+                            <li class="nav-item hidden-xs"><a class="btn registrer" href="{{{ registerurl }}}">{{# str }} register, theme_gcweb {{/ str }}</a></li>
+                            {{/showregister}}
+                            {{#signonurl}}
+                            <li class="nav-item hidden-xs"><a class="btn signon" href="{{{ signonurl }}}"><span class="glyphicon glyphicon-off" aria-hidden="true"></span> {{# str }} signon, theme_gcweb {{/ str }}</a></li>
+                            {{/signonurl}}
+                        {{/loggedin}}
+                        {{#loggedin}}
+                            {{#showaccountsettings}}
+                            <li class="hidden-xs"><a class="btn account" href="{{{ accountsettingsurl }}}?id={{userid}}" title="{{# str }} accountsettings, theme_gcweb {{/ str }}"><span class="glyphicon glyphicon-cog" aria-hidden="true"></span><span class="gcweb-btn-text"> {{# str }} accountsettings, theme_gcweb {{/ str }}</span></a></li>
+                            {{/showaccountsettings}}
+                            {{#signouturl}}
+                            <li class="hidden-xs"><a class="btn signout" href="{{{ signouturl }}}" title="{{# str }} signout, theme_gcweb {{/ str }}"><span class="glyphicon glyphicon-off" aria-hidden="true"></span><span class="gcweb-btn-text"> {{# str }} signout, theme_gcweb {{/ str }}</span></a></li>
+                            {{/signouturl}}
+                        {{/loggedin}}
+                    </ul>
+                    {{/accountbuttonsbelow}}
                     {{#mainmenumore}}
                     {{! Inert until the theme_gcweb/main_menu_more module adds it, so WET does not copy it to the mobile menu. }}
                     <template data-region="gcweb-moremenu">

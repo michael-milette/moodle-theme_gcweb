@@ -278,6 +278,50 @@ ul.app-list-account {
     border-top: $gcweb-menu-top-border-width solid gcweb-color(menu-top-border);
     border-bottom-color: gcweb-color(menu-border);
 }
+[data-gcweb-subtheme="gcds"] #wb-sm {
+    border-top-width: 3px;
+}
+[data-gcweb-subtheme="gcweb"] #wb-sm,
+[data-gcweb-subtheme="custom"] #wb-sm {
+    border-top-width: 1px;
+}
+/* Account buttons (My profile, Sign out, Sign in, Register) placed on the right of #wb-sm under GCDS. */
+#wb-sm .row.gcweb-has-nav-account {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: auto;
+}
+#wb-sm .row.gcweb-has-nav-account > .menu {
+    display: flex;
+    flex-wrap: nowrap;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+#wb-sm .row.gcweb-has-nav-account > ul.gcweb-nav-account {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex: 0 0 auto;
+    width: auto;
+    gap: 0.5rem;
+    margin: 0 0 0 auto;
+    padding: 0.375rem 15px 0.375rem 0.5rem;
+}
+[dir="rtl"] #wb-sm .row.gcweb-has-nav-account > ul.gcweb-nav-account {
+    margin: 0 auto 0 0;
+    padding: 0.375rem 0.5rem 0.375rem 15px;
+}
+#wb-sm ul.gcweb-nav-account > li {
+    float: none;
+    margin: 0;
+    flex: 0 0 auto;
+}
+#wb-sm ul.gcweb-nav-account .btn {
+    margin: 0;
+    white-space: nowrap;
+}
 #wb-sm .menu > li,
 #wb-sm .menu > li:last-child {
     border-color: gcweb-color(menu-divider);
@@ -327,10 +371,11 @@ ul.app-list-account {
 }
 /*
  * Card dropdown menus (GC Design System scheme), like GC Drupal and the GC Design System top navigation
- * (--gcds-nav-group-top-nav-dropdown-*, --gcds-nav-link-*). The ID-heavy selectors and !important beat the
- * CDTS and flat menu rules above.
+ * (--gcds-nav-group-top-nav-dropdown-*, --gcds-nav-link-*). Scoped to [data-gcweb-subtheme="gcds"] so they
+ * work both when GCDS is saved in settings and when switched via ?subtheme=gcds. The ID-heavy selectors and
+ * !important beat the CDTS and flat menu rules above.
  */
-@if $gcweb-submenu-style == card {
+[data-gcweb-subtheme="gcds"] {
     #wb-sm .menu .sm.open {
         width: 20rem;
         max-width: calc(100vw - 2rem);

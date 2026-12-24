@@ -91,7 +91,8 @@
    Their text stays available to screen readers, and they show a tooltip on mouse hover. */
 @media (max-width: 1199.98px) {
     .app-bar .gcweb-editswitch .mds-switch-label,
-    .app-bar .app-list-account .gcweb-btn-text {
+    .app-bar .app-list-account .gcweb-btn-text,
+    #wb-sm .gcweb-nav-account .gcweb-btn-text {
         position: absolute !important;
         width: 1px !important;
         height: 1px !important;
