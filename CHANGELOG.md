@@ -2,7 +2,7 @@
 
 All notable changes to the GCWeb theme for Moodle LMS (`theme_gcweb`) are documented in this file.
 
-## Moodle 5.3 LTS upgrade (version 2026122400)
+## Moodle 5.3 LTS upgrade (version 2026122401)
 
 ### Added
 
